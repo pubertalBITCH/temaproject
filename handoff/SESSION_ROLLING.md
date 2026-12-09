@@ -7,6 +7,20 @@
 ### 2026-12-09 16:11 | core
 - Время: 2026-12-09 16:11
 - Проект: core
+- Запрос: Проведи финальное ТО витрины README.md перед публичным релизом
+- Итог: Обновлен заголовок README, ссылки на модули оформлены как приватные репо, провайдеры ИИ приведены к виду Google Gemini / Groq / OpenAI-совместимые, выполнен push
+- Файлы: README.md
+- Статус: success
+### 2026-12-09 16:11 | core
+- Время: 2026-12-09 16:11
+- Проект: core
+- Запрос: push: docs: polish public README showcase for v1.0.0
+- Итог: docs: polish public README showcase for v1.0.0 (5e8f083)
+- Файлы: README.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
+### 2026-12-09 16:11 | core
+- Время: 2026-12-09 16:11
+- Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
 - Файлы: -
@@ -60,18 +74,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-09 15:46 | core
-- Время: 2026-12-09 15:46
-- Проект: core
-- Запрос: Prepare repositories for public open release with clean history
-- Итог: Successfully rebuilt git history with orphan-branch clean-release, verified 0 IP/secret matches in git log --all -p, pushed to origin/main
-- Файлы: all
-- Статус: success
-### 2026-12-09 15:26 | core
-- Время: 2026-12-09 15:26
-- Проект: core
-- Запрос: Pre-Public security audit and unified deploy.py
-- Итог: Sanitized secrets/IPs, added core/deploy.py and test_deploy.py, 463 tests passing
-- Файлы: core/deploy.py, core/tests/test_deploy.py, core/push.py, core/session_log.py
-- Статус: success
 <!-- session-log:end -->
