@@ -70,6 +70,30 @@ def run(cmd: list[str], *, check: bool = True,
     return result
 
 
+def _get_git_diff_stats() -> tuple[int, int]:
+    """Получить количество изменённых файлов и суммарное число изменённых строк (cached + unstaged)."""
+    # Собери измененные файлы (diff cached + diff working tree)
+    files_set = set()
+    total_lines = 0
+    for args in (["diff", "--name-only", "HEAD"], ["diff", "--name-only"], ["diff", "--cached", "--name-only"]):
+        out = run(["git"] + args, check=False).stdout or ""
+        for line in out.splitlines():
+            if line.strip():
+                files_set.add(line.strip())
+    
+    # Считаем суммарные строки измененных файлов через git diff --numstat
+    for args in (["diff", "--numstat", "HEAD"], ["diff", "--numstat"], ["diff", "--cached", "--numstat"]):
+        out = run(["git"] + args, check=False).stdout or ""
+        for line in out.splitlines():
+            parts = line.split(maxsplit=2)
+            if len(parts) >= 2:
+                added = parts[0] if parts[0] != "-" else "0"
+                deleted = parts[1] if parts[1] != "-" else "0"
+                try:
+                    total_lines += int(added) + int(deleted)
+                except ValueError:
+                    pass
+    return len(files_set), total_lines
 def collect_test_counts() -> dict[str, int]:
     """Прогнать run_tests.py и вернуть число зелёных тестов по наборам."""
     kwargs = {"cwd": ROOT, "capture_output": True, "text": True, "timeout": 300}
@@ -227,6 +251,28 @@ def main(argv=None) -> int:
     deploy_flag = "--deploy" in args
     if deploy_flag:
         args.remove("--deploy")
+
+    green_flag = "--green" in args
+    if green_flag:
+        args.remove("--green")
+
+    red_flag = "--red" in args
+    if red_flag:
+        args.remove("--red")
+
+    # Турникет 80/20: определение калибра и лимитов (≤3 файлов и ≤120 строк)
+    files_count, lines_count = _get_git_diff_stats()
+    is_green_payload = files_count <= 3 and lines_count <= 120
+
+    if green_flag and not is_green_payload:
+        print(f"[TURNSTILE FAIL] Превышен лимит 🟢 Зелёного режима (80/20): {files_count} файлов (макс 3), {lines_count} строк (макс 120).", file=sys.stderr)
+        print("Запустите с флагом --red для полного прогона тестов и обновления индексов.", file=sys.stderr)
+        return 1
+
+    # Решаем, пропускать ли тяжелые тесты и карты
+    # Если явно указан --green (и лимиты соблюдены) ИЛИ при авто-определении калибра (green без явного red)
+    force_red = red_flag or not (green_flag or is_green_payload)
+
     message = " ".join(args).strip() or "Quick update"
 
     sys.path.insert(0, str(CORE_DIR))
@@ -234,13 +280,17 @@ def main(argv=None) -> int:
         generate_repo_map, sync_nested_repos, update_showcase_counter)
     from repo_index import generate_symbols  # индекс символов обновляется только при пуше
 
-    update_test_badges(collect_test_counts())
-    target = generate_repo_map(ROOT)
-    print(f"Карта обновлена: {target.relative_to(ROOT).as_posix()}")
-    symbols = generate_symbols(ROOT)
-    print(f"Индекс символов обновлён: {symbols.relative_to(ROOT).as_posix()}")
-    update_symbol_badges(symbols)
-    sync_all_repo_about()
+    if force_red:
+        print("[TURNSTILE 🔴 RED CORRIDOR] Запуск полного прогона тестов, карты и AST-индекса...")
+        update_test_badges(collect_test_counts())
+        target = generate_repo_map(ROOT)
+        print(f"Карта обновлена: {target.relative_to(ROOT).as_posix()}")
+        symbols = generate_symbols(ROOT)
+        print(f"Индекс символов обновлён: {symbols.relative_to(ROOT).as_posix()}")
+        update_symbol_badges(symbols)
+        sync_all_repo_about()
+    else:
+        print(f"[TURNSTILE 🟢 GREEN CORRIDOR] Быстрый пуш без тяжелой пересборки ({files_count} файлов, {lines_count} строк)...")
 
     run(["git", "add", "-A"])
     committed = False

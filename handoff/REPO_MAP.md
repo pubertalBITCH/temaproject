@@ -13,11 +13,12 @@
 - `core/push.py` — Кроссплатформенный пуш КОСМОДРОМА: тесты → бейджи → карта → индекс → commit → push.
 - `core/repo_index.py` — Сверхбыстрый AST-индексатор символов КОСМОДРОМА: одна строка на модуль.
 - `core/run_tests.py` — Единый быстрый раннер всех тестов КОСМОДРОМА.
-- `core/session_log.py` — не разобрано
+- `core/session_log.py` — Кольцевой журнал сессий для эстафеты чатов (FIFO, 10 шагов).
 - `core/setup.py` — Первичная настройка КОСМОДРОМА: .env из .env.example и режим обновлений.
 - `core/telemetry.py` — Анонимный учёт установок и обновлений КОСМОДРОМА.
 - `core/tests/test_deploy.py` — Тесты для core/deploy.py и охранник безопасности репозитория.
 - `core/tests/test_hot_cache_compact.py` — Тест лимита 22-26 строк в PROJECT_CONTEXT.md (горячий кэш) с защитой <= 32 непустых строк.
+- `core/tests/test_traffic_light.py` — Тесты для проверки механического турникета 80/20 в push.py, директивы в SESSION_ROLLING.md и PROJECT_CONTEXT.m
 - `core/update.py` — Безопасное обновление ядра КОСМОДРОМА с изоляцией пользовательских данных.
 ## projects/
 - `projects/downloads_cleaner/cleaner.py` — Умный сортировщик папки «Загрузки».
@@ -65,5 +66,4 @@
 - `projects/tg_control/src/services/network.py` — Сетевой backoff polling Telegram: 2 -> 5 -> 15 -> 30 сек без спама ошибками.
 - `projects/tg_control/src/services/progress.py` — Живой потоковый прогресс-бар в Telegram без спама API (≤1 правки в 2 сек).
 - `projects/tg_control/src/services/security_scanner.py` — Антифишинг и сканер безопасности ссылок/файлов (🛡️ Проверка).
-- `projects/tg_control/src/services/selftest.py` — Живая самодиагностика TG-панели: 7 этапов в одном автообновляемом сообщении.
-… ещё 39 строк; лимит 70.
+… ещё 40 строк; лимит 70.

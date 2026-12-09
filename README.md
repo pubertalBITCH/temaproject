@@ -3,7 +3,7 @@
 
 > **Открытый стартовый комплекс и оркестр для ИИ-разработки, который бережёт токены, время и контекст.**
 
-![Core Tests: 85 Passing](https://img.shields.io/badge/Core%20Tests%3A%2085%20Passing-4F46E5?style=for-the-badge&labelColor=0B1021)
+![Core Tests: 13 Passing](https://img.shields.io/badge/Core%20Tests%3A%2013%20Passing-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![MODULES: 70](https://img.shields.io/badge/MODULES%3A%2070-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![SYMBOLS: AST Index](https://img.shields.io/badge/SYMBOLS%3A%20AST%20Index-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![Token Economy](https://img.shields.io/badge/Token%20Economy-Hot%20Cache-4F46E5?style=for-the-badge&labelColor=0B1021)
@@ -19,7 +19,7 @@
 - **Два свободных слота горячего кэша** под проекты пользователя с автогенерацией структуры через `core/new_project.py`.
 - **Конструктор горячих клавиш (`core/screenshot.ahk`)** — стартовый пресет-образец с возможностью свободного добавления, удаления и переназначения комбинаций в `HotkeysConfig`.
 - **Живой журнал эстафеты (`handoff/SESSION_ROLLING.md`)** — кольцевой буфер (FIFO 10) с встроенным санитайзером секретов для непрерывной передачи контекста между сессиями.
-- **Светофор 80/20** — разделение задач на Зелёный (точечные правки 1–2 файлов, быстрая проверка) и Красный (архитектурные изменения, полные тесты) режимы.
+- **Светофор 80/20** — встроенный механический контроль калибра (`--green` / `--red`) в `core/push.py` с автоматическим ограничением (≤3 файлов, ≤120 строк) и закреплённой директивой в горячем кэше (`PROJECT_CONTEXT.md`) и живом журнале (`SESSION_ROLLING.md`).
 - **Однокомандный деплой (`core/deploy.py`)** — безопасная выкатка на VPS по SSH с автоматическим откатом (`:rollback`) при сбоях.
 - **Тихие SHA-256 бэкапы (`core/auto_backup.py`)** с ротацией копий, поддержкой опционального облака в `.env` и мульти-репозиторным `push.py`.
 - **Автообновление ядра (`core/update.py`)** — гибкие режимы (`auto` / `notify` / `manual`) с предварительным бэкапом и защитным откатом.
