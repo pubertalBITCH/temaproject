@@ -4,6 +4,27 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 20:41 | core
+- Время: 2026-12-09 20:41
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-09 20:27 | core
+- Время: 2026-12-09 20:27
+- Проект: core
+- Запрос: Замени текст корневого README.md
+- Итог: Обновлен README.md в соответствии с требованиями, выполнен push
+- Файлы: README.md
+- Статус: OK
+### 2026-12-09 20:27 | core
+- Время: 2026-12-09 20:27
+- Проект: core
+- Запрос: push: docs: rewrite README with punchy non-repetitive feature overview
+- Итог: docs: rewrite README with punchy non-repetitive feature overview (d1a7388)
+- Файлы: README.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-09 20:26 | core
 - Время: 2026-12-09 20:26
 - Проект: core
@@ -53,25 +74,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-09 20:01 | core
-- Время: 2026-12-09 20:01
-- Проект: core
-- Запрос: Улучшение UX платформы — пользовательские слоты горячего кэша и автогенерация в new_project.py
-- Итог: Реализовано создание компактного шаблона PROJECT_CONTEXT.md в new_project.py, обновлены описания в README.md и добавлен юнит-тест
-- Файлы: core/new_project.py,README.md,core/tests/test_new_project_hot_cache.py
-- Статус: OK
-### 2026-12-09 19:59 | core
-- Время: 2026-12-09 19:59
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-09 18:05 | core
-- Время: 2026-12-09 18:05
-- Проект: core
-- Запрос: Обновлен корневой README.md: добавлены честные метрики прироста скорости и экономии токенов до 85%, двухрежимный горячий кэш и кольцевой живой журнал
-- Итог: Успешно обновлен README.md и отправлен через push.py
-- Файлы: README.md,handoff/SESSION_ROLLING.md
-- Статус: success
 <!-- session-log:end -->

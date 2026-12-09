@@ -147,6 +147,7 @@ def sanitize_text(text: str, *, extra_secrets: list[str] | None = None) -> str:
 
 def _header() -> str:
     return (
+        "[ДИРЕКТИВА СВЕТОФОРА 80/20]: Никогда не смешивай 🟢 мелкие правки (≤3 файлов) и 🔴 сложные задачи в один промпт для агента. Всегда дели ответ на отдельные изолированные промпты с флагами --green или --red для core/push.py.\n\n"
         "# SESSION_ROLLING.md — живой журнал (FIFO 10)\n\n"
         "> Авто-журнал для эстафеты между чатами. Только последние 10 шагов: свежие сверху, старше 10 удаляются.\n"
         "> Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.\n\n"
