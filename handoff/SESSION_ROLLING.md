@@ -4,6 +4,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 18:05 | core
+- Время: 2026-12-09 18:05
+- Проект: core
+- Запрос: Обновлен корневой README.md: добавлены честные метрики прироста скорости и экономии токенов до 85%, двухрежимный горячий кэш и кольцевой живой журнал
+- Итог: Успешно обновлен README.md и отправлен через push.py
+- Файлы: README.md,handoff/SESSION_ROLLING.md
+- Статус: success
+### 2026-12-09 18:04 | core
+- Время: 2026-12-09 18:04
+- Проект: core
+- Запрос: push: docs: add speed/token metrics, dual hot cache and rolling session log docs
+- Итог: docs: add speed/token metrics, dual hot cache and rolling session log docs (b8c7102)
+- Файлы: README.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-09 18:04 | core
 - Время: 2026-12-09 18:04
 - Проект: core
@@ -59,19 +73,5 @@
 - Запрос: push: docs: fix README typos, document deploy.py and clean server scripts from root
 - Итог: docs: fix README typos, document deploy.py and clean server scripts from root (ebe2948)
 - Файлы: README.md, SOCAT_OPTIMIZATION_SUMMARY.md, archive/server_infra/SOCAT_OPTIMIZATION_SUMMARY.md, archive/server_infra/network-optimization.sh, archive/server_infra/setup-iptables-dnat.sh, archive/server_infra/setup-socat-iptables.sh (+10)
-- Статус: pushed
-### 2026-12-09 16:25 | core
-- Время: 2026-12-09 16:25
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-09 16:23 | core
-- Время: 2026-12-09 16:23
-- Проект: core
-- Запрос: push: --help
-- Итог: --help (077fa51)
-- Файлы: handoff/SESSION_ROLLING.md
 - Статус: pushed
 <!-- session-log:end -->
