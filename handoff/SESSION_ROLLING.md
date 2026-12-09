@@ -4,6 +4,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 16:49 | core
+- Время: 2026-12-09 16:49
+- Проект: core
+- Запрос: Провести полный текстовый и технический аудит ВСЕХ файлов документации и скриптов Космодрома
+- Итог: Выполнен аудит документации, исправлены неточности, ссылки и контекст, проведены тесты и пуш
+- Файлы: README.md,handbook,handoff/REPO_MAP.md,handoff/SESSION_ROLLING.md
+- Статус: success
+### 2026-12-09 16:49 | core
+- Время: 2026-12-09 16:49
+- Проект: core
+- Запрос: push: docs: full cross-file audit and link verification
+- Итог: docs: full cross-file audit and link verification (1ed4a66)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-09 16:48 | core
 - Время: 2026-12-09 16:48
 - Проект: core
@@ -60,18 +74,4 @@
 - Итог: docs: align README strictly with actual codebase (3dbd1cd)
 - Файлы: README.md, handoff/SESSION_ROLLING.md
 - Статус: pushed
-### 2026-12-09 16:17 | core
-- Время: 2026-12-09 16:17
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-09 16:11 | core
-- Время: 2026-12-09 16:11
-- Проект: core
-- Запрос: Проведи финальное ТО витрины README.md перед публичным релизом
-- Итог: Обновлен заголовок README, ссылки на модули оформлены как приватные репо, провайдеры ИИ приведены к виду Google Gemini / Groq / OpenAI-совместимые, выполнен push
-- Файлы: README.md
-- Статус: success
 <!-- session-log:end -->
