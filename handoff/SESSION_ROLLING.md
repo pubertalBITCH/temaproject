@@ -6,6 +6,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 21:08 | downloads_cleaner
+- Время: 2026-12-09 21:08
+- Проект: downloads_cleaner
+- Запрос: Проверка безопасности репозитория downloads_cleaner
+- Итог: Проверены файлы и история, секретов и личных путей нет, тесты пройдены, сделан green-пуш
+- Файлы: projects/downloads_cleaner/*
+- Статус: OK
+### 2026-12-09 21:08 | core
+- Время: 2026-12-09 21:08
+- Проект: core
+- Запрос: push: chore: security check for downloads_cleaner
+- Итог: chore: security check for downloads_cleaner (69bb15b)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-09 21:02 | core
 - Время: 2026-12-09 21:02
 - Проект: core
@@ -57,20 +71,6 @@
 - Статус: pushed
 ### 2026-12-09 20:26 | core
 - Время: 2026-12-09 20:26
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-09 20:12 | core
-- Время: 2026-12-09 20:12
-- Проект: core
-- Запрос: push: feat: extensible hotkey registry with add/remove support in AHK template
-- Итог: feat: extensible hotkey registry with add/remove support in AHK template (73c44d1)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-09 20:12 | core
-- Время: 2026-12-09 20:12
 - Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
