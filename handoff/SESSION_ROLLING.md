@@ -4,6 +4,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 16:48 | core
+- Время: 2026-12-09 16:48
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
 ### 2026-12-09 16:25 | core
 - Время: 2026-12-09 16:25
 - Проект: core
@@ -67,11 +74,4 @@
 - Итог: Обновлен заголовок README, ссылки на модули оформлены как приватные репо, провайдеры ИИ приведены к виду Google Gemini / Groq / OpenAI-совместимые, выполнен push
 - Файлы: README.md
 - Статус: success
-### 2026-12-09 16:11 | core
-- Время: 2026-12-09 16:11
-- Проект: core
-- Запрос: push: docs: polish public README showcase for v1.0.0
-- Итог: docs: polish public README showcase for v1.0.0 (5e8f083)
-- Файлы: README.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
 <!-- session-log:end -->
