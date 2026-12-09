@@ -4,6 +4,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 16:17 | core
+- Время: 2026-12-09 16:17
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
 ### 2026-12-09 16:11 | core
 - Время: 2026-12-09 16:11
 - Проект: core
@@ -67,11 +74,4 @@
 - Итог: chore: initialize clean public history (52ad985)
 - Файлы: handoff/SESSION_ROLLING.md
 - Статус: pushed
-### 2026-12-09 15:46 | core
-- Время: 2026-12-09 15:46
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->
