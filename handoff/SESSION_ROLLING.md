@@ -4,6 +4,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 18:03 | core
+- Время: 2026-12-09 18:03
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
 ### 2026-12-09 16:49 | core
 - Время: 2026-12-09 16:49
 - Проект: core
@@ -67,11 +74,4 @@
 - Итог: Убраны маркетинговые преувеличения, привязка к конкретным агентам, оставлены реальные скрипты core/ и актуальные механики (горячий кэш, AST-индекс SYMBOLS.md, REPO_MAP.md), выполнен push через core/push.py
 - Файлы: README.md
 - Статус: success
-### 2026-12-09 16:18 | core
-- Время: 2026-12-09 16:18
-- Проект: core
-- Запрос: push: docs: align README strictly with actual codebase
-- Итог: docs: align README strictly with actual codebase (3dbd1cd)
-- Файлы: README.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
 <!-- session-log:end -->
