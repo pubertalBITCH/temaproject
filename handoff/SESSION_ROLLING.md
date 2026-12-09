@@ -6,6 +6,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 21:02 | core
+- Время: 2026-12-09 21:02
+- Проект: core
+- Запрос: push: chore: include 80/20 traffic light directive in new_project template
+- Итог: chore: include 80/20 traffic light directive in new_project template (489ca1b)
+- Файлы: core/new_project.py, handoff/SESSION_ROLLING.md, tests/test_core_tooling.py
+- Статус: pushed
 ### 2026-12-09 20:52 | core
 - Время: 2026-12-09 20:52
 - Проект: core
@@ -69,11 +76,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-09 20:12 | core
-- Время: 2026-12-09 20:12
-- Проект: core
-- Запрос: Докрутить AHK-скрипт горячих клавиш в полноценный настраиваемый конструктор с комментариями-подсказками и динамической регистрацией
-- Итог: Успешно переписан core/screenshot.ahk на единую конфигурационную карту HotkeysConfig с динамической регистрацией и справкой, обновлен README.md
-- Файлы: core/screenshot.ahk, README.md
-- Статус: success
 <!-- session-log:end -->
