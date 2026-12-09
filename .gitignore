@@ -1,0 +1,16 @@
+backup/
+.venv/
+venv/
+__pycache__/
+*.log
+.last_hash
+.env
+.idea/
+.vscode/
+projects/*
+!projects/.gitkeep
+*.ogg
+ideas_inbox.json
+logs/
+handoff/.showcase_counter.json
+INFRA_PASSPORT.md

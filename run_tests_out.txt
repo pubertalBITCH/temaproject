@@ -1,0 +1,1 @@
+python C:\Users\user\Downloads\temaproject\core\run_tests.py > C:\Users\user\Downloads\temaproject\test_out.txt 2>&1

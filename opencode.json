@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "handoff/PROJECT_CONTEXT.md"
+  ],
+  "commands": {
+    "handoff": {
+      "description": "Актуализировать handoff/PROJECT_CONTEXT.md в temaproject: проверить статус базы (процессы, бэкап, GitHub-синхронизация, AHK панель)",
+      "template": "Обнови handoff/PROJECT_CONTEXT.md: проверь актуальное состояние базы через инструменты терминала (полные пути к исполняемым файлам: Get-Process -Name AutoHotkey*, schtasks /Query /TN AutoBackup /V /FO LIST, git status --porcelain в temaproject), обнови в файле описание статуса готовности базы и запиши все внесённые изменения."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+backup
+__pycache__
+*.pyc
+*.log
+logs/
+.env
+projects/tg_control/notes/
+projects/tg_control/tmp/
+projects/tg_control/downloads_media/

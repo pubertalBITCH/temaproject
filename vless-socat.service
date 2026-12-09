@@ -1,0 +1,14 @@
+[Unit]
+Description=SOCAT VPN Bridge for port 8443 to Finland
+After=network.target
+
+[Service]
+Type=forking
+User=root
+ExecStart=/usr/bin/socat TCP-LISTEN:8443,reuseaddr,fork,max-children=150 TCP:104.128.143.13:443
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

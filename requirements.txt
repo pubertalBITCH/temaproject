@@ -1,0 +1,5 @@
+python-dotenv==1.2.4
+pyTelegramBotAPI
+Pillow
+psutil
+openai-whisper
