@@ -4,6 +4,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 20:26 | core
+- Время: 2026-12-09 20:26
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-09 20:12 | core
+- Время: 2026-12-09 20:12
+- Проект: core
+- Запрос: push: feat: extensible hotkey registry with add/remove support in AHK template
+- Итог: feat: extensible hotkey registry with add/remove support in AHK template (73c44d1)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-09 20:12 | core
 - Время: 2026-12-09 20:12
 - Проект: core
@@ -60,18 +74,4 @@
 - Итог: Успешно обновлен README.md и отправлен через push.py
 - Файлы: README.md,handoff/SESSION_ROLLING.md
 - Статус: success
-### 2026-12-09 18:04 | core
-- Время: 2026-12-09 18:04
-- Проект: core
-- Запрос: push: docs: add speed/token metrics, dual hot cache and rolling session log docs
-- Итог: docs: add speed/token metrics, dual hot cache and rolling session log docs (b8c7102)
-- Файлы: README.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-09 18:04 | core
-- Время: 2026-12-09 18:04
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->
