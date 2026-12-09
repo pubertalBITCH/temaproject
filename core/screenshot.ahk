@@ -2,10 +2,102 @@
 #SingleInstance Force
 Persistent()
 
-; --- Пути и защита от дублей -------------------------------------------------
-; Один экземпляр скрипта (#SingleInstance Force) и один экземпляр каждой
-; тяжёлой задачи (ProcessWithText + AllowAction) — повторный клик по трею
-; не порождает второй бэкап, пуш, сортировщик или watchdog.
+; ==============================================================================
+; КОСМОДРОМ — Единый настраиваемый конструктор горячих клавиш (AHK v2)
+; ==============================================================================
+; 
+; Уважаемый пользователь! 
+; Этот скрипт является полноценным настраиваемым конструктором горячих клавиш.
+; Весь наш стартовый витринный набор собран в единой карте `HotkeysConfig` ниже.
+; 
+; КАК ЭТИМ ПОЛЬЗОВАТЬСЯ:
+; 
+; а) Переназначить любую клавишу из витринного образца:
+;    Просто измените строковое обозначение комбинации в ключе карты.
+;    Пример: хотите повесить бэкап и пуш не на `^!SC030` (Ctrl+Alt+B), а на `^!n` (Ctrl+Alt+N):
+;    Замените ключа `"Ctrl + Alt + B (SC030)"` / `"^!SC030"` на нужную комбинацию.
+; 
+; б) Добавить сколько угодно своих новых горячих клавиш (для проектов, команд, файлов):
+;    Добавьте новую строку в карту `HotkeysConfig` по аналогии с существующими:
+;    `"Ctrl + Alt + X (SC...)": { action: () => Run("notepad.exe"), desc: "Описание моей новой кнопки" }`
+;    Скрипт автоматически зарегистрирует её и добавит в окно справки и меню трея!
+; 
+; в) Удалить или закомментировать любую ненужную комбинацию без поломки скрипта:
+;    Просто удалите строку из карты или закомментируйте её точку с запятой `;`.
+;    Динамическая регистрация сама обработает только активные элементы.
+; ==============================================================================
+
+global HotkeysConfig := Map(
+    ; 1. Запуск встроенного средства выделения области экрана (Windows Snipping Tool)
+    "F8", Map(
+        "action", (*) => Run("ms-screenclip:"),
+        "desc", "F8 — запуск ms-screenclip: (выделение области экрана)"
+    ),
+    
+    ; 2. Вставка из буфера обмена (альтернатива Ctrl+V через скан-код)
+    "^SC01A", Map(
+        "action", (*) => Send("^v"),
+        "desc", "Ctrl + ] (SC01A) — вставка из буфера обмена (^v)"
+    ),
+    
+    ; 3. Бэкап + синхронизация со всеми репозиториями (Ctrl + Alt + B)
+    "^!SC030", Map(
+        "action", BackupAndPush,
+        "desc", "Ctrl + Alt + B (SC030) — бэкап + GitHub Auto-Sync"
+    ),
+    
+    ; 4. Явный Push через core/push.py (Ctrl + Alt + G)
+    "^!SC022", Map(
+        "action", PushRepo,
+        "desc", "Ctrl + Alt + G (SC022) — Git Push через core/push.py"
+    ),
+    
+    ; 5. Открыть корневую папку проекта в Проводнике (Ctrl + Alt + P)
+    "^!SC019", Map(
+        "action", OpenProjectDir,
+        "desc", "Ctrl + Alt + P (SC019) — открыть папку проекта в Проводнике"
+    ),
+    
+    ; 6. Открыть лог-файл бэкапа в Notepad (Ctrl + Alt + L)
+    "^!SC026", Map(
+        "action", OpenBackupLog,
+        "desc", "Ctrl + Alt + L (SC026) — открыть backup.log в Notepad"
+    ),
+    
+    ; 7. Вызвать всплывающую шпаргалку по всем активным хоткеям (Ctrl + Alt + H)
+    "^!SC023", Map(
+        "action", ShowHelp,
+        "desc", "Ctrl + Alt + H (SC023) — эта шпаргалка"
+    ),
+    
+    ; 8. Меню выбора горячего кэша ИИ (Ctrl + Alt + C)
+    "^!SC02E", Map(
+        "action", ShowContextMenu,
+        "desc", "Ctrl + Alt + C (SC02E) — меню выбора контекста для ИИ"
+    ),
+    
+    ; 9. Живой журнал сессии (санитайз + буфер) (Ctrl + Alt + J)
+    "^!SC024", Map(
+        "action", CopySessionLog,
+        "desc", "Ctrl + Alt + J (SC024) — живой журнал последних шагов (эстафета)"
+    )
+)
+
+; --- Динамическая регистрация горячих клавиш из конфигурационной карты ----------
+
+for key, item in HotkeysConfig
+{
+    try
+    {
+        Hotkey(key, item["action"])
+    }
+    catch as err
+    {
+        TrayTip("Ошибка регистрации хоткея: " . key, "КОСМОДРОМ", 1)
+    }
+}
+
+; --- Пути и инфраструктурные переменные ---------------------------------------
 
 global ROOT := "C:\Users\user\Downloads\temaproject"
 global PYTHONW := "C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe"
@@ -46,7 +138,6 @@ AllowAction(key, minSec)
 
 ProcessWithText(text)
 {
-    ; WMI напрямую (ComObjGet), без powershell.exe и мелькающей консоли.
     wmi := ComObjGet("winmgmts:")
     for proc in wmi.InstancesOf("Win32_Process")
     {
@@ -57,15 +148,11 @@ ProcessWithText(text)
     return false
 }
 
-; Запуск без консольного окна: CreateProcessW + CREATE_NO_WINDOW (0x08000000).
-; RunWait(..., "Hide") не гарантирует отсутствие мелькания консоли, поэтому
-; для консольных python.exe используем явный флаг создания процесса.
 RunHiddenWait(cmd, workDir := "")
 {
     global ROOT, CREATE_NO_WINDOW
     if (workDir = "")
         workDir := ROOT
-    ; STARTUPINFO: 104 байта на x64, 68 на x86; первое поле — cb.
     si := Buffer(A_PtrSize = 8 ? 104 : 68, 0)
     NumPut("UInt", si.Size, si, 0)
     pi := Buffer(A_PtrSize = 8 ? 24 : 16, 0)
@@ -102,31 +189,6 @@ RunPython(script, title)
     TrayTip(title, "КОСМОДРОМ", 1)
     return true
 }
-
-; --- Существующие хоткеи (F8 и Ctrl+SC01A без изменений) ---------------------
-
-; F8 — запуск средства выделения области экрана (ms-screenclip:)
-F8::Run "ms-screenclip:"
-
-; Вставка из буфера обмена
-^SC01A::Send "^v"
-
-; --- Хоткеи панели управления (скан-коды — работают на любой раскладке) ------
-
-; Ctrl + Alt + B (SC030) — бэкап + Git Auto-Sync
-^!SC030::BackupAndPush()
-; Ctrl + Alt + G (SC022) — явный Push через core/push.py
-^!SC022::PushRepo()
-; Ctrl + Alt + P (SC019) — открыть папку проекта в Проводнике
-^!SC019::OpenProjectDir()
-; Ctrl + Alt + L (SC026) — открыть лог-файл backup.log в Notepad
-^!SC026::OpenBackupLog()
-; Ctrl + Alt + H (SC023) — шпаргалка со всеми горячими клавишами скрипта
-^!SC023::ShowHelp()
-; Ctrl + Alt + C (SC02E) — меню выбора горячего кэша для ИИ (общий / фокус TG)
-^!SC02E::ShowContextMenu()
-; Ctrl + Alt + J (SC024) — живой журнал сессии (санитайз + буфер)
-^!SC024::CopySessionLog()
 
 ; --- Действия хоткеев и пунктов меню трея -----------------------------------
 
@@ -189,7 +251,14 @@ OpenBackupLog(*)
 
 ShowHelp(*)
 {
-    MsgBox("Горячие клавиши этого скрипта:`nF8 — запуск ms-screenclip: (выделение области экрана)`nCtrl + ] (SC01A) — вставка из буфера обмена (^v)`nCtrl + Alt + B (SC030) — бэкап + GitHub Auto-Sync`nCtrl + Alt + G (SC022) — Git Push через core/push.py`nCtrl + Alt + P (SC019) — открыть папку проекта в Проводнике`nCtrl + Alt + L (SC026) — открыть backup.log в Notepad`nCtrl + Alt + H (SC023) — эта шпаргалка`nCtrl + Alt + C (SC02E) — меню: 1) Космодром (общий кэш) или 2) ВЕКТОР / TG Bot (фокус)`nCtrl + Alt + J (SC024) — живой журнал последних 10 шагов (эстафета)`n`nПункты трея дублируются защитой по ProcessWithText + таймауту.")
+    global HotkeysConfig
+    helpText := "КОСМОДРОМ: Активные горячие клавиши (Конструктор AHK):`n`n"
+    for key, item in HotkeysConfig
+    {
+        helpText .= item["desc"] . "`n"
+    }
+    helpText .= "`nВы можете свободно переназначать, добавлять или удалять любые комбинации в верхней части скрипта в карте HotkeysConfig!`n`nПункты трея защищены от дубликатов по таймауту и ProcessWithText."
+    MsgBox(helpText, "Шпаргалка КОСМОДРОМ")
 }
 
 ; --- Горячий кэш для ИИ: всплывающее меню выбора (Ctrl+Alt+C) ----------------
@@ -252,7 +321,6 @@ CopySessionLog(*)
         tmpOut := A_Temp "\cosmodrom_session_rolling.txt"
         try FileDelete(tmpOut)
         cmd := '"' exe '" "' SESSION_LOG_PY '" sanitize --in "' SESSION_LOG_MD '" --out "' tmpOut '"'
-        ; CREATE_NO_WINDOW: без мелькающей консоли даже для python.exe.
         if RunHiddenWait(cmd, ROOT) && FileExist(tmpOut)
         {
             try sanitized := FileRead(tmpOut, "UTF-8")
@@ -268,14 +336,12 @@ CopySessionLog(*)
         TrayTip("Журнал пуст — копировать нечего", "КОСМОДРОМ", 1)
         return
     }
-    ; Фолбэк-санитайзер на случай отсутствия Python-скрипта: маскируем типовые секреты.
     sanitized := RegExReplace(sanitized, "i)((?:api[_-]?key|token|secret|password|passwd|pwd|authorization)\s*[:=]\s*)[^\s,;`"']+", "$1***SECRET***")
     sanitized := RegExReplace(sanitized, "\bAIza[0-9A-Za-z_\-]{20,}\b", "***SECRET***")
     sanitized := RegExReplace(sanitized, "\bsk-[A-Za-z0-9_\-]{16,}\b", "***SECRET***")
     sanitized := RegExReplace(sanitized, "\bgh[pousr]_[A-Za-z0-9_]{20,}\b", "***SECRET***")
     sanitized := RegExReplace(sanitized, "\b\d{7,12}:[A-Za-z0-9_\-]{20,}\b", "***SECRET***")
     steps := 0
-    ; считаем шаги по заголовкам "### время | проект"
     for line in StrSplit(sanitized, "`n", "`r")
         if (SubStr(line, 1, 4) = "### ")
             steps += 1
@@ -302,8 +368,6 @@ RestartTgBot(*)
     TrayTip("Перезапуск TG-бота...", "КОСМОДРОМ", 1)
     if FileExist(WATCHDOG_PY) && ProcessWithText(WATCHDOG_PY)
     {
-        ; Watchdog жив: завершаем только ребёнка, он поднимет нового за <= 5 сек
-        ; и не создаст дубль (start_main повторно проверяет порт).
         wmi := ComObjGet("winmgmts:")
         for proc in wmi.InstancesOf("Win32_Process")
         {
@@ -315,7 +379,6 @@ RestartTgBot(*)
         }
         return
     }
-    ; Watchdog не запущен: VBS сам проверит дубли и поднимет ровно один экземпляр.
     if FileExist(START_VBS)
         Run('"' START_VBS '"', ROOT, "Hide")
     else

@@ -4,6 +4,27 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 20:12 | core
+- Время: 2026-12-09 20:12
+- Проект: core
+- Запрос: Докрутить AHK-скрипт горячих клавиш в полноценный настраиваемый конструктор с комментариями-подсказками и динамической регистрацией
+- Итог: Успешно переписан core/screenshot.ahk на единую конфигурационную карту HotkeysConfig с динамической регистрацией и справкой, обновлен README.md
+- Файлы: core/screenshot.ahk, README.md
+- Статус: success
+### 2026-12-09 20:08 | core
+- Время: 2026-12-09 20:08
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-09 20:01 | core
+- Время: 2026-12-09 20:01
+- Проект: core
+- Запрос: push: feat: user-customizable dual hot cache slots and auto-template in new_project.py
+- Итог: feat: user-customizable dual hot cache slots and auto-template in new_project.py (6213595)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-09 20:01 | core
 - Время: 2026-12-09 20:01
 - Проект: core
@@ -51,27 +72,6 @@
 - Проект: core
 - Запрос: push: --help
 - Итог: --help (69dd6f1)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-09 18:03 | core
-- Время: 2026-12-09 18:03
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-09 16:49 | core
-- Время: 2026-12-09 16:49
-- Проект: core
-- Запрос: Провести полный текстовый и технический аудит ВСЕХ файлов документации и скриптов Космодрома
-- Итог: Выполнен аудит документации, исправлены неточности, ссылки и контекст, проведены тесты и пуш
-- Файлы: README.md,handbook,handoff/REPO_MAP.md,handoff/SESSION_ROLLING.md
-- Статус: success
-### 2026-12-09 16:49 | core
-- Время: 2026-12-09 16:49
-- Проект: core
-- Запрос: push: docs: full cross-file audit and link verification
-- Итог: docs: full cross-file audit and link verification (1ed4a66)
 - Файлы: handoff/SESSION_ROLLING.md
 - Статус: pushed
 <!-- session-log:end -->
