@@ -5,7 +5,7 @@
 > Сегодня — закрытый стартовый комплекс для своих. Завтра — публичная витрина,
 > которая показывает, как агент может работать быстро, дёшево и предсказуемо.
 
-![Tests: 463 Passing](https://img.shields.io/badge/Tests%3A%20463%20Passing-4F46E5?style=for-the-badge&labelColor=0B1021)
+![Tests: 85 Passing](https://img.shields.io/badge/Tests%3A%2085%20Passing-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![MODULES: 70](https://img.shields.io/badge/MODULES%3A%2070-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![SYMBOLS: 561](https://img.shields.io/badge/SYMBOLS%3A%20561-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![Token Economy -85%](https://img.shields.io/badge/Token%20Economy--85%25-4F46E5?style=for-the-badge&labelColor=0B1021)
@@ -96,11 +96,11 @@ python core/setup.py
 ## Продукты
 
 - [`projects/tg_control`](projects/tg_control/README.md) — `tg-control-bot`: закрытый
-  Telegram-пульт команды с **357 тестами**, Whisper-заметками, конвейером файлов, серверным пультом,
+  Telegram-пульт команды с **377+ тестами**, Whisper-заметками, конвейером файлов, серверным пультом,
   GitHub-радаром, **умным авто-роутером ИИ** без ручных тумблеров (Google/OpenRouter/Groq/OpenAI,
   шифрованный **мульти-сейф до 5 API-ключей** с автопереключением, автоудаление голоса,
   заметки/проекты/напоминания и `.ics`), честной Визиткой и правовым блоком **152-ФЗ**,
-  плюс VPS-комплект `deploy/` для быстрого 24/7-запуска на Ubuntu.
+  плюс VPS-комплект `deploy/` (включая универсальный `core/deploy.py` с авто-откатом) для быстрого 24/7-запуска на Ubuntu.
 - [`projects/downloads_cleaner`](projects/downloads_cleaner/README.md) — `downloads-cleaner`:
   умная сортировка папки «Загрузки» без сети и секретов (кандидат в Public).
 

@@ -7,7 +7,7 @@
 set -e
 
 SOCAT_PORT=8443
-FINLAND_IP=104.128.143.13
+FINLAND_IP="<PROXY_IP>"
 FINLAND_PORT=443
 
 # Проверяем, занят ли порт 8443

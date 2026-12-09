@@ -4,7 +4,7 @@
 # Использует setsid для запуска в фоне без форкинга
 
 PORT=8443
-FINLAND_IP=104.128.143.13
+FINLAND_IP="<PROXY_IP>"
 FINLAND_PORT=443
 
 # Убиваем все старые процессы socat

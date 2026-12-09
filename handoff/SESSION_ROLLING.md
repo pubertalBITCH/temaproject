@@ -4,6 +4,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 16:00 | core
+- Время: 2026-12-09 16:00
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-09 15:48 | core
+- Время: 2026-12-09 15:48
+- Проект: core
+- Запрос: push: chore: initialize clean public history
+- Итог: chore: initialize clean public history (3eb2a4e)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-09 15:47 | core
 - Время: 2026-12-09 15:47
 - Проект: core
@@ -60,18 +74,4 @@
 - Итог: VPS deployment successful via local cache image, container healthy and operational
 - Файлы: update.ps1
 - Статус: success
-### 2026-12-09 15:11 | core
-- Время: 2026-12-09 15:11
-- Проект: core
-- Запрос: push: chore: silent clean without noise, cleanup dead files and add E2E test
-- Итог: chore: silent clean without noise, cleanup dead files and add E2E test (67bed7b)
-- Файлы: README.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-09 15:11 | core
-- Время: 2026-12-09 15:11
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->

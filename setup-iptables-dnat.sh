@@ -6,7 +6,7 @@
 set -e
 
 LOCAL_PORT=8443
-FINLAND_IP=104.128.143.13
+FINLAND_IP="<PROXY_IP>"
 FINLAND_PORT=443
 
 echo "=== НАСТРОЙКА ПРЯМОГО IPTABLES DNAT ==="
@@ -63,8 +63,8 @@ if [ "$IFACE" = "eth0" ] || [ "$IFACE" = "ens3" ]; then
     iptables -t mangle -F
     
     # Setup DNAT forwarding
-    iptables -t nat -A PREROUTING -p tcp --dport 8443 -j DNAT --to-destination 104.128.143.13:443
-    iptables -t nat -A POSTROUTING -p tcp -d 104.128.143.13 --dport 443 -j MASQUERADE
+    iptables -t nat -A PREROUTING -p tcp --dport 8443 -j DNAT --to-destination <PROXY_IP>:443
+    iptables -t nat -A POSTROUTING -p tcp -d <PROXY_IP> --dport 443 -j MASQUERADE
     
     # MSS clamping for mobile networks
     iptables -t mangle -A POSTROUTING -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --clamp-mss-to-pmtu
