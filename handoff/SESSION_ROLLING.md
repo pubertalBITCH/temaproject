@@ -4,6 +4,27 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 16:11 | core
+- Время: 2026-12-09 16:11
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-09 16:00 | core
+- Время: 2026-12-09 16:00
+- Проект: core
+- Запрос: Навести финальный глянец в корне репозитория и README перед Public
+- Итог: Временные файлы перенесены в archive/root_cleanup, убраны реальные IP в socat/iptables скриптах и заменены на плейсхолдеры, актуализировано описание тестов (377+) и core/deploy.py в README.md, запущен core/push.py
+- Файлы: README.md, vless-socat.service, setup-iptables-dnat.sh, archive/root_cleanup/*
+- Статус: success
+### 2026-12-09 16:00 | core
+- Время: 2026-12-09 16:00
+- Проект: core
+- Запрос: push: Финальный глянец в корне и README перед Public, зачистка временных файлов
+- Итог: Финальный глянец в корне и README перед Public, зачистка временных файлов (bd84bb3)
+- Файлы: README.md, archive/root_cleanup/check_import.py, archive/root_cleanup/fix_tests.py, archive/root_cleanup/fix_tests2.py, archive/root_cleanup/fix_tests_final.py, archive/root_cleanup/run_tests.py (+41)
+- Статус: pushed
 ### 2026-12-09 16:00 | core
 - Время: 2026-12-09 16:00
 - Проект: core
@@ -52,26 +73,5 @@
 - Запрос: Pre-Public security audit and unified deploy.py
 - Итог: Sanitized secrets/IPs, added core/deploy.py and test_deploy.py, 463 tests passing
 - Файлы: core/deploy.py, core/tests/test_deploy.py, core/push.py, core/session_log.py
-- Статус: success
-### 2026-12-09 15:25 | core
-- Время: 2026-12-09 15:25
-- Проект: core
-- Запрос: push: security: full pre-public audit, sanitize secrets and safe deploy
-- Итог: security: full pre-public audit, sanitize secrets and safe deploy (e5bc26c)
-- Файлы: .env.example, README.md, core/deploy.py, core/push.py, core/session_log.py, core/tests/test_deploy.py (+6)
-- Статус: pushed
-### 2026-12-09 15:25 | core
-- Время: 2026-12-09 15:25
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-09 15:13 | tg_control
-- Время: 2026-12-09 15:13
-- Проект: tg_control
-- Запрос: Deploy to VPS 194.53.53.98 via update.ps1
-- Итог: VPS deployment successful via local cache image, container healthy and operational
-- Файлы: update.ps1
 - Статус: success
 <!-- session-log:end -->
