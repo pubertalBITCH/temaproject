@@ -9,6 +9,20 @@
 ### 2026-12-09 20:52 | core
 - Время: 2026-12-09 20:52
 - Проект: core
+- Запрос: Check session log append after push
+- Итог: OK
+- Файлы: core/session_log.py
+- Статус: active
+### 2026-12-09 20:52 | core
+- Время: 2026-12-09 20:52
+- Проект: core
+- Запрос: push: feat: enforce 80/20 traffic light gate in push.py, hot cache and session log
+- Итог: feat: enforce 80/20 traffic light gate in push.py, hot cache and session log (f3a0ad5)
+- Файлы: README.md, core/push.py, core/tests/test_traffic_light.py, handoff/PROJECT_CONTEXT.md, handoff/REPO_MAP.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
+### 2026-12-09 20:52 | core
+- Время: 2026-12-09 20:52
+- Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
 - Файлы: -
@@ -57,20 +71,6 @@
 - Статус: success
 ### 2026-12-09 20:08 | core
 - Время: 2026-12-09 20:08
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-09 20:01 | core
-- Время: 2026-12-09 20:01
-- Проект: core
-- Запрос: push: feat: user-customizable dual hot cache slots and auto-template in new_project.py
-- Итог: feat: user-customizable dual hot cache slots and auto-template in new_project.py (6213595)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-09 20:01 | core
-- Время: 2026-12-09 20:01
 - Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
