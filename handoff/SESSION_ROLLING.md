@@ -4,6 +4,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 15:46 | core
+- Время: 2026-12-09 15:46
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-09 15:46 | core
+- Время: 2026-12-09 15:46
+- Проект: core
+- Запрос: Prepare repositories for public open release with clean history
+- Итог: Successfully rebuilt git history with orphan-branch clean-release, verified 0 IP/secret matches in git log --all -p, pushed to origin/main
+- Файлы: all
+- Статус: success
 ### 2026-12-09 15:26 | core
 - Время: 2026-12-09 15:26
 - Проект: core
@@ -60,18 +74,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-09 12:48 | tg_control
-- Время: 2026-12-09 12:48
-- Проект: tg_control
-- Запрос: Задеплой Этап 2 TTS на VPS 194.53.53.98
-- Итог: OpenRouter-ключ удалён из .env (Gemini/Groq оставлены). Образ пересобран из текущего tg-control-bot:latest (Docker Hub недоступен) с gTTS+aiohttp-socks, контейнер healthy, edge-tts через socks-прокси + рабочий gTTS fa...
-- Файлы: .env (VPS), Dockerfile.vps (VPS), src/services/tts.py
-- Статус: deployed
-### 2026-12-09 12:21 | core
-- Время: 2026-12-09 12:21
-- Проект: core
-- Запрос: push: fix: reliable TTS with gTTS fallback and button lock
-- Итог: fix: reliable TTS with gTTS fallback and button lock (1120472)
-- Файлы: README.md, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md
-- Статус: pushed
 <!-- session-log:end -->
