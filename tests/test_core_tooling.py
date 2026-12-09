@@ -209,11 +209,15 @@ class NewProjectTestCase(unittest.TestCase):
                 project_dir / "src" / "main.py",
                 project_dir / "tests" / "test_demo_tool.py",
                 project_dir / "requirements.txt",
+                project_dir / "PROJECT_CONTEXT.md",
                 root / ".opencode" / "skills" / "demo_tool-dev" / "SKILL.md",
             ]
             for path in required:
                 with self.subTest(path=path):
                     self.assertTrue(path.is_file())
+
+            project_context = (project_dir / "PROJECT_CONTEXT.md").read_text(encoding="utf-8")
+            self.assertIn("[ДИРЕКТИВА СВЕТОФОРА 80/20]", project_context)
 
             main_source = (project_dir / "src" / "main.py").read_text(encoding="utf-8")
             self.assertEqual(

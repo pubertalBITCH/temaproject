@@ -9,6 +9,13 @@
 ### 2026-12-09 20:52 | core
 - Время: 2026-12-09 20:52
 - Проект: core
+- Запрос: push: feat: update session rolling log entry
+- Итог: feat: update session rolling log entry (a32b1c4)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
+### 2026-12-09 20:52 | core
+- Время: 2026-12-09 20:52
+- Проект: core
 - Запрос: Check session log append after push
 - Итог: OK
 - Файлы: core/session_log.py
@@ -69,11 +76,4 @@
 - Итог: Успешно переписан core/screenshot.ahk на единую конфигурационную карту HotkeysConfig с динамической регистрацией и справкой, обновлен README.md
 - Файлы: core/screenshot.ahk, README.md
 - Статус: success
-### 2026-12-09 20:08 | core
-- Время: 2026-12-09 20:08
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->
