@@ -7,6 +7,20 @@
 ### 2026-12-09 16:25 | core
 - Время: 2026-12-09 16:25
 - Проект: core
+- Запрос: Исправлены опечатки в README.md, добавлен deploy.py и --deploy в push.py, убраны привязки к Windows (горячие клавиши), серверные скрипты перемещены в archive/server_infra/
+- Итог: Успешно обновлен README.md, структура корня очищена, изменения запущены через push.py
+- Файлы: README.md, archive/server_infra/*
+- Статус: success
+### 2026-12-09 16:25 | core
+- Время: 2026-12-09 16:25
+- Проект: core
+- Запрос: push: docs: fix README typos, document deploy.py and clean server scripts from root
+- Итог: docs: fix README typos, document deploy.py and clean server scripts from root (ebe2948)
+- Файлы: README.md, SOCAT_OPTIMIZATION_SUMMARY.md, archive/server_infra/SOCAT_OPTIMIZATION_SUMMARY.md, archive/server_infra/network-optimization.sh, archive/server_infra/setup-iptables-dnat.sh, archive/server_infra/setup-socat-iptables.sh (+10)
+- Статус: pushed
+### 2026-12-09 16:25 | core
+- Время: 2026-12-09 16:25
+- Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
 - Файлы: -
@@ -60,18 +74,4 @@
 - Итог: docs: polish public README showcase for v1.0.0 (5e8f083)
 - Файлы: README.md, handoff/SESSION_ROLLING.md
 - Статус: pushed
-### 2026-12-09 16:11 | core
-- Время: 2026-12-09 16:11
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-09 16:00 | core
-- Время: 2026-12-09 16:00
-- Проект: core
-- Запрос: Навести финальный глянец в корне репозитория и README перед Public
-- Итог: Временные файлы перенесены в archive/root_cleanup, убраны реальные IP в socat/iptables скриптах и заменены на плейсхолдеры, актуализировано описание тестов (377+) и core/deploy.py в README.md, запущен core/push.py
-- Файлы: README.md, vless-socat.service, setup-iptables-dnat.sh, archive/root_cleanup/*
-- Статус: success
 <!-- session-log:end -->
