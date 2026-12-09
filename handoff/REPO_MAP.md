@@ -66,4 +66,4 @@
 - `projects/tg_control/src/services/network.py` — Сетевой backoff polling Telegram: 2 -> 5 -> 15 -> 30 сек без спама ошибками.
 - `projects/tg_control/src/services/progress.py` — Живой потоковый прогресс-бар в Telegram без спама API (≤1 правки в 2 сек).
 - `projects/tg_control/src/services/security_scanner.py` — Антифишинг и сканер безопасности ссылок/файлов (🛡️ Проверка).
-… ещё 40 строк; лимит 70.
+… ещё 41 строк; лимит 70.
