@@ -4,6 +4,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-09 15:47 | core
+- Время: 2026-12-09 15:47
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-09 15:47 | core
+- Время: 2026-12-09 15:47
+- Проект: core
+- Запрос: push: chore: initialize clean public history
+- Итог: chore: initialize clean public history (52ad985)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-09 15:46 | core
 - Время: 2026-12-09 15:46
 - Проект: core
@@ -55,20 +69,6 @@
 - Статус: pushed
 ### 2026-12-09 15:11 | core
 - Время: 2026-12-09 15:11
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-09 15:10 | tg_control
-- Время: 2026-12-09 15:10
-- Проект: tg_control
-- Запрос: Verify repository state, complete silent clean without noise, cleanup dead duplicates, add E2E test, pass all tests
-- Итог: All 463 tests passing successfully, silent clean with preserved Reply keyboard verified via E2E test
-- Файлы: projects/tg_control/src/ui/cleaner.py,projects/tg_control/tests/test_e2e_clean_flow.py
-- Статус: success
-### 2026-12-09 15:10 | core
-- Время: 2026-12-09 15:10
 - Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
