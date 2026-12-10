@@ -14,3 +14,5 @@ ideas_inbox.json
 logs/
 handoff/.showcase_counter.json
 INFRA_PASSPORT.md
+
+*.local.md
