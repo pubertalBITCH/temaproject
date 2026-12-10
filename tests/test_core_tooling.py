@@ -1,6 +1,7 @@
 """Тесты системных генераторов КОСМОДРОМА: карта репозитория и новый проект."""
 
 import ast
+import io
 import json
 import os
 import re
@@ -1092,7 +1093,8 @@ class AhkTrayAuditTestCase(unittest.TestCase):
             self.assertRegex(self.source, rf"(?m)^{func}\(\*\)\s*\{{")
 
     def test_referenced_python_and_scripts_exist(self):
-        root, text = self._read()
+        root = push.ROOT
+        text = self.source
         for name, rel in {
             "WATCHDOG_PY": "projects/my_project/src/watchdog.py",
             "START_VBS": "projects/my_project/start_bot.vbs",

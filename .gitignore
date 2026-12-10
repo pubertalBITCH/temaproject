@@ -15,4 +15,9 @@ logs/
 handoff/.showcase_counter.json
 INFRA_PASSPORT.md
 
+# Temporary and report patterns
+_tmp_*
+*_tmp*
+weekly_report*.py
+
 *.local.md
