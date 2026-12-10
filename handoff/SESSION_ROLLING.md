@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 00:21 | tg_control
+- Время: 2026-12-11 00:21
+- Проект: tg_control
+- Запрос: Step 2/19: task complexity classifier and soft model downgrade
+- Итог: Added complexity routing, quota-based soft downgrade with notice, and token usage recording in gemini_ai.py
+- Файлы: projects/tg_control/src/services/gemini_ai.py,projects/tg_control/src/texts.py,projects/tg_control/tests/test_gemini_ai.py,BACKLOG.md
+- Статус: SUCCESS
 ### 2026-12-10 17:46 | core
 - Время: 2026-12-10 17:46
 - Проект: core
@@ -69,12 +76,5 @@
 - Запрос: push: docs: set exact v1.0.0 README text
 - Итог: docs: set exact v1.0.0 README text (caf98a4)
 - Файлы: README.md
-- Статус: pushed
-### 2026-12-10 13:33 | core
-- Время: 2026-12-10 13:33
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
 - Статус: pushed
 <!-- session-log:end -->
