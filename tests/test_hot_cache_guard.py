@@ -43,5 +43,24 @@ class HotCacheDirectivesTestCase(unittest.TestCase):
                 )
 
 
+class HotCacheNoPrivateProjectsTestCase(unittest.TestCase):
+    """Публичный горячий кэш не должен упоминать закрытые приватные проекты."""
+
+    HOT_CACHE = Path(__file__).parent.parent / "handoff" / "PROJECT_CONTEXT.md"
+    PRIVATE_MARKERS = ("tg_control", "tg-control", "vektor", "BOT_CONTEXT")
+
+    def test_hot_cache_does_not_mention_private_projects(self):
+        """В публичном handoff/PROJECT_CONTEXT.md нет названий приватных проектов."""
+        self.assertTrue(self.HOT_CACHE.exists(), f"Файл не найден: {self.HOT_CACHE}")
+        text = self.HOT_CACHE.read_text(encoding="utf-8").lower()
+        for marker in self.PRIVATE_MARKERS:
+            with self.subTest(marker=marker):
+                self.assertNotIn(
+                    marker.lower(),
+                    text,
+                    f"Приватный проект упомянут в публичном hot cache: {marker}",
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
