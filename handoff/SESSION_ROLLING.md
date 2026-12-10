@@ -6,6 +6,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-10 08:57 | core
+- Время: 2026-12-10 08:57
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-10 08:57 | tg_control
+- Время: 2026-12-10 08:57
+- Проект: tg_control
+- Запрос: E2E user journey tests (trial, voice->ENCv1 vault, TTS, /routine)
+- Итог: Added 4 end-to-end tests in projects/tg_control/tests/test_e2e_user_journeys.py; pytest target file: 4 passed.
+- Файлы: projects/tg_control/tests/test_e2e_user_journeys.py
+- Статус: ok
 ### 2026-12-09 21:08 | downloads_cleaner
 - Время: 2026-12-09 21:08
 - Проект: downloads_cleaner
@@ -62,18 +76,4 @@
 - Итог: Обновлен README.md в соответствии с требованиями, выполнен push
 - Файлы: README.md
 - Статус: OK
-### 2026-12-09 20:27 | core
-- Время: 2026-12-09 20:27
-- Проект: core
-- Запрос: push: docs: rewrite README with punchy non-repetitive feature overview
-- Итог: docs: rewrite README with punchy non-repetitive feature overview (d1a7388)
-- Файлы: README.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-09 20:26 | core
-- Время: 2026-12-09 20:26
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->
