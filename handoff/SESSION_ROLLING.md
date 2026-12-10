@@ -7,6 +7,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 00:36 | tg_control
+- Время: 2026-12-11 00:36
+- Проект: tg_control
+- Запрос: Step 3/19: text chunking and embeddings service for semantic RAG
+- Итог: Created rag_index.py with semantic chunking, proxy-routed embeddings, and hybrid scoring with unit tests
+- Файлы: projects/tg_control/src/services/rag_index.py,projects/tg_control/src/config.py,projects/tg_control/tests/test_rag_index.py,BACKLOG.md
+- Статус: SUCCESS
+### 2026-12-11 00:21 | core
+- Время: 2026-12-11 00:21
+- Проект: core
+- Запрос: push: feat(ai): add complexity router and soft quota downgrade
+- Итог: feat(ai): add complexity router and soft quota downgrade (1332a5e)
+- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-11 00:21 | tg_control
 - Время: 2026-12-11 00:21
 - Проект: tg_control
@@ -63,18 +77,4 @@
 - Итог: Создан BACKLOG.md, обновлен BOT_CONTEXT.md, запушено в origin/main
 - Файлы: projects/tg_control/BACKLOG.md, projects/tg_control/BOT_CONTEXT.md
 - Статус: success
-### 2026-12-10 14:12 | core
-- Время: 2026-12-10 14:12
-- Проект: core
-- Запрос: Update README.md text to exact v1.0.0 specification on main and merge to dev
-- Итог: Successfully updated README.md, pushed via core/push.py --green, merged to dev and pushed.
-- Файлы: README.md
-- Статус: SUCCESS
-### 2026-12-10 14:11 | core
-- Время: 2026-12-10 14:11
-- Проект: core
-- Запрос: push: docs: set exact v1.0.0 README text
-- Итог: docs: set exact v1.0.0 README text (caf98a4)
-- Файлы: README.md
-- Статус: pushed
 <!-- session-log:end -->
