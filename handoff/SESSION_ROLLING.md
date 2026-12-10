@@ -6,6 +6,41 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-10 09:11 | core
+- Время: 2026-12-10 09:11
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-10 09:11 | core
+- Время: 2026-12-10 09:11
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-10 09:11 | core
+- Время: 2026-12-10 09:11
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-10 09:11 | core
+- Время: 2026-12-10 09:11
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-10 08:58 | core
+- Время: 2026-12-10 08:58
+- Проект: core
+- Запрос: push: test: add end-to-end user journey tests
+- Итог: test: add end-to-end user journey tests (5a3a387)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-10 08:57 | core
 - Время: 2026-12-10 08:57
 - Проект: core
@@ -41,39 +76,4 @@
 - Итог: chore: include 80/20 traffic light directive in new_project template (489ca1b)
 - Файлы: core/new_project.py, handoff/SESSION_ROLLING.md, tests/test_core_tooling.py
 - Статус: pushed
-### 2026-12-09 20:52 | core
-- Время: 2026-12-09 20:52
-- Проект: core
-- Запрос: push: feat: update session rolling log entry
-- Итог: feat: update session rolling log entry (a32b1c4)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-09 20:52 | core
-- Время: 2026-12-09 20:52
-- Проект: core
-- Запрос: Check session log append after push
-- Итог: OK
-- Файлы: core/session_log.py
-- Статус: active
-### 2026-12-09 20:52 | core
-- Время: 2026-12-09 20:52
-- Проект: core
-- Запрос: push: feat: enforce 80/20 traffic light gate in push.py, hot cache and session log
-- Итог: feat: enforce 80/20 traffic light gate in push.py, hot cache and session log (f3a0ad5)
-- Файлы: README.md, core/push.py, core/tests/test_traffic_light.py, handoff/PROJECT_CONTEXT.md, handoff/REPO_MAP.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-09 20:52 | core
-- Время: 2026-12-09 20:52
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-09 20:27 | core
-- Время: 2026-12-09 20:27
-- Проект: core
-- Запрос: Замени текст корневого README.md
-- Итог: Обновлен README.md в соответствии с требованиями, выполнен push
-- Файлы: README.md
-- Статус: OK
 <!-- session-log:end -->

@@ -99,9 +99,43 @@ class TemplateTest(unittest.TestCase):
     def test_required_files_exist(self):
         """Обязательные файлы шаблона на месте."""
         root = Path(__file__).resolve().parents[1]
-        for rel in ("src/__init__.py", "src/main.py", "requirements.txt"):
+        for rel in ("src/__init__.py", "src/main.py", "requirements.txt",
+                    "PROJECT_CONTEXT.md", "BACKLOG.md",
+                    "tests/test_regression_e2e.py"):
             with self.subTest(rel=rel):
                 self.assertTrue((root / rel).is_file())
+
+
+if __name__ == "__main__":
+    unittest.main()
+''',
+    )
+    _write(
+        project_dir / "tests" / "test_regression_e2e.py",
+        f'''"""E2E и регресс проекта {name}: одна ошибка = один вечный тест.
+
+Правило: после каждого исправления добавляй отдельный test_* ниже,
+чтобы найденная ошибка больше никогда не вернулась.
+"""
+
+import unittest
+from pathlib import Path
+
+
+class RegressionE2ETestCase(unittest.TestCase):
+    """Базовый smoke: каркас проекта собран целиком."""
+
+    def test_project_smoke(self):
+        """Обязательные артефакты проекта на месте."""
+        root = Path(__file__).resolve().parents[1]
+        for rel in ("src/main.py", "PROJECT_CONTEXT.md", "BACKLOG.md"):
+            with self.subTest(rel=rel):
+                self.assertTrue((root / rel).is_file())
+
+    # Шаблон вечного теста: скопируй и назови по багу.
+    # def test_regression_<краткое_имя_бага>(self):
+    #     """Баг: <что сломалось>. Ожидание: <что должно быть>."""
+    #     ...
 
 
 if __name__ == "__main__":
@@ -113,12 +147,43 @@ if __name__ == "__main__":
         f"# Зависимости проекта {name}; добавлять по мере необходимости.\n",
     )
     _write(
+        project_dir / "BACKLOG.md",
+        f'''# BACKLOG.md — {name}: вечная память идей
+
+> Безлимитный список идей, черновиков и недоработок. В горячий кэш не грузится автоматически:
+> перед новой идеей сверяйся с реестром фич в `PROJECT_CONTEXT.md` и с `handoff/SYMBOLS.md`.
+
+## ⏳ Идеи
+- [ ] Первая идея: опиши цель и ожидаемый результат.
+
+## 🟡 В работе
+- (пусто)
+
+## ✅ Готово
+- [x] Каркас проекта создан генератором `core/new_project.py`.
+''',
+    )
+    _write(
         project_dir / "PROJECT_CONTEXT.md",
         f'''# PROJECT_CONTEXT.md — КОСМОДРОМ ({name})
 
-[ДИРЕКТИВА СВЕТОФОРА 80/20]: Никогда не смешивай 🟢 мелкие правки (≤3 файлов) и 🔴 сложные задачи в один промпт для агента. Всегда дели ответ на отдельные изолированные промпты с флагами --green или --red для core/push.py.
+[ДИРЕКТИВА СВЕТОФОРА 80/20]: Никогда не смешивай 🟢 мелкие правки (≤3 файлов) и 🔴 сложные задачи в один промпт. Всегда выдавай раздельными промптами с флагами --green или --red.
+[РЕВИЗИЯ ИДЕЙ]: Перед реализацией новой идеи проверь реестр фич ниже, BACKLOG.md и SYMBOLS.md — если скелет уже есть, продолжай от него, а не с нуля.
 
-> Контекст и детали проекта `{name}`.
+> Контекст и детали проекта `{name}`. Карта — `handoff/REPO_MAP.md`, символы — `handoff/SYMBOLS.md`.
+
+## 1. Репозиторий и запуск
+- Код: `src/main.py` (`main(argv=None) -> int`), пакет `src/`.
+- Тесты: `python -m unittest discover -s projects/{name}/tests`.
+
+## 2. Реестр фич (маячок)
+- ✅ Готово: каркас проекта и smoke-тесты.
+- 🟡 В работе: —
+- ⏳ Идеи: см. `BACKLOG.md` (безлимитный список, в кэш не грузится).
+
+## 3. Правила
+- Одна ошибка = один вечный тест в `tests/test_regression_e2e.py`.
+- Секреты только в `.env`: не читать, не выводить, не коммитить.
 ''',
     )
     _write(
@@ -138,11 +203,14 @@ description: Ленивый скилл для projects/{name}; загружат�
 2. Открой нужный модуль шапкой `limit=30`, а не целиком.
 3. Тесты: `python -m unittest discover -s projects/{name}/tests`.
 4. Зависимости добавляй в `projects/{name}/requirements.txt`.
+5. Новые идеи — в `BACKLOG.md`; реестр фич — в `PROJECT_CONTEXT.md`.
 
 ## Контракт
 - `src/main.py`: `main(argv=None) -> int`, эффекты — stdout.
 - `src/__init__.py`: пакет проекта.
 - `tests/test_{name}.py`: smoke-проверка наличия файлов.
+- `tests/test_regression_e2e.py`: один исправленный баг = один вечный тест.
+- `BACKLOG.md`: безлимитные идеи, не грузится в горячий кэш.
 
 Не читай `handoff/CHANGELOG_ARCHIVE.md` без прямого запроса.
 ''',

@@ -22,5 +22,26 @@ class HotCacheLineLimitTestCase(unittest.TestCase):
         )
 
 
+class HotCacheDirectivesTestCase(unittest.TestCase):
+    """Шапка-директива кэша обязательна: случайно удалить её нельзя."""
+
+    HOT_CACHE = Path(__file__).parent.parent / "handoff" / "PROJECT_CONTEXT.md"
+    DIRECTIVES = (
+        "[ДИРЕКТИВА СВЕТОФОРА 80/20]",
+        "[РЕВИЗИЯ ИДЕЙ]",
+    )
+
+    def test_required_directives_are_present(self):
+        """Обе директивы есть отдельными непустыми строками шапки."""
+        self.assertTrue(self.HOT_CACHE.exists(), f"Файл не найден: {self.HOT_CACHE}")
+        lines = [line.strip() for line in self.HOT_CACHE.read_text(encoding="utf-8").splitlines()]
+        for marker in self.DIRECTIVES:
+            with self.subTest(marker=marker):
+                self.assertTrue(
+                    any(line.startswith(marker) for line in lines),
+                    f"Удалена обязательная директива горячего кэша: {marker}",
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

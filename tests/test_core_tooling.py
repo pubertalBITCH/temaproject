@@ -208,8 +208,10 @@ class NewProjectTestCase(unittest.TestCase):
                 project_dir / "src" / "__init__.py",
                 project_dir / "src" / "main.py",
                 project_dir / "tests" / "test_demo_tool.py",
+                project_dir / "tests" / "test_regression_e2e.py",
                 project_dir / "requirements.txt",
                 project_dir / "PROJECT_CONTEXT.md",
+                project_dir / "BACKLOG.md",
                 root / ".opencode" / "skills" / "demo_tool-dev" / "SKILL.md",
             ]
             for path in required:
@@ -218,6 +220,19 @@ class NewProjectTestCase(unittest.TestCase):
 
             project_context = (project_dir / "PROJECT_CONTEXT.md").read_text(encoding="utf-8")
             self.assertIn("[ДИРЕКТИВА СВЕТОФОРА 80/20]", project_context)
+            self.assertIn("[РЕВИЗИЯ ИДЕЙ]", project_context)
+            self.assertIn("Реестр фич (маячок)", project_context)
+            for marker in ("✅ Готово:", "🟡 В работе:", "⏳ Идеи:", "BACKLOG.md"):
+                with self.subTest(marker=marker):
+                    self.assertIn(marker, project_context)
+            non_empty = [ln for ln in project_context.splitlines() if ln.strip()]
+            self.assertLessEqual(len(non_empty), 40)
+
+            regression = (project_dir / "tests" / "test_regression_e2e.py").read_text(
+                encoding="utf-8")
+            self.assertIn("test_project_smoke", regression)
+            backlog = (project_dir / "BACKLOG.md").read_text(encoding="utf-8")
+            self.assertIn("вечная память идей", backlog)
 
             main_source = (project_dir / "src" / "main.py").read_text(encoding="utf-8")
             self.assertEqual(
@@ -998,6 +1013,7 @@ class PushResilienceTestCase(unittest.TestCase):
                                   return_value={"just_notified": False}), \
                 mock.patch.object(push, "update_symbol_badges", return_value=[]), \
                 mock.patch.object(push, "sync_all_repo_about", return_value=[]), \
+                mock.patch.object(push, "_get_git_diff_stats", return_value=(10, 500)), \
                 mock.patch.object(push, "run", side_effect=fake_run), \
                 mock.patch.object(push.subprocess, "run",
                                   return_value=SimpleNamespace(returncode=0, stdout="", stderr="")), \
@@ -1008,6 +1024,53 @@ class PushResilienceTestCase(unittest.TestCase):
         self.assertIn(("symbols", push.ROOT), calls)
         self.assertLess(calls.index(("symbols", push.ROOT)),
                         calls.index(("git", ("git", "add", "-A"))))
+
+
+class RedPushCacheHintTestCase(unittest.TestCase):
+    """--red пуш напоминает обновить горячий кэш, если он не менялся."""
+
+    def _run_push(self, commit_files):
+        def fake_run(cmd, **kwargs):
+            quiet = cmd == ["git", "diff", "--cached", "--quiet"]
+            return SimpleNamespace(returncode=1 if quiet else 0, stdout="", stderr="")
+
+        def fake_subprocess_run(cmd, **kwargs):
+            stdout = ""
+            if list(cmd[:2]) == ["git", "show"]:
+                stdout = "\n".join(commit_files) + "\n"
+            return SimpleNamespace(returncode=0, stdout=stdout, stderr="")
+
+        nested = mock.Mock(return_value=[])
+        with mock.patch.dict(sys.modules, {"auto_backup": auto_backup, "repo_index": repo_index}), \
+                mock.patch.object(push, "_get_git_diff_stats", return_value=(10, 500)), \
+                mock.patch.object(push, "collect_test_counts", return_value={}), \
+                mock.patch.object(push, "update_test_badges", return_value=[]), \
+                mock.patch.object(auto_backup, "generate_repo_map",
+                                  return_value=push.ROOT / "handoff" / "REPO_MAP.md"), \
+                mock.patch.object(repo_index, "generate_symbols",
+                                  return_value=push.ROOT / "handoff" / "SYMBOLS.md"), \
+                mock.patch.object(push, "update_symbol_badges", return_value=[]), \
+                mock.patch.object(push, "sync_all_repo_about", return_value=[]), \
+                mock.patch.object(auto_backup, "sync_nested_repos", nested), \
+                mock.patch.object(auto_backup, "update_showcase_counter",
+                                  return_value={"just_notified": False}), \
+                mock.patch.object(push, "run", side_effect=fake_run), \
+                mock.patch.object(push.subprocess, "run", side_effect=fake_subprocess_run), \
+                mock.patch("builtins.print") as printed:
+            code = push.main(["msg", "--red"])
+        return code, "\n".join(str(call.args[0]) for call in printed.call_args_list)
+
+    def test_red_push_hints_when_hot_cache_not_in_commit(self):
+        """Крупный пуш без правки кэша — печатается короткий совет."""
+        code, report = self._run_push(["core/push.py"])
+        self.assertEqual(code, 0)
+        self.assertIn(push.RED_CACHE_HINT, report)
+
+    def test_red_push_is_quiet_when_hot_cache_updated(self):
+        """Если PROJECT_CONTEXT.md вошёл в коммит, совет не нужен."""
+        code, report = self._run_push(["core/push.py", "handoff/PROJECT_CONTEXT.md"])
+        self.assertEqual(code, 0)
+        self.assertNotIn("Прошёл крупный --red пуш", report)
 
 
 class AhkTrayAuditTestCase(unittest.TestCase):

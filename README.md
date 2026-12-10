@@ -34,7 +34,7 @@
 - `python core/auto_backup.py` — запуск тихого бэкапа и проверка репозиториев.
 - `python core/update.py` — проверка и применение обновлений ядра.
 - `python core/session_log.py` — управление журналом эстафеты сессий.
-- `python core/new_project.py <name>` — генерация заготовки нового проекта в `projects/<name>/`.
+- `python core/new_project.py <name>` — генерация заготовки нового проекта в `projects/<name>/` (включая вечную память идей `BACKLOG.md` и каркас регресс-тестов `tests/test_regression_e2e.py`, где одна ошибка = один вечный тест).
 
 ---
 

@@ -36,6 +36,11 @@ BADGE_TARGETS = {
     ROOT / "projects/tg_control/README.md": "tg_control",
     ROOT / "projects/downloads_cleaner/README.md": "downloads_cleaner",
 }
+HOT_CACHE_REL = "handoff/PROJECT_CONTEXT.md"
+RED_CACHE_HINT = (
+    "💡 Совет: Прошёл крупный --red пуш. Проверь, не пора ли обновить "
+    "строчку статуса в горячем кэше (PROJECT_CONTEXT.md)."
+)
 
 
 def run(cmd: list[str], *, check: bool = True,
@@ -246,6 +251,21 @@ def sync_all_repo_about() -> list[str]:
     return synced
 
 
+def _last_commit_files() -> set[str]:
+    """Файлы последнего коммита HEAD — нужен только совет про горячий кэш."""
+    kwargs = {"cwd": ROOT, "capture_output": True, "text": True, "timeout": 15}
+    if sys.platform == "win32":
+        kwargs["creationflags"] = CREATE_NO_WINDOW
+    try:
+        result = subprocess.run(
+            ["git", "show", "--pretty=format:", "--name-only", "HEAD"], **kwargs)
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    if result.returncode:
+        return set()
+    return {line.strip() for line in (result.stdout or "").splitlines() if line.strip()}
+
+
 def main(argv=None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     deploy_flag = "--deploy" in args
@@ -334,6 +354,9 @@ def main(argv=None) -> int:
     if failures:
         print(f"Внимание: не синхронизированы: {', '.join(failures)}", file=sys.stderr)
         return 1
+
+    if force_red and committed and HOT_CACHE_REL not in _last_commit_files():
+        print(RED_CACHE_HINT)
 
     if deploy_flag:
         print("\n--- Запуск деплоя (--deploy) ---")
