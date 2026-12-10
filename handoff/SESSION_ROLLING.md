@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 01:08 | tg_control
+- Время: 2026-12-11 01:08
+- Проект: tg_control
+- Запрос: Step 4/19: encrypted CRUD for custom routine prompt templates
+- Итог: Added ENCv1-encrypted custom prompt templates CRUD and presets in user_routines.py with unit tests
+- Файлы: projects/tg_control/src/services/user_routines.py,projects/tg_control/src/services/vault.py,projects/tg_control/tests/test_user_routines.py,BACKLOG.md
+- Статус: SUCCESS
 ### 2026-12-11 00:36 | core
 - Время: 2026-12-11 00:36
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: Added 5 prioritized features (12 steps) with synonym tags and 80/20 traffic light split
 - Файлы: BACKLOG.md
 - Статус: SUCCESS
-### 2026-12-10 17:27 | tg_control
-- Время: 2026-12-10 17:27
-- Проект: tg_control
-- Запрос: Дополнить projects/tg_control/BACKLOG.md оставшимися задачами бета-теста и пуш в tg_control
-- Итог: Успешно добавлено 7 пунктов в BACKLOG.md и отправлено в приватный репозиторий tg_control
-- Файлы: projects/tg_control/BACKLOG.md
-- Статус: success
 <!-- session-log:end -->
