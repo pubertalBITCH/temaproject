@@ -105,11 +105,11 @@ global VENV_PYTHONW := ROOT "\.venv\Scripts\pythonw.exe"
 global BACKUP_PY := ROOT "\core\auto_backup.py"
 global PUSH_PY := ROOT "\core\push.py"
 global CLEANER_PY := ROOT "\projects\downloads_cleaner\cleaner.py"
-global WATCHDOG_PY := ROOT "\projects\tg_control\src\watchdog.py"
-global START_VBS := ROOT "\projects\tg_control\start_bot.vbs"
+global WATCHDOG_PY := ROOT "\projects\my_project\src\watchdog.py"
+global START_VBS := ROOT "\projects\my_project\start_bot.vbs"
 global BACKUP_LOG := ROOT "\backup\backup.log"
 global CONTEXT_MD := ROOT "\handoff\PROJECT_CONTEXT.md"
-global BOT_CONTEXT_MD := ROOT "\projects\tg_control\BOT_CONTEXT.md"
+global PROJECT_FOCUS_MD := ROOT "\projects\my_project\PROJECT_CONTEXT.md"
 global SESSION_LOG_MD := ROOT "\handoff\SESSION_ROLLING.md"
 global SESSION_LOG_PY := ROOT "\core\session_log.py"
 global CREATE_NO_WINDOW := 0x08000000
@@ -297,8 +297,8 @@ CopyCoreContext(*)
 
 CopyBotContext(*)
 {
-    global BOT_CONTEXT_MD
-    CopyContextFile(BOT_CONTEXT_MD, "ВЕКТОР / TG Bot (Фокус)")
+    global PROJECT_FOCUS_MD
+    CopyContextFile(PROJECT_FOCUS_MD, "ВЕКТОР / TG Bot (Фокус)")
 }
 
 CopySessionLog(*)
@@ -372,7 +372,7 @@ RestartTgBot(*)
         for proc in wmi.InstancesOf("Win32_Process")
         {
             cmd := proc.CommandLine ? proc.CommandLine : ""
-            if (InStr(proc.Name, "python") = 1 && InStr(cmd, "tg_control\src\main.py") > 0)
+            if (InStr(proc.Name, "python") = 1 && InStr(cmd, "\projects\") > 0 && InStr(cmd, "\src\main.py") > 0)
             {
                 try proc.Terminate()
             }

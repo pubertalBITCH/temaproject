@@ -31,7 +31,7 @@ def update_vps():
         
         # Выполняем команды обновления
         commands = [
-            "cd ~/tg_control/projects/tg_control",
+            "cd ~/sample_project/projects/sample_project",
             "chmod +x deploy/vps_update.sh",
             "./deploy/vps_update.sh",
             "echo 'Команды обновления выполнены успешно'"
@@ -52,13 +52,13 @@ def update_vps():
         
         # Проверяем статус контейнера
         print("🔍 Проверяю статус контейнера...")
-        stdin, stdout, stderr = client.exec_command("cd ~/tg_control/projects/tg_control && docker compose ps")
+        stdin, stdout, stderr = client.exec_command("cd ~/sample_project/projects/sample_project && docker compose ps")
         container_status = stdout.read().decode().strip()
         
         print(f"📊 Статус контейнера:\n{container_status}")
         
         # Получаем хеш последнего коммита
-        stdin, stdout, stderr = client.exec_command("cd ~/tg_control/projects/tg_control && git log -1 --format=%H")
+        stdin, stdout, stderr = client.exec_command("cd ~/sample_project/projects/sample_project && git log -1 --format=%H")
         commit_hash = stdout.read().decode().strip()
         
         print(f"🔑 Хеш коммита на сервере: {commit_hash}")

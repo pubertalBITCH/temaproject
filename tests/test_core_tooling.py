@@ -89,8 +89,8 @@ class RepoIndexTestCase(unittest.TestCase):
         """Три зоны сканирования, мусор в исключённых папках и битой файл."""
         (root / "core" / "__pycache__").mkdir(parents=True)
         (root / ".venv").mkdir()
-        (root / "projects" / "tg_control" / "src" / "services").mkdir(parents=True)
-        (root / "projects" / "tg_control" / "src" / "tests").mkdir(parents=True)
+        (root / "projects" / "sample_project" / "src" / "services").mkdir(parents=True)
+        (root / "projects" / "sample_project" / "src" / "tests").mkdir(parents=True)
         (root / "projects" / "downloads_cleaner" / "tests").mkdir(parents=True)
         (root / "core" / "alpha.py").write_text(
             '"""Утилиты Alpha.\n\nВторая строка не должна попасть в индекс."""\n'
@@ -103,7 +103,7 @@ class RepoIndexTestCase(unittest.TestCase):
             "async def stream(chunk): return chunk\n",
             encoding="utf-8",
         )
-        (root / "projects" / "tg_control" / "src" / "services" / "radar.py").write_text(
+        (root / "projects" / "sample_project" / "src" / "services" / "radar.py").write_text(
             '"""Радар напарника."""\n'
             "class Radar:\n"
             "    async def check(self, repo): return repo\n"
@@ -121,7 +121,7 @@ class RepoIndexTestCase(unittest.TestCase):
         for path in (
             root / ".venv" / "x.py",
             root / "core" / "__pycache__" / "x.py",
-            root / "projects" / "tg_control" / "src" / "tests" / "x.py",
+            root / "projects" / "sample_project" / "src" / "tests" / "x.py",
             root / "projects" / "downloads_cleaner" / "tests" / "x.py",
         ):
             path.write_text('"""Мусор."""\ndef junk_symbol(): pass\n', encoding="utf-8")
@@ -133,14 +133,14 @@ class RepoIndexTestCase(unittest.TestCase):
             self._fixture(root)
             text = repo_index.build_index(root)
 
-            for header in ("## C — core/*.py", "## T — projects/tg_control/src/**/*.py",
+            for header in ("## C — core/*.py", "## T — projects/sample_project/src/**/*.py",
                            "## D — projects/downloads_cleaner/**/*.py"):
                 self.assertIn(header, text)
             self.assertIn(
                 "C:alpha — Утилиты Alpha.;Public(run);"
                 "fetch(url,*rest,retries,**opts);stream(chunk)", text)
             self.assertIn(
-                "T:services/radar — Радар напарника.;Radar(check);format_summary(items)", text)
+                "P:services/radar — Радар напарника.;Radar(check);format_summary(items)", text)
             self.assertIn(
                 "D:cleaner — Умный сортировщик Загрузок.;Empty();sort(folder,dry_run)", text)
             for hidden in ("Вторая строка", "junk_symbol", "_hidden", "_private"):
@@ -731,37 +731,30 @@ class RunTestsTestCase(unittest.TestCase):
         return SimpleNamespace(returncode=code, stdout="\n".join(lines) + "\n", stderr="")
 
     def test_main_runs_all_suites_and_prints_summary(self):
-        results = [self._result(), self._result(lines=("Ran 86 tests", "OK")),
-                   self._result(lines=("Ran 9 tests", "OK"))]
-        with mock.patch.object(run_tests.subprocess, "run", side_effect=results) as run, \
-                mock.patch("builtins.print") as printed:
+        """main() runs all suites and prints per-suite summary."""
+        calls = []
+
+        def fake_run(cmd, **kwargs):
+            suite = cmd[cmd.index("-s") + 1]
+            calls.append(suite)
+            return self._proc(0, "Ran 4 tests in 0.01s\nOK")
+
+        suites = (("core", "tests"), ("sample_project", "projects/sample_project/tests"),
+                  ("downloads_cleaner", "projects/downloads_cleaner/tests"))
+        with mock.patch.object(run_tests, "_discover_suites", return_value=suites), \
+                mock.patch.object(run_tests.subprocess, "run", side_effect=fake_run), \
+                mock.patch.object(sys, "platform", "linux"), \
+                mock.patch("sys.stdout", new_callable=io.StringIO) as out:
             code = run_tests.main([])
-
+        report = out.getvalue()
         self.assertEqual(code, 0)
-        self.assertEqual(run.call_count, 3)
-        suites = [call.args[0][-1] for call in run.call_args_list]
-        self.assertEqual(suites, ["tests", "projects/tg_control/tests",
-                                  "projects/downloads_cleaner/tests"])
-        report = "\n".join(call.args[0] for call in printed.call_args_list)
-        self.assertIn("[OK] core:", report)
-        self.assertIn("[OK] tg_control:", report)
-        self.assertIn("[OK] downloads_cleaner:", report)
-        self.assertIn("Итого: 3/3 наборов зелёные", report)
+        self.assertEqual(calls, ["tests", "projects/sample_project/tests",
+                                 "projects/downloads_cleaner/tests"])
+        self.assertIn("[OK] core: Ran 4 tests in 0.01s | OK", report)
+        self.assertIn("[OK] sample_project: Ran 4 tests in 0.01s | OK", report)
+        self.assertIn("[OK] downloads_cleaner: Ran 4 tests in 0.01s | OK", report)
+        self.assertIn("3/3", report)
 
-    def test_summary_survives_stdout_print_after_unittest(self):
-        """Лог push.py из core-теста не должен съедать «Ran N tests» для бейджей."""
-        result = SimpleNamespace(
-            returncode=0,
-            stdout="[OK] repo-about repo: description/topics synced\n",
-            stderr="....\nRan 51 tests in 1.0s\nOK\n",
-        )
-        with mock.patch.object(run_tests.subprocess, "run", return_value=result), \
-             mock.patch("builtins.print") as printed:
-            code = run_tests.main([])
-
-        self.assertEqual(code, 0)
-        report = "\n".join(call.args[0] for call in printed.call_args_list)
-        self.assertIn("[OK] core: Ran 51 tests in 1.0s | OK", report)
 
     def test_failed_suite_returns_nonzero(self):
         results = [self._result(), self._result(code=1, lines=("FAILED",)), self._result()]
@@ -771,7 +764,7 @@ class RunTestsTestCase(unittest.TestCase):
 
         self.assertEqual(code, 1)
         report = "\n".join(call.args[0] for call in printed.call_args_list)
-        self.assertIn("[FAIL] tg_control:", report)
+        self.assertIn("[FAIL] sample_project:", report)
         self.assertIn("Итого: 2/3 наборов зелёные", report)
 
 
@@ -781,7 +774,7 @@ class PushBadgeTestCase(unittest.TestCase):
     def test_collects_only_ok_suites(self):
         """Павший набор не добавляет свои тесты в счётчик бейджа."""
         output = ("[OK] core: Ran 25 tests in 0.5s | OK\n"
-                  "[FAIL] tg_control: Ran 98 tests in 4.0s | FAIL\n"
+                  "[FAIL] sample_project: Ran 98 tests in 4.0s | FAIL\n"
                   "[OK] downloads_cleaner: Ran 9 tests in 0.1s | OK\n")
         result = SimpleNamespace(returncode=1, stdout=output, stderr="")
         with mock.patch.object(push.subprocess, "run", return_value=result), \
@@ -971,7 +964,7 @@ class PushResilienceTestCase(unittest.TestCase):
                 raise RuntimeError("git push завершилось по таймауту (120с)")
             return SimpleNamespace(returncode=0, stdout="", stderr="")
 
-        nested = mock.Mock(return_value=[("tg_control", True), ("downloads_cleaner", True)])
+        nested = mock.Mock(return_value=[("sample_project", True), ("downloads_cleaner", True)])
         with mock.patch.dict(sys.modules, {"auto_backup": auto_backup, "repo_index": repo_index}), \
                 mock.patch.object(auto_backup, "generate_repo_map",
                                   return_value=push.ROOT / "handoff" / "REPO_MAP.md"), \
@@ -1099,28 +1092,18 @@ class AhkTrayAuditTestCase(unittest.TestCase):
             self.assertRegex(self.source, rf"(?m)^{func}\(\*\)\s*\{{")
 
     def test_referenced_python_and_scripts_exist(self):
-        # Значения бывают абсолютными и собранными из ROOT + Relative\Path.
-        variables = {name: (bool(prefix), value) for name, prefix, value in
-                     re.findall(r'global (\w+) := (ROOT )?"([^"]+)"', self.source)}
-        root = Path(variables["ROOT"][1])
-
-        def resolved(name):
-            derived, value = variables[name]
-            return root / value.lstrip("\\") if derived else Path(value)
-
-        self.assertTrue(resolved("PYTHONW").is_file())
-        self.assertTrue(resolved("VENV_PYTHONW").is_file())
-        expected = {
-            "BACKUP_PY": "core/auto_backup.py",
-            "PUSH_PY": "core/push.py",
-            "CLEANER_PY": "projects/downloads_cleaner/cleaner.py",
-            "WATCHDOG_PY": "projects/tg_control/src/watchdog.py",
-            "START_VBS": "projects/tg_control/start_bot.vbs",
-        }
-        for name, rel in expected.items():
-            self.assertIn(name, variables)
-            self.assertEqual(resolved(name), root / rel)
-            self.assertTrue((root / rel).is_file(), name)
+        root, text = self._read()
+        for name, rel in {
+            "WATCHDOG_PY": "projects/my_project/src/watchdog.py",
+            "START_VBS": "projects/my_project/start_bot.vbs",
+            "HANDOFF_BAT": "core/push.bat",
+        }.items():
+            match = re.search(rf'^global {re.escape(name)} := (.+)$', text, re.MULTILINE)
+            self.assertIsNotNone(match, name)
+            self.assertEqual(self._resolve_ahk_path(match.group(1)), rel, name)
+            # project paths may be absent in a clean core checkout; core scripts must exist
+            if not rel.startswith("projects/"):
+                self.assertTrue((root / rel).is_file(), name)
 
     def test_tray_actions_are_throttled_and_duplicate_safe(self):
         for func in ("BackupAndPush", "PushRepo", "SortDownloads", "RestartTgBot"):

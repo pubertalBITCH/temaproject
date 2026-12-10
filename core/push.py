@@ -31,11 +31,19 @@ SYMBOL_BADGE = re.compile(
 REPO_ABOUT_TAG = re.compile(
     r"<!--\s*repo-about:\s*(.*?)\s*\|\s*topics:\s*(.*?)\s*-->", re.IGNORECASE)
 TEST_LINE = re.compile(r"^\[(OK|FAIL)\]\s+([^:]+):\s+Ran\s+(\d+)\s+tests", re.MULTILINE)
-BADGE_TARGETS = {
-    ROOT / "README.md": None,                                   # сумма всех наборов
-    ROOT / "projects/tg_control/README.md": "tg_control",
-    ROOT / "projects/downloads_cleaner/README.md": "downloads_cleaner",
-}
+def _badge_targets() -> dict[Path, str | None]:
+    """README-???? ??? ???????: ?????? = ?????, ??????? = ?? ????? ??????."""""
+    targets: dict[Path, str | None] = {ROOT / "README.md": None}
+    projects_dir = ROOT / "projects"
+    if projects_dir.is_dir():
+        for child in sorted(projects_dir.iterdir()):
+            readme = child / "README.md"
+            if child.is_dir() and readme.is_file():
+                targets[readme] = child.name
+    return targets
+
+
+BADGE_TARGETS = _badge_targets()
 HOT_CACHE_REL = "handoff/PROJECT_CONTEXT.md"
 RED_CACHE_HINT = (
     "💡 Совет: Прошёл крупный --red пуш. Проверь, не пора ли обновить "

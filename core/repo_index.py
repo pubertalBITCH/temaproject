@@ -4,7 +4,7 @@
 main(root=None) -> Path. Разбирает исходники через `ast`, не импортируя модули
 и не выполняя код. Выход — `handoff/SYMBOLS.md`: компактная строка
 `зона:путь — назначение; Class(m1,m2); func(a,b)` с публичными символами.
-Зоны: C=core, T=tg_control/src, D=downloads_cleaner. Только `ast` + `pathlib`;
+Зоны: C=core, T=sample_project/src, D=downloads_cleaner. Только `ast` + `pathlib`;
 мусор `.venv`, `__pycache__`, `tests` исключён.
 """
 import ast
@@ -12,26 +12,34 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TARGET = ROOT / "handoff" / "SYMBOLS.md"
-SCAN_TARGETS = (
-    ("core", "*.py"),
-    ("projects/tg_control/src", "**/*.py"),
-    ("projects/downloads_cleaner", "**/*.py"),
-)
-ZONE_LABELS = {
-    "core": ("C", "core/*.py"),
-    "projects/tg_control/src": ("T", "projects/tg_control/src/**/*.py"),
-    "projects/downloads_cleaner": ("D", "projects/downloads_cleaner/**/*.py"),
-}
 SKIP_PARTS = frozenset({".venv", "__pycache__", "tests"})
 MAX_PURPOSE = 52
 
-_HEADER = (
-    "# SYMBOLS.md — AST-индекс КОСМОДРОМА (`python core/repo_index.py`)",
-    "Формат: `зона:путь` — назначение; Class(m1,m2); func(a,b). Не редактировать вручную.",
-    "Зоны: C=core, T=tg_control/src, D=downloads_cleaner. Исключены .venv, __pycache__, tests.",
-    "",
-)
 
+def _scan_targets() -> tuple[tuple[str, str], ...]:
+    """??????????? ?????? ????. projects/* ? ????????? ???????????, ???????????? ?????."""
+    return (("core", "*.py"),)
+
+
+def _zone_labels() -> dict[str, tuple[str, str]]:
+    return {"core": ("C", "core/*.py")}
+
+
+SCAN_TARGETS = _scan_targets()
+ZONE_LABELS = _zone_labels()
+
+
+def _header() -> tuple[str, ...]:
+    zone_parts = [f"{v[0]}={k}" for k, v in ZONE_LABELS.items()]
+    return (
+        "# SYMBOLS.md ? AST-?????????? ???? ????????? (`python core/repo_index.py`)",
+        "??????: `????:???? ? ??????????; Class(m1,m2); func(a,b)`. ??? ????????? ????????.",
+        f"????: {', '.join(zone_parts)}. ????????? .venv, __pycache__, tests.",
+        "",
+    )
+
+
+_HEADER = _header()
 
 def _is_public(name: str) -> bool:
     """Имя без ведущего подчёркивания — публичный символ."""

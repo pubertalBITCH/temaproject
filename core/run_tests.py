@@ -2,7 +2,7 @@
 
 Контракт: main(argv=None) -> int (0 — все наборы зелёные, 1 — есть падения);
 run_suite(name, rel_path) -> bool. Запускает unittest discover для core,
-projects/tg_control/tests и projects/downloads_cleaner/tests одним вызовом.
+projects/<project>/tests и projects/downloads_cleaner/tests одним вызовом.
 Кроссплатформенный: без шелла, на Windows — без мигающей консоли.
 """
 
@@ -11,12 +11,22 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SUITES = (
-    ("core", "tests"),
-    ("tg_control", "projects/tg_control/tests"),
-    ("downloads_cleaner", "projects/downloads_cleaner/tests"),
-)
 CREATE_NO_WINDOW = 0x08000000
+
+
+def _discover_suites() -> tuple[tuple[str, str], ...]:
+    """?????????? core + ??? projects/*/tests, ??????????????? ?? ?????."""
+    suites: list[tuple[str, str]] = [("core", "tests")]
+    projects_dir = ROOT / "projects"
+    if projects_dir.is_dir():
+        for child in sorted(projects_dir.iterdir()):
+            tests_dir = child / "tests"
+            if child.is_dir() and tests_dir.is_dir():
+                suites.append((child.name, f"projects/{child.name}/tests"))
+    return tuple(suites)
+
+
+SUITES = _discover_suites()
 
 
 def _summary(proc: subprocess.CompletedProcess) -> str:

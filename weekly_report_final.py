@@ -16,17 +16,17 @@ import requests
 # Конфигурация
 TG_BOT_TOKEN = os.getenv("TG_BOT_TOKEN")
 OWNER_CHAT_ID = os.getenv("OWNER_CHAT_ID")
-TG_CONTROL_PATH = "/opt/tg_control"
-BACKUP_DIR = "/opt/tg_control/backup"
+SAMPLE_PROJECT_PATH = "/opt/sample_project"
+BACKUP_DIR = "/opt/sample_project/backup"
 DB_PATH = None
 
 def find_main_db():
     """Найти основную БД бота"""
     possible_paths = [
-        "/opt/tg_control/data/bot.db",
-        "/opt/tg_control/bot.db", 
-        "/opt/tg_control/data.db",
-        "/opt/tg_control/src/data/bot.db"
+        "/opt/sample_project/data/bot.db",
+        "/opt/sample_project/bot.db", 
+        "/opt/sample_project/data.db",
+        "/opt/sample_project/src/data/bot.db"
     ]
     for path in possible_paths:
         if os.path.exists(path):

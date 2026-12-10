@@ -14,12 +14,12 @@ import html
 from pathlib import Path
 
 # Конфигурация
-TG_CONTROL_DIR = Path("/opt/tg_control")
-LOG_FILE = TG_CONTROL_DIR / "weekly_report.log"
+SAMPLE_PROJECT_DIR = Path("/opt/sample_project")
+LOG_FILE = SAMPLE_PROJECT_DIR / "weekly_report.log"
 
 # Сервисы для проверки
 VPN_QOS_SERVICE = "vpn-qos.service"
-DOCKER_CONTAINER = "tg-control-bot"
+DOCKER_CONTAINER = "app-bot"
 
 def log_message(message):
     """Запись в лог файл"""
@@ -33,7 +33,7 @@ def get_env_variables():
     """Получение переменных окружения из .env файла"""
     try:
         env_vars = {}
-        with open(TG_CONTROL_DIR / ".env", "r") as f:
+        with open(SAMPLE_PROJECT_DIR / ".env", "r") as f:
             for line in f:
                 line = line.strip()
                 if line and not line.startswith("#"):
@@ -51,7 +51,7 @@ def send_telegram_message(text):
         env_vars = get_env_variables()
         bot_token = env_vars.get("TELEGRAM_BOT_TOKEN", "")
         chat_id = env_vars.get("TELEGRAM_ADMIN_ID", "")
-        proxy = env_vars.get("TG_CONTROL_PROXY", "")
+        proxy = env_vars.get("SAMPLE_PROJECT_PROXY", "")
         
         if not bot_token or not chat_id:
             log_message("✗ Не найден TELEGRAM_BOT_TOKEN или TELEGRAM_ADMIN_ID")
@@ -226,7 +226,7 @@ def check_socks5_proxy():
     """Проверка доступности SOCKS5 прокси через реальный URL из .env"""
     try:
         env_vars = get_env_variables()
-        proxy_url = env_vars.get("TG_CONTROL_PROXY", "").strip()
+        proxy_url = env_vars.get("SAMPLE_PROJECT_PROXY", "").strip()
         
         if not proxy_url:
             return False, "Прокси не настроен в .env"
@@ -305,7 +305,7 @@ def get_docker_container_info():
 def get_watchdog_incidents():
     """Получение статистики инцидентов за 7 дней"""
     try:
-        log_file = TG_CONTROL_DIR / "watchdog.log"
+        log_file = SAMPLE_PROJECT_DIR / "watchdog.log"
         if not log_file.exists():
             return {"count": 0, "errors": {}}
         
@@ -329,7 +329,7 @@ def check_backup_status():
     """Проверка статуса последнего бэкапа"""
     try:
         # Ищем последний бэкап в логах за последние 24 часа
-        log_file = TG_CONTROL_DIR / "logs/tg_control.log"
+        log_file = SAMPLE_PROJECT_DIR / "logs/sample_project.log"
         if not log_file.exists():
             return "⚠️ Логи не найдены"
         
@@ -417,7 +417,7 @@ def generate_weekly_report():
 • Финский SOCKS5-прокси: {'✅' if proxy_status else '❌'} {proxy_msg}
 • Приоритет трафика (QoS): {'✅' if qos_status else '❌'} {qos_msg}
 
-<b>🤖 Здоровье tg-control-bot:</b>
+<b>🤖 Здоровье app-bot:</b>
 • Статус: {'✅ Работает' if docker_info and docker_info.get('status', '').upper() == 'UP' else '❌ Остановлен'}
 • Запущен: {docker_info['started_at'] if docker_info else 'N/A'} МСК
 • Размер БД: {docker_info['db_size'] if docker_info else 'N/A'}

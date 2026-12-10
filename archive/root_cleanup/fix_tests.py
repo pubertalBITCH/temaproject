@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""One-shot helper to fix AI-related test assertions in test_tg_control.py."""
+"""One-shot helper to fix AI-related test assertions in test_sample_project.py."""
 import io
 
-PATH = r"C:\Users\user\Downloads\temaproject\projects\tg_control\tests\test_tg_control.py"
+PATH = r"C:\Users\user\Downloads\temaproject\projects\sample_project\tests\test_sample_project.py"
 
 with io.open(PATH, "r", encoding="utf-8") as f:
     content = f.read()

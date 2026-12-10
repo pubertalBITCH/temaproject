@@ -2,8 +2,8 @@
 """Apply remaining test expectation fixes for smart AI router."""
 import io
 
-TC = r"C:\Users\user\Downloads\temaproject\projects\tg_control\tests\test_tg_control.py"
-TR = r"C:\Users\user\Downloads\temaproject\projects\tg_control\tests\test_tg_recent.py"
+TC = r"C:\Users\user\Downloads\temaproject\projects\sample_project\tests\test_sample_project.py"
+TR = r"C:\Users\user\Downloads\temaproject\projects\sample_project\tests\test_tg_recent.py"
 
 replacements_tc = [
     # Default card button is now ai_setup, not ai_toggle

@@ -18,11 +18,11 @@
   - `test_card_offers_ai_button_and_instruction_has_two_actions`
   - `test_card_inline_ai_button_opens_onboarding`
   - `test_guest_preview_replays_first_start_and_restores_owner`
-- ✅ Full test suite verification: 59 core + 340 tg_control + 13 downloads_cleaner = **412/412 tests passing**
+- ✅ Full test suite verification: 59 core + 340 sample_project + 13 downloads_cleaner = **412/412 tests passing**
 
 **3. Full Green Run Completed**
 - ✅ `core/run_tests.py` executed successfully
-- ✅ All 340 tg_control tests pass
+- ✅ All 340 sample_project tests pass
 - ✅ Zero regressions introduced
 - ✅ Full green run confirmed before push
 

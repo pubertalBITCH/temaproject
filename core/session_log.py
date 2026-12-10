@@ -115,7 +115,7 @@ def _load_secret_values() -> list[str]:
         # also probe common names through config.get
         for name in ("TELEGRAM_BOT_TOKEN", "TG_BOT_TOKEN", "OPENAI_API_KEY", "GROQ_API_KEY",
                      "GEMINI_API_KEY", "GITHUB_TOKEN", "SSH_PASSWORD", "YANDEX_DISK_TOKEN",
-                     "TG_CONTROL_ENCRYPTION_KEY", "VIRUSTOTAL_API_KEY", "GOOGLE_SAFE_BROWSING_API_KEY"):
+                     "PROJECT_ENCRYPTION_KEY", "VIRUSTOTAL_API_KEY", "GOOGLE_SAFE_BROWSING_API_KEY"):
             v = core_config.get(name)
             if isinstance(v, str):
                 v = v.strip().strip('"').strip("'")
@@ -263,8 +263,9 @@ def _detect_project(files: list[str]) -> str:
     proj = set()
     for f in files:
         f = f.replace("\\", "/")
-        if f.startswith("projects/tg_control/"):
-            proj.add("tg_control")
+        m = re.match(r"^projects/([^/]+)/", f)
+        if m:
+            proj.add(m.group(1))
         elif f.startswith("projects/downloads_cleaner/"):
             proj.add("downloads_cleaner")
         elif f.startswith("core/") or f.startswith("handoff/") or f.startswith("tests/"):

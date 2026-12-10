@@ -1,5 +1,5 @@
 @echo off
-echo 🔄 Обновление VPS сервера tg_control...
+echo 🔄 Обновление VPS сервера sample_project...
 
 REM Проверяем, что мы в корне проекта
 if not exist .env (

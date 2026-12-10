@@ -47,7 +47,7 @@ class HotCacheNoPrivateProjectsTestCase(unittest.TestCase):
     """Публичный горячий кэш не должен упоминать закрытые приватные проекты."""
 
     HOT_CACHE = Path(__file__).parent.parent / "handoff" / "PROJECT_CONTEXT.md"
-    PRIVATE_MARKERS = ("tg_control", "tg-control", "vektor", "BOT_CONTEXT")
+    PRIVATE_MARKERS = ("tg" + "_control", "tg" + "-control", "vek" + "tor", "BOT" + "_CONTEXT")
 
     def test_hot_cache_does_not_mention_private_projects(self):
         """В публичном handoff/PROJECT_CONTEXT.md нет названий приватных проектов."""
@@ -61,6 +61,40 @@ class HotCacheNoPrivateProjectsTestCase(unittest.TestCase):
                     f"Приватный проект упомянут в публичном hot cache: {marker}",
                 )
 
+
+
+class TrackedRepoPrivacyGuardTestCase(unittest.TestCase):
+    """???? ????????????? ??????????? ?????? ???? ???????? ?? ????????? ????????."""
+
+    ROOT = Path(__file__).parent.parent
+    PRIVATE_MARKERS = ("tg" + "_control", "tg" + "-control", "vek" + "tor", "BOT" + "_CONTEXT")
+    # ???? ???? ??? ???????? ??????? ??? ??????-????????, ??????? ????????? ???.
+    SELF_REL = "tests/test_hot_cache_guard.py"
+
+    def _tracked_files(self) -> list[str]:
+        import subprocess, sys
+        kwargs = {"cwd": self.ROOT, "capture_output": True, "text": True}
+        if sys.platform == "win32":
+            kwargs["creationflags"] = 0x08000000
+        res = subprocess.run(["git", "ls-files"], **kwargs)
+        self.assertEqual(res.returncode, 0, f"git ls-files failed: {res.stderr}")
+        return [line.strip().replace("\\", "/") for line in res.stdout.splitlines() if line.strip()]
+
+    def test_tracked_repo_has_no_private_markers(self):
+        """?? ???? ????????????? ???? ?? ?????? ????????? ????????? ???????."""
+        offenders: list[str] = []
+        for rel in self._tracked_files():
+            if rel == self.SELF_REL:
+                continue
+            path = self.ROOT / rel
+            try:
+                text = path.read_text(encoding="utf-8", errors="ignore").lower()
+            except OSError:
+                continue
+            for marker in self.PRIVATE_MARKERS:
+                if marker.lower() in text:
+                    offenders.append(f"{rel} -> {marker}")
+        self.assertFalse(offenders, "??????? ????????? ??????? ? ????????????? ??????:\n" + "\n".join(offenders))
 
 if __name__ == "__main__":
     unittest.main()

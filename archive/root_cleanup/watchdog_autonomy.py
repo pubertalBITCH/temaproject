@@ -14,11 +14,11 @@ from datetime import datetime
 from pathlib import Path
 
 # Конфигурация
-TG_CONTROL_DIR = Path("/opt/tg_control")
-ENV_FILE = TG_CONTROL_DIR / ".env"
-ERROR_CODES_FILE = TG_CONTROL_DIR / "VPN_ERROR_CODES.md"
-STATE_FILE = TG_CONTROL_DIR / ".watchdog_state.json"
-LOG_FILE = TG_CONTROL_DIR / "watchdog.log"
+SAMPLE_PROJECT_DIR = Path("/opt/sample_project")
+ENV_FILE = SAMPLE_PROJECT_DIR / ".env"
+ERROR_CODES_FILE = SAMPLE_PROJECT_DIR / "VPN_ERROR_CODES.md"
+STATE_FILE = SAMPLE_PROJECT_DIR / ".watchdog_state.json"
+LOG_FILE = SAMPLE_PROJECT_DIR / "watchdog.log"
 
 # SOCAT конфигурация
 SOCAT_PORT = 8443
@@ -141,7 +141,7 @@ def check_docker_container():
     """Проверка состояния Docker контейнера"""
     try:
         result = subprocess.run(
-            ["docker", "ps", "--filter", "name=tg-control-bot", "--format", "{{.Status}}"],
+            ["docker", "ps", "--filter", "name=app-bot", "--format", "{{.Status}}"],
             capture_output=True,
             text=True
         )
@@ -151,14 +151,14 @@ def check_docker_container():
         
         status = result.stdout.strip()
         if not status:
-            return False, "SYS-304", "Контейнер tg-control-bot не найден"
+            return False, "SYS-304", "Контейнер app-bot не найден"
         
         if "Up" not in status:
             return False, "SYS-304", f"Контейнер не запущен: {status}"
         
         # Проверка здоровья контейнера
         health_result = subprocess.run(
-            ["docker", "inspect", "--format={{.State.Health.Status}}", "tg-control-bot"],
+            ["docker", "inspect", "--format={{.State.Health.Status}}", "app-bot"],
             capture_output=True,
             text=True
         )
@@ -228,7 +228,7 @@ def send_telegram_alert(error_code, description, action_taken, needs_interventio
 Время: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"""
         
         # Отправляем через curl
-        proxy_url = get_env_value("TG_CONTROL_PROXY")
+        proxy_url = get_env_value("SAMPLE_PROJECT_PROXY")
         
         cmd = f"""curl -s -X POST \
         -H 'Content-Type: application/json' \

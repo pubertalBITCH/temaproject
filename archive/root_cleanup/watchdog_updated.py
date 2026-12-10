@@ -13,10 +13,10 @@ from datetime import datetime
 from pathlib import Path
 
 # Конфигурация
-TG_CONTROL_DIR = Path("/opt/tg_control")
-ENV_FILE = TG_CONTROL_DIR / ".env"
-STATE_FILE = TG_CONTROL_DIR / ".watchdog_state.json"
-LOG_FILE = TG_CONTROL_DIR / "watchdog.log"
+SAMPLE_PROJECT_DIR = Path("/opt/sample_project")
+ENV_FILE = SAMPLE_PROJECT_DIR / ".env"
+STATE_FILE = SAMPLE_PROJECT_DIR / ".watchdog_state.json"
+LOG_FILE = SAMPLE_PROJECT_DIR / "watchdog.log"
 
 # SOCKS5 прокси конфигурация (восстановленный)
 SOCKS5_HOST = "104.128.143.13"

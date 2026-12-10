@@ -14,8 +14,8 @@ import html
 from pathlib import Path
 
 # Конфигурация
-TG_CONTROL_DIR = Path("/opt/tg_control")
-LOG_FILE = TG_CONTROL_DIR / "weekly_report.log"
+SAMPLE_PROJECT_DIR = Path("/opt/sample_project")
+LOG_FILE = SAMPLE_PROJECT_DIR / "weekly_report.log"
 
 # SOCKS5 прокси конфигурация
 SOCKS5_HOST = "104.128.143.13"
@@ -25,7 +25,7 @@ SOCKS5_PASS = "BotPass2026"
 
 # Сервисы для проверки
 VPN_QOS_SERVICE = "vpn-qos.service"
-DOCKER_CONTAINER = "tg-control-bot"
+DOCKER_CONTAINER = "app-bot"
 
 def log_message(message):
     """Запись в лог файл"""
@@ -39,7 +39,7 @@ def get_env_variables():
     """Получение переменных окружения из .env файла"""
     try:
         env_vars = {}
-        with open(TG_CONTROL_DIR / ".env", "r") as f:
+        with open(SAMPLE_PROJECT_DIR / ".env", "r") as f:
             for line in f:
                 line = line.strip()
                 if line and not line.startswith("#"):
@@ -57,7 +57,7 @@ def send_telegram_message(text):
         env_vars = get_env_variables()
         bot_token = env_vars.get("TELEGRAM_BOT_TOKEN", "")
         chat_id = env_vars.get("TELEGRAM_ADMIN_ID", "")
-        proxy = env_vars.get("TG_CONTROL_PROXY", "")
+        proxy = env_vars.get("SAMPLE_PROJECT_PROXY", "")
         
         if not bot_token or not chat_id:
             log_message("✗ Не найден TELEGRAM_BOT_TOKEN или TELEGRAM_ADMIN_ID")
@@ -307,7 +307,7 @@ def get_docker_container_info():
 def get_watchdog_incidents():
     """Получение статистики инцидентов за 7 дней"""
     try:
-        log_file = TG_CONTROL_DIR / "watchdog.log"
+        log_file = SAMPLE_PROJECT_DIR / "watchdog.log"
         if not log_file.exists():
             return {"count": 0, "errors": {}}
         
@@ -331,7 +331,7 @@ def check_backup_status():
     """Проверка статуса последнего бэкапа"""
     try:
         # Ищем последнюю запись о бэкапе в логах
-        log_file = TG_CONTROL_DIR / "logs/tg_control.log"
+        log_file = SAMPLE_PROJECT_DIR / "logs/sample_project.log"
         if log_file.exists():
             grep_cmd = f"grep -i 'backup\\|бэкап' {log_file} | tail -1"
             result = subprocess.run(grep_cmd, shell=True, capture_output=True, text=True)
@@ -397,7 +397,7 @@ def generate_weekly_report():
 • Прокси бота (Финляндия): {'✅' if proxy_status else '❌'} {proxy_msg}
 • Приоритет трафика: {'✅' if qos_status else '❌'} {qos_msg}
 
-<b>🤖 ЗДОРОВЬЕ tg-control-bot:</b>
+<b>🤖 ЗДОРОВЬЕ app-bot:</b>
 • Статус: {docker_info['status'].upper() if docker_info else 'N/A'}
 • Запущен: {docker_info['started_at'] if docker_info else 'N/A'}
 • Размер БД: {docker_info['db_size'] if docker_info else 'N/A'}

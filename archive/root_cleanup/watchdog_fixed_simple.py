@@ -13,11 +13,11 @@ from datetime import datetime
 from pathlib import Path
 
 # Конфигурация
-TG_CONTROL_DIR = Path("/opt/tg_control")
-ENV_FILE = TG_CONTROL_DIR / ".env"
-STATE_FILE = TG_CONTROL_DIR / ".watchdog_state.json"
-LOG_FILE = TG_CONTROL_DIR / "watchdog.log"
-ALERT_LOG_FILE = TG_CONTROL_DIR / "pending_alerts.log"
+SAMPLE_PROJECT_DIR = Path("/opt/sample_project")
+ENV_FILE = SAMPLE_PROJECT_DIR / ".env"
+STATE_FILE = SAMPLE_PROJECT_DIR / ".watchdog_state.json"
+LOG_FILE = SAMPLE_PROJECT_DIR / "watchdog.log"
+ALERT_LOG_FILE = SAMPLE_PROJECT_DIR / "pending_alerts.log"
 
 # SOCAT конфигурация
 SOCAT_PORT = 8443
@@ -78,9 +78,9 @@ def check_telegram_via_proxy():
         if not bot_token:
             return False, "CONFIG-001", "Токен бота не найден в .env"
         
-        proxy_url = get_env_value("TG_CONTROL_PROXY")
+        proxy_url = get_env_value("SAMPLE_PROJECT_PROXY")
         if not proxy_url:
-            return False, "CONFIG-002", "Прокси не настроен в TG_CONTROL_PROXY"
+            return False, "CONFIG-002", "Прокси не настроен в SAMPLE_PROJECT_PROXY"
         
         # Пробуем получить информацию о боте через прокси
         cmd = f"timeout 10 curl -s --proxy {proxy_url} https://api.telegram.org/bot{bot_token}/getMe"

@@ -26,12 +26,15 @@ CREATE_NO_WINDOW = 0x08000000
 
 def _load_env() -> dict[str, str]:
     env = dict(os.environ)
-    env_file = ROOT / ".env"
-    if not env_file.is_file():
-        # try projects/tg_control/.env
-        env_file = ROOT / "projects" / "tg_control" / ".env"
-    
-    if env_file.is_file():
+    candidates = [ROOT / ".env"]
+    projects_dir = ROOT / "projects"
+    if projects_dir.is_dir():
+        for child in sorted(projects_dir.iterdir()):
+            if child.is_dir():
+                candidates.append(child / ".env")
+    for env_file in candidates:
+        if not env_file.is_file():
+            continue
         for line in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
             line = line.strip()
             if not line or line.startswith("#") or "=" not in line:
@@ -41,6 +44,7 @@ def _load_env() -> dict[str, str]:
             v = v.strip().strip('"').strip("'")
             if k and k not in env:
                 env[k] = v
+        break
     return env
 
 
@@ -55,9 +59,9 @@ def deploy(dry_run: bool = False) -> bool:
     env = _load_env()
     host = env.get("DEPLOY_HOST")
     user = env.get("DEPLOY_USER", "root")
-    path_dir = env.get("DEPLOY_PATH", "/opt/tg_control")
-    container = env.get("DEPLOY_CONTAINER", "tg-control-bot")
-    image = env.get("DEPLOY_IMAGE", "tg-control-bot:latest")
+    path_dir = env.get("DEPLOY_PATH", "/opt/app")
+    container = env.get("DEPLOY_CONTAINER", "app-bot")
+    image = env.get("DEPLOY_IMAGE", "app-bot:latest")
 
     if not host:
         print("❌ Ошибка: DEPLOY_HOST не задан в .env")
@@ -71,16 +75,29 @@ def deploy(dry_run: bool = False) -> bool:
 
     target = f"{user}@{host}"
 
-    # 1. Тег текущего образа как :rollback и упаковка src
-    print("📦 [1/4] Упаковка локального исходного кода и тегирование rollback на сервере...")
-    tg_src = ROOT / "projects" / "tg_control" / "src"
-    if not tg_src.is_dir():
-        print(f"❌ Директория {tg_src} не найдена!")
+    # 1. ???? ???????? ?????? ??? :rollback ?? ??????? + ???????? src
+    print(\"?? [1/4] ???????? ?????????? ????????? ???? (rollback ?? ???????)...\")
+    deploy_project = env.get(\"DEPLOY_PROJECT\", \"\")
+    src_root = None
+    if deploy_project:
+        candidate = ROOT / \"projects\" / deploy_project / \"src\"
+        if candidate.is_dir():
+            src_root = candidate
+    if src_root is None:
+        projects_dir = ROOT / \"projects\"
+        if projects_dir.is_dir():
+            for child in sorted(projects_dir.iterdir()):
+                cand = child / \"src\"
+                if cand.is_dir():
+                    src_root = cand
+                    break
+    if src_root is None:
+        print(\"? ?? ??????? projects/*/src ??? ?????? (??????? DEPLOY_PROJECT ? .env).\") 
         return False
 
-    temp_tgz = Path(os.environ.get("TEMP", ".")) / "deploy_src.tgz"
-    # упаковываем src через tar
-    tar_cmd = ["tar", "-czf", str(temp_tgz), "--exclude=__pycache__", "-C", str(ROOT / "projects" / "tg_control"), "src"]
+    temp_tgz = Path(os.environ.get(\"TEMP\", \".\")) / \"deploy_src.tgz\"
+    # ??????????? src ????? tar
+    tar_cmd = [\"tar\", \"-czf\", str(temp_tgz), \"--exclude=__pycache__\", \"-C\", str(src_root.parent), \"src\"]
     res = run_cmd(tar_cmd, env)
     if res.returncode != 0:
         print(f"❌ Ошибка упаковки архива: {res.stderr}")

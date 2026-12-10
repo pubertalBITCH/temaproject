@@ -1,6 +1,6 @@
 import sys
 sys.path.insert(0, r'C:\Users\user\Downloads\temaproject')
-sys.path.insert(0, r'C:\Users\user\Downloads\temaproject\projects\tg_control')
+sys.path.insert(0, r'C:\Users\user\Downloads\temaproject\projects\sample_project')
 from src import texts
 print('AI_ENABLE_LABEL' in dir(texts), repr(texts.AI_ENABLE_LABEL))
 from src import config

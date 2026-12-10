@@ -44,7 +44,8 @@ EXCLUDE_DIRS = {
 # Карта репозитория: сканируем только живой код и скиллы, без мусорных папок
 REPO_MAP_PATH = ROOT_DIR / "handoff" / "REPO_MAP.md"
 REPO_MAP_LIMIT = 70
-REPO_MAP_SCAN = ("core", "projects", ".opencode/skills")
+# projects/* are separate repos ignored by core .gitignore ? do not leak into public map
+REPO_MAP_SCAN = ("core", ".opencode/skills")
 REPO_MAP_SKIP = {
     "__pycache__", ".git", ".venv", "venv", "node_modules",
     ".tox", ".mypy_cache", ".pytest_cache", "backup"
@@ -421,11 +422,15 @@ def _showcase_is_guest_preview_active(user_id: int | None) -> bool:
     """Проверить, активен ли гостевой просмотр у владельца (по ui_state.json продукта)."""
     if user_id is None:
         return False
-    product = Path(ROOT_DIR) / "projects" / "tg_control"
-    candidates = (
-        product / "notes" / "users" / str(user_id) / "ui_state.json",
-        product / "notes" / "ui_state.json",
-    )
+    projects_root = Path(ROOT_DIR) / "projects"
+    if not projects_root.is_dir():
+        return False
+    candidates = []
+    for product in sorted(projects_root.iterdir()):
+        if not product.is_dir():
+            continue
+        candidates.append(product / "notes" / "users" / str(user_id) / "ui_state.json")
+        candidates.append(product / "notes" / "ui_state.json")
     for path in candidates:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -601,18 +606,31 @@ def git_sync():
         logger.error(f"Git sync: ошибка: {e}")
 
 
-def cleanup_stale_tg_users():
-    """Удалить пустые неактивные папки пользователей TG-пульта перед бэкапом."""
-    tg_root = ROOT_DIR / "projects" / "tg_control"
-    if str(tg_root) not in sys.path:
-        sys.path.insert(0, str(tg_root))
-    try:
-        from src import config, notes
-        removed = notes.cleanup_stale_users(config.USERS_DIR)
-        if removed:
-            logger.info(f"Автоочистка пользователей: удалено папок: {len(removed)}")
-    except Exception as e:
-        logger.error(f"Автоочистка пользователей: ошибка: {e}")
+def cleanup_stale_project_users():
+    """??????? ?????? ?????????? ????? ????????????? ???????? ????? ???????."""""
+    projects_root = ROOT_DIR / "projects"
+    if not projects_root.is_dir():
+        return
+    for product in sorted(projects_root.iterdir()):
+        if not product.is_dir():
+            continue
+        if str(product) not in sys.path:
+            sys.path.insert(0, str(product))
+        try:
+            from src import config as pconfig, notes as pnotes  # type: ignore
+            users_dir = getattr(pconfig, "USERS_DIR", None)
+            cleanup = getattr(pnotes, "cleanup_stale_users", None)
+            if users_dir and callable(cleanup):
+                removed = cleanup(users_dir)
+                if removed:
+                    logger.info(f"??????????? ????????????? ({product.name}): ??????? ?????: {len(removed)}")
+        except Exception:
+            # ?????? ????? ?? ????? notes/config ? ??? ????????? ??? ?????????????? ????
+            continue
+
+
+# Backward-compatible alias
+cleanup_stale_tg_users = cleanup_stale_project_users
 
 
 def check_core_updates():

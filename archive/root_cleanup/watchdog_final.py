@@ -13,11 +13,11 @@ from datetime import datetime
 from pathlib import Path
 
 # Конфигурация
-TG_CONTROL_DIR = Path("/opt/tg_control")
-ENV_FILE = TG_CONTROL_DIR / ".env"
-STATE_FILE = TG_CONTROL_DIR / ".watchdog_state.json"
-LOG_FILE = TG_CONTROL_DIR / "watchdog.log"
-ALERT_LOG_FILE = TG_CONTROL_DIR / "pending_alerts.log"
+SAMPLE_PROJECT_DIR = Path("/opt/sample_project")
+ENV_FILE = SAMPLE_PROJECT_DIR / ".env"
+STATE_FILE = SAMPLE_PROJECT_DIR / ".watchdog_state.json"
+LOG_FILE = SAMPLE_PROJECT_DIR / "watchdog.log"
+ALERT_LOG_FILE = SAMPLE_PROJECT_DIR / "pending_alerts.log"
 
 # SOCAT конфигурация
 SOCAT_PORT = 8443

@@ -46,10 +46,10 @@ class SessionLogTestCase(unittest.TestCase):
             big = "X" * 180
             for i in range(10):
                 session_log.append_entry(
-                    project="tg_control",
+                    project="sample_project",
                     prompt=f"p{i} {big}",
                     result=f"r{i} {big}",
-                    files=", ".join([f"projects/tg_control/src/file_{i}_{j}.py" for j in range(4)]),
+                    files=", ".join([f"projects/sample_project/src/file_{i}_{j}.py" for j in range(4)]),
                     status="tests=ok commit=abc1234",
                     ts=f"2026-05-13 12:{i:02d}",
                     path=log,
@@ -90,10 +90,10 @@ class SessionLogTestCase(unittest.TestCase):
             with redirect_stdout(buf):
                 rc = session_log.main([
                     "add",
-                    "--project", "tg_control",
+                    "--project", "sample_project",
                     "--prompt", "Починить кириллицу и emoji 🚀",
                     "--result", "Ок — запись добавлена",
-                    "--files", "projects/tg_control/src/bot.py",
+                    "--files", "projects/sample_project/src/bot.py",
                     "--status", "tests=point ok; commit=local",
                     "--ts", "2026-05-13 15:30",
                     "--path", str(log),
@@ -104,10 +104,10 @@ class SessionLogTestCase(unittest.TestCase):
             text = raw.decode("utf-8")
             self.assertIn("кириллицу", text)
             self.assertIn("🚀", text)
-            self.assertIn("### 2026-05-13 15:30 | tg_control", text)
+            self.assertIn("### 2026-05-13 15:30 | sample_project", text)
             entries = session_log.read_entries(log)
             self.assertEqual(len(entries), 1)
-            self.assertEqual(entries[0].project, "tg_control")
+            self.assertEqual(entries[0].project, "sample_project")
             self.assertEqual(entries[0].status, "tests=point ok; commit=local")
 
     def test_log_push_event_uses_git_metadata(self):
