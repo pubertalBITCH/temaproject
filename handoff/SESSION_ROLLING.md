@@ -1,4 +1,5 @@
 [ДИРЕКТИВА СВЕТОФОРА 80/20]: Никогда не смешивай 🟢 мелкие правки (≤3 файлов) и 🔴 сложные задачи в один промпт для агента. Всегда дели ответ на отдельные изолированные промпты с флагами --green или --red для core/push.py.
+[РЕВИЗИЯ ИДЕЙ]: Перед реализацией новой идеи проверь реестр фич в кэше, BACKLOG.md и SYMBOLS.md — если скелет уже есть, продолжай от него, а не пиши с нуля.
 
 # SESSION_ROLLING.md — живой журнал (FIFO 10)
 
@@ -6,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-10 09:19 | core
+- Время: 2026-12-10 09:19
+- Проект: core
+- Запрос: push: feat: add optional server watchdog and proxy templates
+- Итог: feat: add optional server watchdog and proxy templates (a5a3206)
+- Файлы: README.md, handoff/SESSION_ROLLING.md, templates/server/.env.example, templates/server/README.md, templates/server/setup-iptables-dnat.sh, templates/server/socat-optimized.sh (+3)
+- Статус: pushed
 ### 2026-12-10 09:17 | core
 - Время: 2026-12-10 09:17
 - Проект: core
@@ -69,11 +77,4 @@
 - Итог: test: add end-to-end user journey tests (5a3a387)
 - Файлы: handoff/SESSION_ROLLING.md
 - Статус: pushed
-### 2026-12-10 08:57 | core
-- Время: 2026-12-10 08:57
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->

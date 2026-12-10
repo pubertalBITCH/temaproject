@@ -21,6 +21,26 @@ class TestTrafficLight8020(unittest.TestCase):
         first_line = text.splitlines()[0] if text.splitlines() else ""
         self.assertTrue(first_line.startswith("[ДИРЕКТИВА СВЕТОФОРА 80/20]"))
 
+    def test_idea_revision_directive_in_session_log(self):
+        """Вторая закреплённая директива [РЕВИЗИЯ ИДЕЙ] идёт сразу под директивой 80/20."""
+        log_path = ROOT / "handoff" / "SESSION_ROLLING.md"
+        self.assertTrue(log_path.is_file(), f"Файл {log_path} отсутствует")
+        lines = log_path.read_text(encoding="utf-8").splitlines()
+        self.assertGreaterEqual(len(lines), 2, "В шапке журнала меньше двух строк")
+        self.assertTrue(lines[0].startswith("[ДИРЕКТИВА СВЕТОФОРА 80/20]"))
+        self.assertTrue(lines[1].startswith("[РЕВИЗИЯ ИДЕЙ]"))
+        self.assertIn("BACKLOG.md", lines[1])
+        self.assertIn("SYMBOLS.md", lines[1])
+
+    def test_idea_revision_directive_in_header_builder(self):
+        """_header() генерирует обе директивы подряд — новая шапка создаётся правильно."""
+        sys.path.insert(0, str(ROOT))
+        from core import session_log
+
+        header_lines = session_log._header().splitlines()
+        self.assertTrue(header_lines[0].startswith("[ДИРЕКТИВА СВЕТОФОРА 80/20]"))
+        self.assertTrue(header_lines[1].startswith("[РЕВИЗИЯ ИДЕЙ]"))
+
     def test_directive_in_hot_cache(self):
         """Горячий кэш PROJECT_CONTEXT.md должен содержать директиву 80/20."""
         cache_path = ROOT / "handoff" / "PROJECT_CONTEXT.md"
