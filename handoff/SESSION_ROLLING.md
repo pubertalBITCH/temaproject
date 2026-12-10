@@ -7,74 +7,74 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
-### 2026-12-10 13:33 | core
-- Время: 2026-12-10 13:33
+### 2026-12-10 13:34 | core
+- Время: 2026-12-10 13:34
 - Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-10 13:33 | core
-- Время: 2026-12-10 13:33
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-10 13:33 | core
-- Время: 2026-12-10 13:33
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-10 13:33 | core
-- Время: 2026-12-10 13:33
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-10 13:31 | core
-- Время: 2026-12-10 13:31
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-10 13:31 | core
-- Время: 2026-12-10 13:31
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-10 13:30 | core
-- Время: 2026-12-10 13:30
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-10 13:30 | core
-- Время: 2026-12-10 13:30
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-10 13:20 | core
-- Время: 2026-12-10 13:20
-- Проект: core
-- Запрос: Сохранение идеи GitHub-радара в локальный приватный бэклог
-- Итог: Добавлен паттерн *.local.md в .gitignore, создан handoff/MY_IDEAS.local.md с идеей GitHub-радара, выполнен зеленый пуш.
-- Файлы: .gitignore, handoff/MY_IDEAS.local.md
+- Запрос: Финальная чистка корня, защита .gitignore, сверка README.md для v1.0.0 и переход в ветку dev
+- Итог: Удалены временные файлы, обновлен .gitignore, README.md, код пушнут в main и ветка dev создана/опубликована
+- Файлы: README.md,.gitignore,PROJECT_COMPLETED.md,_tmp_fix_tests.py,weekly_report_final.py
 - Статус: success
-### 2026-12-10 13:20 | core
-- Время: 2026-12-10 13:20
+### 2026-12-10 13:34 | core
+- Время: 2026-12-10 13:34
 - Проект: core
-- Запрос: push: chore: ignore local private idea files
-- Итог: chore: ignore local private idea files (033dd0c)
-- Файлы: .gitignore
+- Запрос: push: chore: clean root temp files, harden gitignore and align README for v1.0.0
+- Итог: chore: clean root temp files, harden gitignore and align README for v1.0.0 (99b0ee2)
+- Файлы: .gitignore, PROJECT_COMPLETED.md, _tmp_fix_tests.py, handoff/SESSION_ROLLING.md, tests/test_core_tooling.py, weekly_report_final.py
 - Статус: pushed
+### 2026-12-10 13:33 | core
+- Время: 2026-12-10 13:33
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-10 13:33 | core
+- Время: 2026-12-10 13:33
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-10 13:33 | core
+- Время: 2026-12-10 13:33
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-10 13:33 | core
+- Время: 2026-12-10 13:33
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-10 13:31 | core
+- Время: 2026-12-10 13:31
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-10 13:31 | core
+- Время: 2026-12-10 13:31
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-10 13:30 | core
+- Время: 2026-12-10 13:30
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-10 13:30 | core
+- Время: 2026-12-10 13:30
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
 <!-- session-log:end -->
