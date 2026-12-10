@@ -7,6 +7,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-10 13:00 | core
+- Время: 2026-12-10 13:00
+- Проект: core
+- Запрос: enforce clean-tab hint per prompt, BACKLOG queue and synonym tags
+- Итог: Updated directives in session_log, new_project and PROJECT_CONTEXT, updated BACKLOG.md template and README.md
+- Файлы: core/session_log.py, core/new_project.py, handoff/PROJECT_CONTEXT.md, README.md
+- Статус: OK
+### 2026-12-10 13:00 | core
+- Время: 2026-12-10 13:00
+- Проект: core
+- Запрос: push: feat: enforce clean-tab hint per prompt, BACKLOG queue and synonym tags
+- Итог: feat: enforce clean-tab hint per prompt, BACKLOG queue and synonym tags (f39de62)
+- Файлы: README.md, core/new_project.py, core/session_log.py, handoff/PROJECT_CONTEXT.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-10 12:59 | core
 - Время: 2026-12-10 12:59
 - Проект: core
@@ -58,20 +72,6 @@
 - Статус: pushed (no new commit)
 ### 2026-12-10 12:55 | core
 - Время: 2026-12-10 12:55
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-10 12:55 | core
-- Время: 2026-12-10 12:55
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-10 12:39 | core
-- Время: 2026-12-10 12:39
 - Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
