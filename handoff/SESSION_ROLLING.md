@@ -7,6 +7,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-10 14:12 | core
+- Время: 2026-12-10 14:12
+- Проект: core
+- Запрос: Update README.md text to exact v1.0.0 specification on main and merge to dev
+- Итог: Successfully updated README.md, pushed via core/push.py --green, merged to dev and pushed.
+- Файлы: README.md
+- Статус: SUCCESS
+### 2026-12-10 14:11 | core
+- Время: 2026-12-10 14:11
+- Проект: core
+- Запрос: push: docs: set exact v1.0.0 README text
+- Итог: docs: set exact v1.0.0 README text (caf98a4)
+- Файлы: README.md
+- Статус: pushed
 ### 2026-12-10 13:33 | core
 - Время: 2026-12-10 13:33
 - Проект: core
@@ -63,18 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-10 13:20 | core
-- Время: 2026-12-10 13:20
-- Проект: core
-- Запрос: Сохранение идеи GitHub-радара в локальный приватный бэклог
-- Итог: Добавлен паттерн *.local.md в .gitignore, создан handoff/MY_IDEAS.local.md с идеей GitHub-радара, выполнен зеленый пуш.
-- Файлы: .gitignore, handoff/MY_IDEAS.local.md
-- Статус: success
-### 2026-12-10 13:20 | core
-- Время: 2026-12-10 13:20
-- Проект: core
-- Запрос: push: chore: ignore local private idea files
-- Итог: chore: ignore local private idea files (033dd0c)
-- Файлы: .gitignore
-- Статус: pushed
 <!-- session-log:end -->
