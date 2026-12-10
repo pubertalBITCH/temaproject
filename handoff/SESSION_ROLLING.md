@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 00:36 | core
+- Время: 2026-12-11 00:36
+- Проект: core
+- Запрос: push: feat(rag): add semantic text chunking and embeddings client
+- Итог: feat(rag): add semantic text chunking and embeddings client (05cdad4)
+- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-11 00:36 | tg_control
 - Время: 2026-12-11 00:36
 - Проект: tg_control
@@ -69,12 +76,5 @@
 - Запрос: Дополнить projects/tg_control/BACKLOG.md оставшимися задачами бета-теста и пуш в tg_control
 - Итог: Успешно добавлено 7 пунктов в BACKLOG.md и отправлено в приватный репозиторий tg_control
 - Файлы: projects/tg_control/BACKLOG.md
-- Статус: success
-### 2026-12-10 17:22 | tg_control
-- Время: 2026-12-10 17:22
-- Проект: tg_control
-- Запрос: Создать BACKLOG.md и обновить BOT_CONTEXT.md директивами и реестром фич
-- Итог: Создан BACKLOG.md, обновлен BOT_CONTEXT.md, запушено в origin/main
-- Файлы: projects/tg_control/BACKLOG.md, projects/tg_control/BOT_CONTEXT.md
 - Статус: success
 <!-- session-log:end -->
