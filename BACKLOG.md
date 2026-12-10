@@ -1,0 +1,47 @@
+# BACKLOG.md — Очередь развития и инициатив (Космодром / tg_control)
+
+Директива Светофора 80/20: задачи разбиты на шаги (сначала 🟢 ≤3 файлов/--green, затем 🔴 --red).
+
+## Общий реестр инициатив
+
+### Этап 1 [КРИТИЧЕСКИЙ]: Умный роутер моделей + контроль квот и антиабьюз (Rate Limiting)
+- **Теги:** `#router`, `#quota`, `#rate-limit`, `#billing`, `#tokens`
+- **Скелет в коде:** `services/gemini_ai.py`, `services/billing.py`, `handlers/billing_handler.py`
+- **Суть и архитектура:** Точный учёт расхода токенов и стоимости запросов на `user_id` за сутки и месяц. Классификатор сложности задачи (простой вопрос → дешёвая быстрая модель; длинный документ/глубокий анализ → флагман в пределах квоты или для Pro). Мягкий даунгрейд модели при исчерпании дневного лимита с уведомлением без падения в ошибку. Защита бюджета ($20/мес OpenRouter и лимиты Gemini/Groq).
+- **Очередь:**
+  - [ ] Шаг 1/12 🟢 Учёт токенов и дневных/месячных лимитов на `user_id` (`services/billing.py`, `config.py`, `tests/test_billing.py`)
+  - [ ] Шаг 2/12 🟢 Классификатор сложности запроса + мягкий даунгрейд модели с уведомлением в UI (`services/gemini_ai.py`, `texts.py`, `tests/test_gemini_ai.py`)
+
+### Этап 2 [ВЫСОКИЙ]: Полноценный семантический RAG (векторный поиск по базе знаний)
+- **Теги:** `#rag`, `#embeddings`, `#vector-search`, `#memory`, `#knowledge-base`
+- **Скелет в коде:** `services/vault.py`, `handlers/notes_handler.py`, `handlers/pipeline_handler.py`, `services/daily_analytics.py`
+- **Суть и архитектура:** Переход от выборки заметок за 24 часа к семантическому поиску по всей истории заметок, расшифрованных созвонов и документов. Нарезка на чанки при сохранении, генерация эмбеддингов через SOCKS5-прокси (Финляндия), локальный векторный индекс (sqlite-vss / Qdrant) с совместимостью с шифрованием `ENCv1`, гибридный поиск (точные слова + близость по смыслу) перед отправкой в LLM.
+- **Очередь:**
+  - [ ] Шаг 3/12 🟢 Чанкинг текстов/документов и генерация эмбеддингов через прокси (`services/rag_index.py`, `config.py`, `tests/test_rag_index.py`)
+  - [ ] Шаг 9/12 🔴 Локальное векторное хранилище с шифрованием `ENCv1` и гибридный поиск в контексте ИИ (`services/rag_index.py`, `services/vault.py`, `handlers/notes_handler.py`, `services/gemini_ai.py`, `tests/...`)
+
+### Этап 3 [ВЫСОКИЙ]: Конструктор пользовательских сценариев и шаблонов для рутины
+- **Теги:** `#routines`, `#templates`, `#custom-prompts`, `#workflows`, `#automation`
+- **Скелет в коде:** `services/user_routines.py`, `handlers/projects_handler.py`, `ui/keyboards.py`
+- **Суть и архитектура:** Инструмент создания, настройки и запуска пользовательских промпт-шаблонов под регулярные задачи (например, «Разбор планёрки»: 1. Решения, 2. Задачи с дедлайнами, 3. Риски). Хранение в БД (`user_id`, название, системная инструкция, формат вывода) в `ENCv1`, запуск через меню/кнопку или автоопределение намерения при отправке голоса/текста/файла.
+- **Очередь:**
+  - [ ] Шаг 4/12 🟢 CRUD пользовательских промпт-шаблонов с шифрованием `ENCv1` (`services/user_routines.py`, `services/vault.py`, `tests/test_user_routines.py`)
+  - [ ] Шаг 5/12 🟢 Кнопки запуска шаблонов и распознавание триггеров при обработке голоса/текста (`ui/keyboards.py`, `handlers/ai_handler.py`, `texts.py`)
+
+### Этап 4 [ВЫСОКИЙ / ВИРАЛЬНЫЙ]: ИИ-рентген (проверка фото, документов и видео на фейки и монтаж)
+- **Теги:** `#deepfake`, `#xray`, `#forensics`, `#anti-fraud`, `#verification`
+- **Скелет в коде:** `handlers/security_handler.py`, `services/security_scanner.py`, `services/media_tools.py`
+- **Суть и архитектура:** Инструмент внутри раздела «Проверка» для детекции ИИ-генерации, фотошопа и дипфейков. Волна 1 (фото/документы, бесплатно в рамках лимитов): локальный разбор EXIF / C2PA / следов редакторов + оценка визуальных артефактов через Vision-модель на OpenRouter / Sightengine. Волна 2 (видео, только тариф Pro): нарезка 5 ключевых кадров через локальный `ffmpeg` + прогон через Vision-детектор.
+- **Очередь:**
+  - [ ] Шаг 6/12 🟢 Волна 1 (часть 1): локальный парсер метаданных EXIF / C2PA / следов редакторов (`services/security_scanner.py`, `services/media_tools.py`, `tests/test_security_scanner.py`)
+  - [ ] Шаг 7/12 🟢 Волна 1 (часть 2): Vision-оценка артефактов для фото и документов в разделе «Проверка» (`handlers/security_handler.py`, `services/gemini_ai.py`, `texts.py`)
+  - [ ] Шаг 10/12 🔴 Волна 2 (Pro): нарезка 5 кадров видео через `ffmpeg` + пакетная Vision-проверка и гейтинг по подписке Pro (`services/media_tools.py`, `services/security_scanner.py`, `handlers/security_handler.py`, `services/billing.py`, `tests/...`)
+
+### Этап 5 [СРЕДНИЙ]: Живая двусторонняя синхронизация с календарями (Google / Яндекс)
+- **Теги:** `#calendar`, `#oauth`, `#sync`, `#schedule`, `#tool-calling`
+- **Скелет в коде:** `services/calendar_ics.py`, `services/briefing.py`, `services/vault.py`
+- **Суть и архитектура:** Замена ручного экспорта `.ics` на двустороннюю OAuth-интеграцию: бот видит расписание и сам создаёт/переносит встречи. Подключение домена и SSL на VPS для OAuth-коллбэков, хранение `access_token` и `refresh_token` в `ENCv1`, Tool Calling для ИИ («проверить слоты», «создать событие», «перенести встречу») и интеграция с утренним брифингом (09:00).
+- **Очередь:**
+  - [ ] Шаг 8/12 🟢 Шифрованное хранение OAuth-токенов (`ENCv1`) и клиент API календарей (`services/calendar_sync.py`, `services/vault.py`, `tests/test_calendar_sync.py`)
+  - [ ] Шаг 11/12 🔴 Поднятие OAuth-коллбэка с доменом/SSL и привязка аккаунтов в меню (`notify_server.py`, `config.py`, `handlers/start_handler.py`, `ui/keyboards.py`, `tests/...`)
+  - [ ] Шаг 12/12 🔴 Tool Calling ИИ для управления встречами + инъекция расписания в утренний брифинг (`services/gemini_ai.py`, `services/calendar_sync.py`, `services/briefing.py`, `handlers/ai_handler.py`, `tests/...`)

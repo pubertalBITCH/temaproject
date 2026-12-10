@@ -7,6 +7,34 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-10 17:38 | tg_control
+- Время: 2026-12-10 17:38
+- Проект: tg_control
+- Запрос: Add stages 6-8 (TMA, Postgres/Redis, RU payments) to BACKLOG.md
+- Итог: Appended stages 6-8 and re-indexed 80/20 traffic light queue to 19 steps (12 green, 7 red)
+- Файлы: BACKLOG.md
+- Статус: SUCCESS
+### 2026-12-10 17:35 | tg_control
+- Время: 2026-12-10 17:35
+- Проект: tg_control
+- Запрос: Add 5 roadmap features to BACKLOG.md
+- Итог: Added 5 prioritized features (12 steps) with synonym tags and 80/20 traffic light split
+- Файлы: BACKLOG.md
+- Статус: SUCCESS
+### 2026-12-10 17:27 | tg_control
+- Время: 2026-12-10 17:27
+- Проект: tg_control
+- Запрос: Дополнить projects/tg_control/BACKLOG.md оставшимися задачами бета-теста и пуш в tg_control
+- Итог: Успешно добавлено 7 пунктов в BACKLOG.md и отправлено в приватный репозиторий tg_control
+- Файлы: projects/tg_control/BACKLOG.md
+- Статус: success
+### 2026-12-10 17:22 | tg_control
+- Время: 2026-12-10 17:22
+- Проект: tg_control
+- Запрос: Создать BACKLOG.md и обновить BOT_CONTEXT.md директивами и реестром фич
+- Итог: Создан BACKLOG.md, обновлен BOT_CONTEXT.md, запушено в origin/main
+- Файлы: projects/tg_control/BACKLOG.md, projects/tg_control/BOT_CONTEXT.md
+- Статус: success
 ### 2026-12-10 14:12 | core
 - Время: 2026-12-10 14:12
 - Проект: core
@@ -44,34 +72,6 @@
 - Статус: pushed
 ### 2026-12-10 13:33 | core
 - Время: 2026-12-10 13:33
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-10 13:31 | core
-- Время: 2026-12-10 13:31
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-10 13:31 | core
-- Время: 2026-12-10 13:31
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-10 13:30 | core
-- Время: 2026-12-10 13:30
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-10 13:30 | core
-- Время: 2026-12-10 13:30
 - Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
