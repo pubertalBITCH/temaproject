@@ -4,7 +4,7 @@
 > **Открытый стартовый комплекс и оркестр для ИИ-разработки, который бережёт токены, время и контекст.**
 
 ![Core Tests: 13 Passing](https://img.shields.io/badge/Core%20Tests%3A%2013%20Passing-4F46E5?style=for-the-badge&labelColor=0B1021)
-![MODULES: 70](https://img.shields.io/badge/MODULES%3A%2070-4F46E5?style=for-the-badge&labelColor=0B1021)
+![MODULES: 13](https://img.shields.io/badge/MODULES%3A%2013-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![SYMBOLS: AST Index](https://img.shields.io/badge/SYMBOLS%3A%20AST%20Index-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![Token Economy](https://img.shields.io/badge/Token%20Economy-Hot%20Cache-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![Cross-Platform](https://img.shields.io/badge/Cross--Platform-4F46E5?style=for-the-badge&labelColor=0B1021)
