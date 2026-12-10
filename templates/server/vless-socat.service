@@ -1,0 +1,26 @@
+# =============================================================================
+# vless-socat.service — systemd-юнит для прокси-связки через socat
+# -----------------------------------------------------------------------------
+# Перенаправляет TCP-порт на локальном VPS через промежуточный прокси-сервер.
+# Замените плейсхолдеры перед установкой:
+#   <PROXY_IP>   — IP/домен промежуточного узла
+#   <LOCAL_PORT> — порт, который слушает VPS (например, 8443)
+#   <PROXY_PORT> — порт промежуточного узла (обычно 443)
+#
+# Установка: cp vless-socat.service /etc/systemd/system/
+#             systemctl daemon-reload && systemctl enable --now vless-socat
+# =============================================================================
+[Unit]
+Description=SOCAT proxy bridge on port <LOCAL_PORT> to <PROXY_IP>
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/socat TCP-LISTEN:<LOCAL_PORT>,reuseaddr,nodelay,keepalive,fork,max-children=150 TCP:<PROXY_IP>:<PROXY_PORT>
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
