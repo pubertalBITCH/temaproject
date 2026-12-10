@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-10 17:46 | tg_control
+- Время: 2026-12-10 17:46
+- Проект: tg_control
+- Запрос: Step 1/19: per-user daily and monthly token quota tracking
+- Итог: Implemented token/cost usage tracking and Free/Pro quota checks in billing.py with unit tests
+- Файлы: projects/tg_control/src/services/billing.py,projects/tg_control/src/config.py,projects/tg_control/tests/test_billing.py,BACKLOG.md
+- Статус: SUCCESS
 ### 2026-12-10 17:38 | core
 - Время: 2026-12-10 17:38
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-10 13:33 | core
-- Время: 2026-12-10 13:33
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
 <!-- session-log:end -->
