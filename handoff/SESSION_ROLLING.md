@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 01:08 | core
+- Время: 2026-12-11 01:08
+- Проект: core
+- Запрос: push: feat(routines): add encrypted custom prompt templates CRUD
+- Итог: feat(routines): add encrypted custom prompt templates CRUD (af5f2e2)
+- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-11 01:08 | tg_control
 - Время: 2026-12-11 01:08
 - Проект: tg_control
@@ -68,13 +75,6 @@
 - Проект: tg_control
 - Запрос: Add stages 6-8 (TMA, Postgres/Redis, RU payments) to BACKLOG.md
 - Итог: Appended stages 6-8 and re-indexed 80/20 traffic light queue to 19 steps (12 green, 7 red)
-- Файлы: BACKLOG.md
-- Статус: SUCCESS
-### 2026-12-10 17:35 | tg_control
-- Время: 2026-12-10 17:35
-- Проект: tg_control
-- Запрос: Add 5 roadmap features to BACKLOG.md
-- Итог: Added 5 prioritized features (12 steps) with synonym tags and 80/20 traffic light split
 - Файлы: BACKLOG.md
 - Статус: SUCCESS
 <!-- session-log:end -->
