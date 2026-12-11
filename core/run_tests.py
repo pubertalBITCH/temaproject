@@ -69,9 +69,10 @@ def main(argv=None) -> int:
     if "--help" in args:
         print("Использование: python core/run_tests.py")
         return 0
-    passed = sum(run_suite(name, path) for name, path in SUITES)
-    print(f"Итого: {passed}/{len(SUITES)} наборов зелёные")
-    return 0 if passed == len(SUITES) else 1
+    suites = _discover_suites()
+    passed = sum(run_suite(name, path) for name, path in suites)
+    print(f"Итого: {passed}/{len(suites)} наборов зелёные")
+    return 0 if passed == len(suites) else 1
 
 
 if __name__ == "__main__":

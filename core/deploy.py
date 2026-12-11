@@ -75,29 +75,29 @@ def deploy(dry_run: bool = False) -> bool:
 
     target = f"{user}@{host}"
 
-    # 1. ???? ???????? ?????? ??? :rollback ?? ??????? + ???????? src
-    print(\"?? [1/4] ???????? ?????????? ????????? ???? (rollback ?? ???????)...\")
-    deploy_project = env.get(\"DEPLOY_PROJECT\", \"\")
+    # 1. Подготовка исходников и тега rollback на сервере
+    print("📦 [1/4] Подготовка исходников проекта (rollback на сервере)...")
+    deploy_project = env.get("DEPLOY_PROJECT", "")
     src_root = None
     if deploy_project:
-        candidate = ROOT / \"projects\" / deploy_project / \"src\"
+        candidate = ROOT / "projects" / deploy_project / "src"
         if candidate.is_dir():
             src_root = candidate
     if src_root is None:
-        projects_dir = ROOT / \"projects\"
+        projects_dir = ROOT / "projects"
         if projects_dir.is_dir():
             for child in sorted(projects_dir.iterdir()):
-                cand = child / \"src\"
+                cand = child / "src"
                 if cand.is_dir():
                     src_root = cand
                     break
     if src_root is None:
-        print(\"? ?? ??????? projects/*/src ??? ?????? (??????? DEPLOY_PROJECT ? .env).\") 
+        print("❌ Не найден projects/*/src ни в одном проекте (укажите DEPLOY_PROJECT в .env).")
         return False
 
-    temp_tgz = Path(os.environ.get(\"TEMP\", \".\")) / \"deploy_src.tgz\"
-    # ??????????? src ????? tar
-    tar_cmd = [\"tar\", \"-czf\", str(temp_tgz), \"--exclude=__pycache__\", \"-C\", str(src_root.parent), \"src\"]
+    temp_tgz = Path(os.environ.get("TEMP", ".")) / "deploy_src.tgz"
+    # Упаковываем src в tar
+    tar_cmd = ["tar", "-czf", str(temp_tgz), "--exclude=__pycache__", "-C", str(src_root.parent), "src"]
     res = run_cmd(tar_cmd, env)
     if res.returncode != 0:
         print(f"❌ Ошибка упаковки архива: {res.stderr}")

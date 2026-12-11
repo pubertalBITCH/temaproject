@@ -63,9 +63,10 @@ class RepoMapTestCase(unittest.TestCase):
             self.assertEqual(target, root / "handoff" / "REPO_MAP.md")
             self.assertLessEqual(len(lines), REPO_MAP_LIMIT)
             self.assertIn("`core/auto_backup.py` — Бэкап и Git Auto-Sync.", text)
-            self.assertIn("`projects/demo/mod.py` — Демо-модуль проекта.", text)
-            self.assertIn("`projects/demo/no_doc.py` — без docstring", text)
             self.assertIn("Ленивый скилл демо.", text)
+            # projects/* — отдельные приватные репозитории: в публичную карту не попадают
+            self.assertNotIn("`projects/demo/mod.py`", text)
+            self.assertNotIn("`projects/demo/no_doc.py`", text)
             self.assertNotIn("Мусор, который не должен", text)
 
     def test_generate_repo_map_truncates_to_limit(self):
@@ -134,16 +135,16 @@ class RepoIndexTestCase(unittest.TestCase):
             self._fixture(root)
             text = repo_index.build_index(root)
 
-            for header in ("## C — core/*.py", "## T — projects/sample_project/src/**/*.py",
-                           "## D — projects/downloads_cleaner/**/*.py"):
+            for header in ("## C — core/*.py",):
                 self.assertIn(header, text)
+            # projects/* — приватные репозитории: их символы не должны попадать в публичный индекс
+            self.assertNotIn("## T —", text)
+            self.assertNotIn("## D —", text)
             self.assertIn(
                 "C:alpha — Утилиты Alpha.;Public(run);"
                 "fetch(url,*rest,retries,**opts);stream(chunk)", text)
-            self.assertIn(
-                "P:services/radar — Радар напарника.;Radar(check);format_summary(items)", text)
-            self.assertIn(
-                "D:cleaner — Умный сортировщик Загрузок.;Empty();sort(folder,dry_run)", text)
+            self.assertNotIn("P:services/radar", text)
+            self.assertNotIn("D:cleaner", text)
             for hidden in ("Вторая строка", "junk_symbol", "_hidden", "_private"):
                 self.assertNotIn(hidden, text)
             self.assertIn("C:broken — не разбирается AST", text)
@@ -738,7 +739,7 @@ class RunTestsTestCase(unittest.TestCase):
         def fake_run(cmd, **kwargs):
             suite = cmd[cmd.index("-s") + 1]
             calls.append(suite)
-            return self._proc(0, "Ran 4 tests in 0.01s\nOK")
+            return self._result(0, ("Ran 4 tests in 0.01s", "OK"))
 
         suites = (("core", "tests"), ("sample_project", "projects/sample_project/tests"),
                   ("downloads_cleaner", "projects/downloads_cleaner/tests"))
@@ -759,7 +760,10 @@ class RunTestsTestCase(unittest.TestCase):
 
     def test_failed_suite_returns_nonzero(self):
         results = [self._result(), self._result(code=1, lines=("FAILED",)), self._result()]
-        with mock.patch.object(run_tests.subprocess, "run", side_effect=results), \
+        suites = (("core", "tests"), ("sample_project", "projects/sample_project/tests"),
+                  ("downloads_cleaner", "projects/downloads_cleaner/tests"))
+        with mock.patch.object(run_tests, "_discover_suites", return_value=suites), \
+                mock.patch.object(run_tests.subprocess, "run", side_effect=results), \
                 mock.patch("builtins.print") as printed:
             code = run_tests.main([])
 
@@ -1092,13 +1096,22 @@ class AhkTrayAuditTestCase(unittest.TestCase):
         for _, func in entries:
             self.assertRegex(self.source, rf"(?m)^{func}\(\*\)\s*\{{")
 
+    @staticmethod
+    def _resolve_ahk_path(expr: str) -> str:
+        """AHK-выражение `ROOT "\\core\\push.py"` -> `core/push.py`."""
+        match = re.search(r'"([^"]+)"', expr)
+        self_rel = match.group(1) if match else expr
+        return self_rel.replace("\\", "/").lstrip("/")
+
     def test_referenced_python_and_scripts_exist(self):
         root = push.ROOT
         text = self.source
         for name, rel in {
+            "BACKUP_PY": "core/auto_backup.py",
+            "PUSH_PY": "core/push.py",
+            "SESSION_LOG_PY": "core/session_log.py",
             "WATCHDOG_PY": "projects/my_project/src/watchdog.py",
             "START_VBS": "projects/my_project/start_bot.vbs",
-            "HANDOFF_BAT": "core/push.bat",
         }.items():
             match = re.search(rf'^global {re.escape(name)} := (.+)$', text, re.MULTILINE)
             self.assertIsNotNone(match, name)

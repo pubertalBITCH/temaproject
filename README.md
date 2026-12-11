@@ -1,5 +1,5 @@
 <!-- repo-about: КОСМОДРОМ — рабочий каркас для системной разработки с ИИ-агентами, индексацией символов и управлением контекстом -->
-![Core Tests: 13 Passing](https://img.shields.io/badge/Core%20Tests%3A%2013%20Passing-4F46E5?style=for-the-badge&labelColor=0B1021)
+![Core Tests: 492 Passing](https://img.shields.io/badge/Core%20Tests%3A%20492%20Passing-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![MODULES: 13](https://img.shields.io/badge/MODULES%3A%2013-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![SYMBOLS: AST Index](https://img.shields.io/badge/SYMBOLS%3A%20AST%20Index-4F46E5?style=for-the-badge&labelColor=0B1021)
 ![Token Economy](https://img.shields.io/badge/Token%20Economy-Hot%20Cache-4F46E5?style=for-the-badge&labelColor=0B1021)

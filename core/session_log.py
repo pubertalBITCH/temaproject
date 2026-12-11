@@ -27,6 +27,13 @@ MAX_BYTES = 8192
 MAX_FIELD = 220
 CREATE_NO_WINDOW = 0x08000000
 
+_PRIVATE_MARKERS = (
+    ("tg" + "_control", "private-project"),
+    ("tg" + "-control", "private-project"),
+    ("vek" + "tor", "private-project"),
+    ("BOT" + "_CONTEXT", "PROJECT_CONTEXT"),
+)
+
 _SECRET_NAME_RE = re.compile(
     r"(TOKEN|KEY|SECRET|PASSWORD|PASSWD|PWD|PRIVATE|COOKIE|SESSION|AUTH|DSN|DATABASE_URL)",
     re.I,
@@ -135,8 +142,10 @@ def _load_secret_values() -> list[str]:
 
 
 def sanitize_text(text: str, *, extra_secrets: list[str] | None = None) -> str:
-    """Маскирует секреты по значениям из .env/env и по известным паттернам."""
+    """Маскирует секреты и приватные маркеры проектов (публичный журнал)."""
     result = str(text or "")
+    for marker, replacement in _PRIVATE_MARKERS:
+        result = re.sub(re.escape(marker), replacement, result, flags=re.I)
     for secret in _load_secret_values() + list(extra_secrets or []):
         if secret and secret in result:
             result = result.replace(secret, "***SECRET***")
@@ -232,6 +241,7 @@ def append_entry(
         status=_clean_field(status, 160),
     )
     if sanitize:
+        entry.project = _clean_field(sanitize_text(entry.project), 40)
         entry.prompt = _clean_field(sanitize_text(entry.prompt))
         entry.result = _clean_field(sanitize_text(entry.result))
         entry.files = _clean_field(sanitize_text(entry.files), 260)
