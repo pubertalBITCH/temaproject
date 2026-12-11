@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 17:45 | core
+- Время: 2026-12-11 17:45
+- Проект: core
+- Запрос: push: feat(ai): wire custom prompt templates into keyboards and ai_handler
+- Итог: feat(ai): wire custom prompt templates into keyboards and ai_handler (f9dce2a)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-11 17:45 | tg_control
 - Время: 2026-12-11 17:45
 - Проект: tg_control
@@ -70,11 +77,4 @@
 - Итог: feat(billing): add per-user daily and monthly token quota tracking (0f2400d)
 - Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
 - Статус: pushed
-### 2026-12-10 17:46 | tg_control
-- Время: 2026-12-10 17:46
-- Проект: tg_control
-- Запрос: Step 1/19: per-user daily and monthly token quota tracking
-- Итог: Implemented token/cost usage tracking and Free/Pro quota checks in billing.py with unit tests
-- Файлы: projects/tg_control/src/services/billing.py,projects/tg_control/src/config.py,projects/tg_control/tests/test_billing.py,BACKLOG.md
-- Статус: SUCCESS
 <!-- session-log:end -->
