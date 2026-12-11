@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 18:35 | private-project
+- Время: 2026-12-11 18:35
+- Проект: private-project
+- Запрос: Cleanup: remove test .bak artifacts, ignore *.bak, implement test_voice_button_removal_and_restoration
+- Итог: Cleaned test bak files, added *.bak to .gitignore, and implemented full TTS voice button test
+- Файлы: projects/private-project/.gitignore,projects/private-project/tests/test_tts_fallback.py
+- Статус: SUCCESS
 ### 2026-12-11 18:23 | core
 - Время: 2026-12-11 18:23
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed
-### 2026-12-11 18:17 | core
-- Время: 2026-12-11 18:17
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->
