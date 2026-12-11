@@ -7,6 +7,48 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 18:39 | core
+- Время: 2026-12-11 18:39
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-11 18:39 | core
+- Время: 2026-12-11 18:39
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-11 18:39 | private-project
+- Время: 2026-12-11 18:39
+- Проект: private-project
+- Запрос: Cleanup: strip UTF-8 BOM from 7 python files and verify full test suite
+- Итог: Converted 7 files to clean UTF-8 without BOM; all 3 test suites green
+- Файлы: projects/private-project/src/handlers/ai_handler.py,projects/private-project/src/handlers/pc_handler.py,projects/private-project/src/services/gemini_ai.py,projects/private-project/src/services/vault.py,projects/private-project/src/ui_state.py,projects/priva...
+- Статус: SUCCESS
+### 2026-12-11 18:38 | core
+- Время: 2026-12-11 18:38
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-11 18:38 | core
+- Время: 2026-12-11 18:38
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-11 18:35 | core
+- Время: 2026-12-11 18:35
+- Проект: core
+- Запрос: push: chore(private-project): clean test bak artifacts and implement tts button test
+- Итог: chore(private-project): clean test bak artifacts and implement tts button test (1255e65)
+- Файлы: .gitignore, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-11 18:35 | private-project
 - Время: 2026-12-11 18:35
 - Проект: private-project
@@ -35,46 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-11 18:22 | core
-- Время: 2026-12-11 18:22
-- Проект: core
-- Запрос: fix(core): resolve hot_cache_guard markers and core_tooling tests
-- Итог: Masked private markers in BACKLOG/screenshot/session log/sanitizer; fixed deploy syntax, AHK path check, repo map/index privacy expectations, run_tests suite mocking; full runner 3/3 green.
-- Файлы: BACKLOG.md,core/screenshot.ahk,core/session_log.py,core/deploy.py,core/run_tests.py,tests/test_core_tooling.py,handoff/SESSION_ROLLING.md
-- Статус: tests=3/3 green; commit=pending
-### 2026-12-11 18:21 | core
-- Время: 2026-12-11 18:21
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-11 18:21 | core
-- Время: 2026-12-11 18:21
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-11 18:21 | core
-- Время: 2026-12-11 18:21
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-11 18:21 | core
-- Время: 2026-12-11 18:21
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-11 18:17 | core
-- Время: 2026-12-11 18:17
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
 <!-- session-log:end -->
