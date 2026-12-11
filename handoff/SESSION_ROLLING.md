@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 18:40 | core
+- Время: 2026-12-11 18:40
+- Проект: core
+- Запрос: push: chore(private-project): strip UTF-8 BOM from python modules
+- Итог: chore(private-project): strip UTF-8 BOM from python modules (299a1cf)
+- Файлы: README.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-11 18:39 | core
 - Время: 2026-12-11 18:39
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed
-### 2026-12-11 18:22 | core
-- Время: 2026-12-11 18:22
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->
