@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 18:04 | core
+- Время: 2026-12-11 18:04
+- Проект: core
+- Запрос: push: fix(ahk): point hot-cache hotkey to tg_control context
+- Итог: fix(ahk): point hot-cache hotkey to tg_control context (920e06c)
+- Файлы: core/screenshot.ahk
+- Статус: pushed
 ### 2026-12-11 17:45 | core
 - Время: 2026-12-11 17:45
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: Added complexity routing, quota-based soft downgrade with notice, and token usage recording in gemini_ai.py
 - Файлы: projects/tg_control/src/services/gemini_ai.py,projects/tg_control/src/texts.py,projects/tg_control/tests/test_gemini_ai.py,BACKLOG.md
 - Статус: SUCCESS
-### 2026-12-10 17:46 | core
-- Время: 2026-12-10 17:46
-- Проект: core
-- Запрос: push: feat(billing): add per-user daily and monthly token quota tracking
-- Итог: feat(billing): add per-user daily and monthly token quota tracking (0f2400d)
-- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
 <!-- session-log:end -->
