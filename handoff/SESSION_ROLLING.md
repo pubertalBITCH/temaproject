@@ -7,6 +7,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 17:45 | tg_control
+- Время: 2026-12-11 17:45
+- Проект: tg_control
+- Запрос: Step 5/19: UI keyboards and trigger matching for custom prompt templates
+- Итог: Added template selection keyboards, texts, and trigger/callback execution in ai_handler.py
+- Файлы: projects/tg_control/src/ui/keyboards.py,projects/tg_control/src/handlers/ai_handler.py,projects/tg_control/src/texts.py,BACKLOG.md
+- Статус: SUCCESS
+### 2026-12-11 17:45 | core
+- Время: 2026-12-11 17:45
+- Проект: core
+- Запрос: push: --help
+- Итог: Auto-backup: 2026-12-11 01:12 (42ca430)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed (no new commit)
 ### 2026-12-11 01:08 | core
 - Время: 2026-12-11 01:08
 - Проект: core
@@ -62,19 +76,5 @@
 - Запрос: Step 1/19: per-user daily and monthly token quota tracking
 - Итог: Implemented token/cost usage tracking and Free/Pro quota checks in billing.py with unit tests
 - Файлы: projects/tg_control/src/services/billing.py,projects/tg_control/src/config.py,projects/tg_control/tests/test_billing.py,BACKLOG.md
-- Статус: SUCCESS
-### 2026-12-10 17:38 | core
-- Время: 2026-12-10 17:38
-- Проект: core
-- Запрос: push: docs(backlog): add stages 6-8 and update 19-step 80/20 queue
-- Итог: docs(backlog): add stages 6-8 and update 19-step 80/20 queue (a26640d)
-- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-10 17:38 | tg_control
-- Время: 2026-12-10 17:38
-- Проект: tg_control
-- Запрос: Add stages 6-8 (TMA, Postgres/Redis, RU payments) to BACKLOG.md
-- Итог: Appended stages 6-8 and re-indexed 80/20 traffic light queue to 19 steps (12 green, 7 red)
-- Файлы: BACKLOG.md
 - Статус: SUCCESS
 <!-- session-log:end -->
