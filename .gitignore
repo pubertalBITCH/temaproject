@@ -20,5 +20,10 @@ INFRA_PASSPORT.md
 _tmp_*
 *_tmp*
 weekly_report*.py
-
 *.local.md
+.env.*
+*.bak*
+secrets*
+*secrets*.env
+projects/tg_control/.env
+projects/tg_control/.env.*
