@@ -45,3 +45,21 @@
   - [ ] Шаг 8/12 🟢 Шифрованное хранение OAuth-токенов (`ENCv1`) и клиент API календарей (`services/calendar_sync.py`, `services/vault.py`, `tests/test_calendar_sync.py`)
   - [ ] Шаг 11/12 🔴 Поднятие OAuth-коллбэка с доменом/SSL и привязка аккаунтов в меню (`notify_server.py`, `config.py`, `handlers/start_handler.py`, `ui/keyboards.py`, `tests/...`)
   - [ ] Шаг 12/12 🔴 Tool Calling ИИ для управления встречами + инъекция расписания в утренний брифинг (`services/gemini_ai.py`, `services/calendar_sync.py`, `services/briefing.py`, `handlers/ai_handler.py`, `tests/...`)
+
+
+### Этапы 9–11: Визионерские концепции (R&D)
+
+- **Этап 9:** Голосовой ИИ-оператор («Телефон ↔ Облако 24/7 ↔ Локальный ПК»: цепочки действий голосом без кнопок с отчётом TTS).
+  - **Теги:** `#voice-operator` `#pc-bridge` `#agent-chains` `#hands-free` `#orchestration`
+  - **Скелет в коде:** `handlers/ai_handler.py`, `pc.py`, `pipeline.py`, `services/user_routines.py`, `services/tts.py`
+  - **Суть:** Полноценный мультимодальный голосовой конвейер для управления сервером и ПК без нажатия кнопок.
+
+- **Этап 10:** Делегирование и общие крипто-пространства `ENCv1` (связка «Основатель + Ассистент» / «Семья»: голосовые поручения с шифрованной передачей и контролем выполнения).
+  - **Теги:** `#delegation` `#shared-vault` `#teamwork` `#assistant` `#collaboration`
+  - **Скелет в коде:** `services/vault.py`, `handlers/projects_handler.py`, `services/user_routines.py`
+  - **Суть:** Расширение модели шифрования `ENCv1` на доверенные группы для совместной работы над проектами.
+
+- **Этап 11:** Личный цифровой телохранитель («Перешли сюда всё, в чём сомневаешься»: единый 1-клик конвейер проверки пересланных сообщений, ссылок, кружков и договоров PDF на фишинг, социнженерию, дипфейки и юридические риски).
+  - **Теги:** `#bodyguard` `#anti-scam` `#contract-audit` `#phishing` `#safety-shield`
+  - **Скелет в коде:** `services/security_scanner.py`, `handlers/security_handler.py`, `pipeline.py`, `services/gemini_ai.py`
+  - **Суть:** Комплексная система верификации любого входящего контента в один клик с защитой от мошенников и дипфейков.

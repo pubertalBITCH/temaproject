@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 21:26 | private-project
+- Время: 2026-12-11 21:26
+- Проект: private-project
+- Запрос: Enforce fail-closed owner check, clean deploy diff, save R&D stages 9-11 in BACKLOG
+- Итог: Passed unit tests for fail-closed owner validation, verified clean git status, added R&D stages 9-11 in BACKLOG.md
+- Файлы: projects/private-project/src/handlers/pc_handler.py,projects/private-project/tests/test_private-project.py,BACKLOG.md
+- Статус: success
 ### 2026-12-11 19:11 | private-project
 - Время: 2026-12-11 19:11
 - Проект: private-project
@@ -70,11 +77,4 @@
 - Итог: Cleaned test bak files, added *.bak to .gitignore, and implemented full TTS voice button test
 - Файлы: projects/private-project/.gitignore,projects/private-project/tests/test_tts_fallback.py
 - Статус: SUCCESS
-### 2026-12-11 18:23 | core
-- Время: 2026-12-11 18:23
-- Проект: core
-- Запрос: push: fix(core): resolve hot_cache_guard markers and core_tooling tests
-- Итог: fix(core): resolve hot_cache_guard markers and core_tooling tests (f5643e6)
-- Файлы: BACKLOG.md, README.md, core/deploy.py, core/run_tests.py, core/screenshot.ahk, core/session_log.py (+4)
-- Статус: pushed
 <!-- session-log:end -->
