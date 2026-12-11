@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 21:27 | core
+- Время: 2026-12-11 21:27
+- Проект: core
+- Запрос: push: feat(security): enforce fail-closed owner check, clean deploy diff, save R&D stages 9-11
+- Итог: feat(security): enforce fail-closed owner check, clean deploy diff, save R&D stages 9-11 (a22959a)
+- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-11 21:26 | private-project
 - Время: 2026-12-11 21:26
 - Проект: private-project
@@ -70,11 +77,4 @@
 - Итог: chore(private-project): clean test bak artifacts and implement tts button test (1255e65)
 - Файлы: .gitignore, handoff/SESSION_ROLLING.md
 - Статус: pushed
-### 2026-12-11 18:35 | private-project
-- Время: 2026-12-11 18:35
-- Проект: private-project
-- Запрос: Cleanup: remove test .bak artifacts, ignore *.bak, implement test_voice_button_removal_and_restoration
-- Итог: Cleaned test bak files, added *.bak to .gitignore, and implemented full TTS voice button test
-- Файлы: projects/private-project/.gitignore,projects/private-project/tests/test_tts_fallback.py
-- Статус: SUCCESS
 <!-- session-log:end -->
