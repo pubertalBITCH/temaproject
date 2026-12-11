@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-11 18:23 | core
+- Время: 2026-12-11 18:23
+- Проект: core
+- Запрос: push: fix(core): resolve hot_cache_guard markers and core_tooling tests
+- Итог: fix(core): resolve hot_cache_guard markers and core_tooling tests (f5643e6)
+- Файлы: BACKLOG.md, README.md, core/deploy.py, core/run_tests.py, core/screenshot.ahk, core/session_log.py (+4)
+- Статус: pushed
 ### 2026-12-11 18:22 | core
 - Время: 2026-12-11 18:22
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-11 18:12 | core
-- Время: 2026-12-11 18:12
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
 <!-- session-log:end -->
