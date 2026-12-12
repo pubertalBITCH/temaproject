@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-13 02:18 | core
+- Время: 2026-12-13 02:18
+- Проект: core
+- Запрос: push: fix(ahk): read ahk_local.ini via A_ScriptDir UTF-8
+- Итог: fix(ahk): read ahk_local.ini via A_ScriptDir UTF-8 (a0a0286)
+- Файлы: core/screenshot.ahk, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-13 02:15 | core
 - Время: 2026-12-13 02:15
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: Converted 7 files to clean UTF-8 without BOM; all 3 test suites green
 - Файлы: projects/private-project/src/handlers/ai_handler.py,projects/private-project/src/handlers/pc_handler.py,projects/private-project/src/services/gemini_ai.py,projects/private-project/src/services/vault.py,projects/private-project/src/ui_state.py,projects/priva...
 - Статус: SUCCESS
-### 2026-12-11 18:38 | core
-- Время: 2026-12-11 18:38
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
 <!-- session-log:end -->
