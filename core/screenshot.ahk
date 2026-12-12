@@ -109,7 +109,10 @@ global WATCHDOG_PY := ROOT "\projects\my_project\src\watchdog.py"
 global START_VBS := ROOT "\projects\my_project\start_bot.vbs"
 global BACKUP_LOG := ROOT "\backup\backup.log"
 global CONTEXT_MD := ROOT "\handoff\PROJECT_CONTEXT.md"
-global PROJECT_FOCUS_MD := ROOT "\projects\my_project\PROJECT_CONTEXT.md"
+; Путь к приватному горячему кэшу берём из локального (gitignored) ini,
+; чтобы не хардкодить приватные имена проектов в коммитящемся файле.
+global AHK_LOCAL_INI := ROOT "\core\ahk_local.ini"
+global PROJECT_FOCUS_MD := ResolveProjectFocusMd()
 global SESSION_LOG_MD := ROOT "\handoff\SESSION_ROLLING.md"
 global SESSION_LOG_PY := ROOT "\core\session_log.py"
 global CREATE_NO_WINDOW := 0x08000000
@@ -123,6 +126,21 @@ PythonExe()
     if FileExist(VENV_PYTHONW)
         return VENV_PYTHONW
     return ""
+}
+
+ResolveProjectFocusMd()
+{
+    global ROOT, AHK_LOCAL_INI
+    rel := ""
+    try
+        rel := IniRead(AHK_LOCAL_INI, "paths", "PROJECT_FOCUS_MD", "")
+    catch
+        rel := ""
+    if (rel = "")
+        rel := "projects\my_project\PROJECT_CONTEXT.md"
+    if InStr(rel, ":") || SubStr(rel, 1, 1) = "\"
+        return rel
+    return ROOT "\" . rel
 }
 
 AllowAction(key, minSec)

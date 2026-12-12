@@ -14,6 +14,7 @@ ideas_inbox.json
 logs/
 handoff/.showcase_counter.json
 INFRA_PASSPORT.md
+core/ahk_local.ini
 
 # Temporary and report patterns
 *.bak
@@ -25,5 +26,5 @@ weekly_report*.py
 *.bak*
 secrets*
 *secrets*.env
-projects/tg_control/.env
-projects/tg_control/.env.*
+projects/*/.env
+projects/*/.env.*
