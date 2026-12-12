@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-13 02:11 | private-project
+- Время: 2026-12-13 02:11
+- Проект: private-project
+- Запрос: Диагностика private-project-bot на VPS
+- Итог: Контейнер жив, токен TELEGRAM_BOT_TOKEN валиден, polling активен; в open_errors.json 401 x6228 и обрыв прокси; прямой egress в контейнере падает (IPv6-only DNS, errno 99)
+- Файлы: -
+- Статус: ok
 ### 2026-12-11 21:27 | core
 - Время: 2026-12-11 21:27
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-11 18:35 | core
-- Время: 2026-12-11 18:35
-- Проект: core
-- Запрос: push: chore(private-project): clean test bak artifacts and implement tts button test
-- Итог: chore(private-project): clean test bak artifacts and implement tts button test (1255e65)
-- Файлы: .gitignore, handoff/SESSION_ROLLING.md
-- Статус: pushed
 <!-- session-log:end -->
