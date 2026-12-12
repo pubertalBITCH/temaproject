@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-13 02:15 | core
+- Время: 2026-12-13 02:15
+- Проект: core
+- Запрос: push: fix(ahk): load private context path from gitignored local config
+- Итог: fix(ahk): load private context path from gitignored local config (8f11cb2)
+- Файлы: .gitignore, core/screenshot.ahk
+- Статус: pushed
 ### 2026-12-13 02:11 | private-project
 - Время: 2026-12-13 02:11
 - Проект: private-project
@@ -70,11 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed
-### 2026-12-11 18:38 | core
-- Время: 2026-12-11 18:38
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->

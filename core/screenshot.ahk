@@ -111,7 +111,7 @@ global BACKUP_LOG := ROOT "\backup\backup.log"
 global CONTEXT_MD := ROOT "\handoff\PROJECT_CONTEXT.md"
 ; Путь к приватному горячему кэшу берём из локального (gitignored) ini,
 ; чтобы не хардкодить приватные имена проектов в коммитящемся файле.
-global AHK_LOCAL_INI := ROOT "\core\ahk_local.ini"
+global AHK_LOCAL_INI := A_ScriptDir "\ahk_local.ini"
 global PROJECT_FOCUS_MD := ResolveProjectFocusMd()
 global SESSION_LOG_MD := ROOT "\handoff\SESSION_ROLLING.md"
 global SESSION_LOG_PY := ROOT "\core\session_log.py"
@@ -131,16 +131,49 @@ PythonExe()
 ResolveProjectFocusMd()
 {
     global ROOT, AHK_LOCAL_INI
-    rel := ""
-    try
-        rel := IniRead(AHK_LOCAL_INI, "paths", "PROJECT_FOCUS_MD", "")
-    catch
-        rel := ""
+    rel := ReadIniValue(AHK_LOCAL_INI, "paths", "PROJECT_FOCUS_MD")
     if (rel = "")
         rel := "projects\my_project\PROJECT_CONTEXT.md"
     if InStr(rel, ":") || SubStr(rel, 1, 1) = "\"
         return rel
     return ROOT "\" . rel
+}
+
+ReadIniValue(file, section, key)
+{
+    ; Надёжное чтение ini через FileRead с явной кодировкой UTF-8:
+    ; IniRead в AHK чувствителен к UTF-8 без BOM и к относительным путям.
+    if !FileExist(file)
+        return ""
+    text := ""
+    try
+        text := FileRead(file, "UTF-8")
+    catch
+        return ""
+    section := StrLower(section)
+    key := StrLower(key)
+    cur := ""
+    for line in StrSplit(text, "`n", "`r")
+    {
+        line := Trim(StrReplace(line, Chr(0xFEFF), ""))
+        if (line = "")
+            continue
+        first := SubStr(line, 1, 1)
+        if (first = ";" || first = "#")
+            continue
+        if (first = "[")
+        {
+            close := InStr(line, "]")
+            cur := StrLower(Trim(SubStr(line, 2, close ? close - 2 : 0)))
+            continue
+        }
+        eq := InStr(line, "=")
+        if !eq
+            continue
+        if (cur = section && StrLower(Trim(SubStr(line, 1, eq - 1))) = key)
+            return Trim(SubStr(line, eq + 1))
+    }
+    return ""
 }
 
 AllowAction(key, minSec)
