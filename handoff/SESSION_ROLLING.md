@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-13 11:37 | private-project
+- Время: 2026-12-13 11:37
+- Проект: private-project
+- Запрос: Проверка VPS после ночи + фиксация очереди в BACKLOG
+- Итог: container healthy (образ 04:11 МСК), open_errors пуст, бэкап 03:00 МСК ещё 403 на старом образе; BACKLOG дополнен этапами 14-17
+- Файлы: BACKLOG.md
+- Статус: ok
 ### 2026-12-13 03:16 | private-project
 - Время: 2026-12-13 03:16
 - Проект: private-project
@@ -70,11 +77,4 @@
 - Итог: Passed unit tests for fail-closed owner validation, verified clean git status, added R&D stages 9-11 in BACKLOG.md
 - Файлы: projects/private-project/src/handlers/pc_handler.py,projects/private-project/tests/test_private-project.py,BACKLOG.md
 - Статус: success
-### 2026-12-11 19:11 | private-project
-- Время: 2026-12-11 19:11
-- Проект: private-project
-- Запрос: Проверка VPS ***SECRET*** и деплой свежего кода private-project
-- Итог: gost-socks5 inactive/disabled; cron 0 9 */3 (12:00 МСК) + очередь pending_alerts пуста; BOT_TOKEN -> 401 Unauthorized (невалиден с 09.12, тот же во всех .env); код VPS был на 9 файлов позади origin/main (7030b26), без...
-- Файлы: src/* (VPS), /etc/private-project/secrets.env, docker-compose.yml
-- Статус: partial: код обновлён, бот ждёт валидный BOT_TOKEN
 <!-- session-log:end -->
