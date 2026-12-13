@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-13 03:13 | private-project
+- Время: 2026-12-13 03:13
+- Проект: private-project
+- Запрос: Этап 13: фикс Groq 404 и ключей Gemini AQ.
+- Итог: Groq default openai/gpt-oss-20b; Gemini AQ.* в KEY_RE/detect/mask; тесты 419 passed; очередь в BACKLOG
+- Файлы: services/gemini_ai.py, services/vault.py, config.py, tests/test_tg_recent.py, BACKLOG.md
+- Статус: ok
 ### 2026-12-13 03:09 | private-project
 - Время: 2026-12-13 03:09
 - Проект: private-project
@@ -69,12 +76,5 @@
 - Запрос: push: chore(private-project): strip UTF-8 BOM from python modules
 - Итог: chore(private-project): strip UTF-8 BOM from python modules (299a1cf)
 - Файлы: README.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-11 18:39 | core
-- Время: 2026-12-11 18:39
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
 - Статус: pushed
 <!-- session-log:end -->
