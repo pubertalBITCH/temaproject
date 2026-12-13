@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 00:06 | core
+- Время: 2026-12-14 00:06
+- Проект: core
+- Запрос: push: Шаг 4/6 Этапа 15: фикс очистки чата, кнопки Проверка и TTS озвучки в private-project
+- Итог: Шаг 4/6 Этапа 15: фикс очистки чата, кнопки Проверка и TTS озвучки в private-project (9b39bda)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-14 00:05 | private-project
 - Время: 2026-12-14 00:05
 - Проект: private-project
@@ -70,11 +77,4 @@
 - Итог: resolv.conf+netplan -> IPv4 DNS ***SECRET***/***SECRET*** (бэкапы .bak.20261213), open_errors архивирован и обнулён, egress 200, контейнер healthy
 - Файлы: BACKLOG.md, VPS /etc/resolv.conf, /etc/netplan/99-virt-eth0.yaml, /opt/private-project/notes/open_errors.json
 - Статус: ok
-### 2026-12-13 02:18 | core
-- Время: 2026-12-13 02:18
-- Проект: core
-- Запрос: push: fix(ahk): read ahk_local.ini via A_ScriptDir UTF-8
-- Итог: fix(ahk): read ahk_local.ini via A_ScriptDir UTF-8 (a0a0286)
-- Файлы: core/screenshot.ahk, handoff/SESSION_ROLLING.md
-- Статус: pushed
 <!-- session-log:end -->
