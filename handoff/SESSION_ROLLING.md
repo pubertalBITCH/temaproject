@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-13 03:02 | private-project
+- Время: 2026-12-13 03:02
+- Проект: private-project
+- Запрос: Шаг 2/3: фикс IPv6 DNS на VPS, очистка open_errors
+- Итог: resolv.conf+netplan -> IPv4 DNS ***SECRET***/***SECRET*** (бэкапы .bak.20261213), open_errors архивирован и обнулён, egress 200, контейнер healthy
+- Файлы: BACKLOG.md, VPS /etc/resolv.conf, /etc/netplan/99-virt-eth0.yaml, /opt/private-project/notes/open_errors.json
+- Статус: ok
 ### 2026-12-13 02:18 | core
 - Время: 2026-12-13 02:18
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-11 18:39 | private-project
-- Время: 2026-12-11 18:39
-- Проект: private-project
-- Запрос: Cleanup: strip UTF-8 BOM from 7 python files and verify full test suite
-- Итог: Converted 7 files to clean UTF-8 without BOM; all 3 test suites green
-- Файлы: projects/private-project/src/handlers/ai_handler.py,projects/private-project/src/handlers/pc_handler.py,projects/private-project/src/services/gemini_ai.py,projects/private-project/src/services/vault.py,projects/private-project/src/ui_state.py,projects/priva...
-- Статус: SUCCESS
 <!-- session-log:end -->
