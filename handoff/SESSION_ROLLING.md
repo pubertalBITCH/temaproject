@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-13 11:43 | private-project
+- Время: 2026-12-13 11:43
+- Проект: private-project
+- Запрос: Этап 15 шаг 1/5: фикс 5x видео + atempo + удаление ссылки
+- Итог: change_video_speed: setpts + atempo-каскад + проверка аудио, libx264/fast; удаление исходной ссылки после отправки видео; 6 тестов, 422 OK
+- Файлы: src/services/media_tools.py, src/handlers/media_handler.py, tests/test_tg_recent.py, BACKLOG.md
+- Статус: ok
 ### 2026-12-13 11:37 | private-project
 - Время: 2026-12-13 11:37
 - Проект: private-project
@@ -70,11 +77,4 @@
 - Итог: feat(security): enforce fail-closed owner check, clean deploy diff, save R&D stages 9-11 (a22959a)
 - Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
 - Статус: pushed
-### 2026-12-11 21:26 | private-project
-- Время: 2026-12-11 21:26
-- Проект: private-project
-- Запрос: Enforce fail-closed owner check, clean deploy diff, save R&D stages 9-11 in BACKLOG
-- Итог: Passed unit tests for fail-closed owner validation, verified clean git status, added R&D stages 9-11 in BACKLOG.md
-- Файлы: projects/private-project/src/handlers/pc_handler.py,projects/private-project/tests/test_private-project.py,BACKLOG.md
-- Статус: success
 <!-- session-log:end -->
