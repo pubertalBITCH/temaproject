@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-13 03:09 | private-project
+- Время: 2026-12-13 03:09
+- Проект: private-project
+- Запрос: Этап 12 Шаг 3/3: фулл-чекап модулей @private-project_work_bot на VPS
+- Итог: 415 passed/1 skip; polling+notify+vault+TTS OK; нюансы: Groq 404, Gemini AQ-ключ, Яндекс 403, фоновый поток pytest
+- Файлы: BACKLOG.md
+- Статус: ok
 ### 2026-12-13 03:02 | private-project
 - Время: 2026-12-13 03:02
 - Проект: private-project
@@ -70,11 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed
-### 2026-12-11 18:39 | core
-- Время: 2026-12-11 18:39
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->

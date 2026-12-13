@@ -54,7 +54,7 @@
 - **Очередь:**
   - [x] Шаг 1/3 🟢 Диагностика (SSH, только чтение): собрана картина сети/прокси/логов, зафиксирована в BACKLOG.
   - [x] Шаг 2/3 🟢 Фикс сети/прокси и очистка `notes/open_errors.json`: выполнено 13.12.2026 — `netplan` (`99-virt-eth0.yaml`) и `/etc/resolv.conf` переведены на IPv4 DNS `77.88.8.8/77.88.8.1` (бэкапы `.bak.20261213*`), systemd-resolved/cloud-init не перезаписывают; egress через финский SOCKS5 подтверждён (Telegram API 200); старый `open_errors.json` сохранён как `open_errors.archive_20261213.json`, файл обнулён (`{"errors": {}, "next_id": 10, "last_digest": 0}`); контейнер `healthy`, `restart: unless-stopped`, новых ошибок в логах нет.
-  - [ ] Шаг 3/3 🔴 Фулл-чекап всех модулей бота после фикса: прогон healthcheck, проверка polling/backup/AI/радар/нотифай, контроль логов и регресс-тесты `projects/tg_control`.
+  - [x] Шаг 3/3 🔴 Фулл-чекап всех модулей бота после фикса (13.12.2026): регресс `projects/tg_control` — **415 passed, 1 skipped, 58 subtests** (skip: `test_backup_fixes.py:145`, сеть); polling `getMe=200`, webhook пуст, pending=0; notify-мост 8765 жив, healthcheck контейнера `healthy` (ExitCode 0); ENCv1 roundtrip + изоляция `user_id` OK; TTS edge-tts→ffmpeg(opus/OGG) OK; `notes/open_errors.json` = `"errors": {}`; traceback'ов и ERROR в логах с 23:13 UTC нет. Найдены нюансы: Groq default `llama-3.3-70b-versatile` → HTTP 404 (доступны `openai/gpt-oss-20b/120b`), новый Gemini-ключ `AQ.` не распознаётся `KEY_RE`/`detect_key_provider` (BYOK), `Яндекс.Диск` 403 (PUT/GET в 03:00 МСК), после pytest остаётся фоновый поток media-handler с latin-1 traceback. Требуют отдельных шагов доработки.
 
 ### Этапы 9–11: Визионерские концепции (R&D)
 
