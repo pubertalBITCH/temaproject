@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 00:24 | core
+- Время: 2026-12-14 00:24
+- Проект: core
+- Запрос: push: Audit billing gifts and video link downloads, add E2E user flows tests
+- Итог: Auto-backup: 2026-12-14 00:12 (77054bc)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed (no new commit)
 ### 2026-12-14 00:06 | core
 - Время: 2026-12-14 00:06
 - Проект: core
@@ -69,12 +76,5 @@
 - Запрос: Этап 12 Шаг 3/3: фулл-чекап модулей @private-project_work_bot на VPS
 - Итог: 415 passed/1 skip; polling+notify+vault+TTS OK; нюансы: Groq 404, Gemini AQ-ключ, Яндекс 403, фоновый поток pytest
 - Файлы: BACKLOG.md
-- Статус: ok
-### 2026-12-13 03:02 | private-project
-- Время: 2026-12-13 03:02
-- Проект: private-project
-- Запрос: Шаг 2/3: фикс IPv6 DNS на VPS, очистка open_errors
-- Итог: resolv.conf+netplan -> IPv4 DNS ***SECRET***/***SECRET*** (бэкапы .bak.20261213), open_errors архивирован и обнулён, egress 200, контейнер healthy
-- Файлы: BACKLOG.md, VPS /etc/resolv.conf, /etc/netplan/99-virt-eth0.yaml, /opt/private-project/notes/open_errors.json
 - Статус: ok
 <!-- session-log:end -->
