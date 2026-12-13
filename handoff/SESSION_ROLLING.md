@@ -7,6 +7,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 00:26 | private-project
+- Время: 2026-12-14 00:26
+- Проект: private-project
+- Запрос: Audit billing gifts and video link downloads, add E2E user flows tests
+- Итог: Created tests/test_e2e_user_flows.py, verified billing and UTM link parsing, passed pytest
+- Файлы: projects/private-project/tests/test_e2e_user_flows.py, BACKLOG.md
+- Статус: success
+### 2026-12-14 00:25 | core
+- Время: 2026-12-14 00:25
+- Проект: core
+- Запрос: push: Add e2e user flows tests and billing audit
+- Итог: Add e2e user flows tests and billing audit (945fd7e)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-14 00:24 | core
 - Время: 2026-12-14 00:24
 - Проект: core
@@ -63,18 +77,4 @@
 - Итог: Причина: токен со скоупом папки приложения, код писал в disk:/ → 403 ForbiddenError. Путь переведён на app:/ (config.YANDEX_BACKUP_ROOT=app:), добавлен безопасный лог error/description/message из тела 403, причина в с...
 - Файлы: projects/private-project/src/services/cloud_backup.py, src/config.py, tests/test_tg_recent.py, BACKLOG.md
 - Статус: done
-### 2026-12-13 03:13 | private-project
-- Время: 2026-12-13 03:13
-- Проект: private-project
-- Запрос: Этап 13: фикс Groq 404 и ключей Gemini AQ.
-- Итог: Groq default openai/gpt-oss-20b; Gemini AQ.* в KEY_RE/detect/mask; тесты 419 passed; очередь в BACKLOG
-- Файлы: services/gemini_ai.py, services/vault.py, config.py, tests/test_tg_recent.py, BACKLOG.md
-- Статус: ok
-### 2026-12-13 03:09 | private-project
-- Время: 2026-12-13 03:09
-- Проект: private-project
-- Запрос: Этап 12 Шаг 3/3: фулл-чекап модулей @private-project_work_bot на VPS
-- Итог: 415 passed/1 skip; polling+notify+vault+TTS OK; нюансы: Groq 404, Gemini AQ-ключ, Яндекс 403, фоновый поток pytest
-- Файлы: BACKLOG.md
-- Статус: ok
 <!-- session-log:end -->
