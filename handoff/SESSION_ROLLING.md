@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 00:05 | private-project
+- Время: 2026-12-14 00:05
+- Проект: private-project
+- Запрос: Фикс /clean без дубля визитки, автоудаление статуса за 5с, правка кнопки Проверка и TTS озвучка
+- Итог: Успешно обновлены cleaner.py, keyboards.py, texts.py и тесты в test_tg_recent.py / test_e2e_clean_flow.py (42+1 тестов пройдены)
+- Файлы: projects/private-project/src/ui/cleaner.py,projects/private-project/src/texts.py,projects/private-project/src/ui/keyboards.py,projects/private-project/BACKLOG.md
+- Статус: success
 ### 2026-12-13 23:38 | private-project
 - Время: 2026-12-13 23:38
 - Проект: private-project
@@ -69,12 +76,5 @@
 - Запрос: push: fix(ahk): read ahk_local.ini via A_ScriptDir UTF-8
 - Итог: fix(ahk): read ahk_local.ini via A_ScriptDir UTF-8 (a0a0286)
 - Файлы: core/screenshot.ahk, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-13 02:15 | core
-- Время: 2026-12-13 02:15
-- Проект: core
-- Запрос: push: fix(ahk): load private context path from gitignored local config
-- Итог: fix(ahk): load private context path from gitignored local config (8f11cb2)
-- Файлы: .gitignore, core/screenshot.ahk
 - Статус: pushed
 <!-- session-log:end -->
