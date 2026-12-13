@@ -7,6 +7,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-13 23:38 | private-project
+- Время: 2026-12-13 23:38
+- Проект: private-project
+- Запрос: Выборочное удаление BYOK-ключей, подтверждение удаления всех, BACKLOG Этап 15
+- Итог: Каждый ключ с маской+кнопкой удаления, экран подтверждения, vault.delete_api_key, 6 тестов, 445 passed
+- Файлы: src/handlers/ai_handler.py, src/services/vault.py, src/ui/keyboards.py, src/texts.py, tests/test_tg_recent.py, BACKLOG.md
+- Статус: done
+### 2026-12-13 23:32 | private-project
+- Время: 2026-12-13 23:32
+- Проект: private-project
+- Запрос: Фикс зависания ИИ и пул ключей Gemini при 429
+- Итог: Жёсткий дедлайн 20с на цепочку, round-robin пула GEMINI_API_KEYS с cooldown и фолбэком на Groq, 7 регресс-тестов
+- Файлы: src/config.py, src/services/gemini_ai.py, tests/test_tg_recent.py, BACKLOG.md
+- Статус: done
 ### 2026-12-13 11:43 | private-project
 - Время: 2026-12-13 11:43
 - Проект: private-project
@@ -62,19 +76,5 @@
 - Запрос: push: fix(ahk): load private context path from gitignored local config
 - Итог: fix(ahk): load private context path from gitignored local config (8f11cb2)
 - Файлы: .gitignore, core/screenshot.ahk
-- Статус: pushed
-### 2026-12-13 02:11 | private-project
-- Время: 2026-12-13 02:11
-- Проект: private-project
-- Запрос: Диагностика private-project-bot на VPS
-- Итог: Контейнер жив, токен TELEGRAM_BOT_TOKEN валиден, polling активен; в open_errors.json 401 x6228 и обрыв прокси; прямой egress в контейнере падает (IPv6-only DNS, errno 99)
-- Файлы: -
-- Статус: ok
-### 2026-12-11 21:27 | core
-- Время: 2026-12-11 21:27
-- Проект: core
-- Запрос: push: feat(security): enforce fail-closed owner check, clean deploy diff, save R&D stages 9-11
-- Итог: feat(security): enforce fail-closed owner check, clean deploy diff, save R&D stages 9-11 (a22959a)
-- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
 - Статус: pushed
 <!-- session-log:end -->
