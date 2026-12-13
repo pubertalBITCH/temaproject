@@ -63,7 +63,49 @@
 - **Очередь:**
   - [x] Шаг 1/3 🟢 Диагностика (SSH, read-only): `GET /v1/disk/` → 403 `ForbiddenError`, `resources?path=app:/` → 200 `VektorBackup`, `resources?path=disk:/tg_control_backups` → 403, upload-href `app:/…` → 200, `disk:/…` → 403. Причина подтверждена: путь, а не токен.
   - [x] Шаг 2/3 🟢 Фикс пути + логирование тела ошибки (13.12.2026): в `cloud_backup.py` добавлены `_yandex_folder()` / `_yandex_remote_path()` — корень берётся из нового `config.YANDEX_BACKUP_ROOT` (**по умолчанию `app:`**, `disk:` — для токена с полным доступом), путь ответа API больше не используется для DELETE (ротация удаляет по собственному `app:`-префиксу); `_yandex_error_text()` извлекает `error/description/message` из JSON-тела 403 и пишет в лог WARNING через `mask_secrets` (токен не утекает), причина попадает в `RuntimeError` → в статус бэкапа и `alerts`. Живая проверка на VPS: mkfolder 201, upload-href 200, PUT 201, list OK, DELETE 204 (тестовый файл удалён). Регресс: `tests/test_tg_recent.py::YandexDiskAppFolderTestCase` — 6/6 OK.
-  - [ ] Шаг 3/3 🟢 Деплой на VPS (пересборка образа `tg-control-bot`) и контроль ночного бэкапа 03:00 МСК: в логах не должно быть `403 ForbiddenError`, в `app:/tg_control_backups` появляется новый `tg_backup_*.zip`.
+  - [x] Шаг 3/4 🟢 Деплой на VPS (13.12.2026): образ `tg-control-bot:latest` собран 04:11 МСК (01:11 UTC), контейнер `running`/`healthy`, `restarts=0`, в образе есть `YANDEX_BACKUP_ROOT` / `_yandex_folder()` (по умолчанию `app:`), Groq default `openai/gpt-oss-20b`, распознавание ключей `AQ.…` в `vault.detect_key_provider`; `notes/open_errors.json` пуст (`"errors": {}`), 404 Groq в логах после рестарта нет.
+  - [ ] Шаг 4/4 🟢 Контроль ночного бэкапа 03:00 МСК 14.12.2026: бэкап 13.12 в 00:00 UTC отработал ещё на старом образе — WARNING `Яндекс.Диск API PUT: HTTP 403` + `GET: HTTP 403`; папка `app:/tg_control_backups` на Диске создана (read-only проба), но пуста — после деплоя ожидается новый `tg_backup_*.zip` без 403.
+
+
+### Этап 14 [ВЫСОКИЙ]: Продуктовая полировка перед бетой + `/report`
+- **Теги:** `#beta` `#analytics` `#onboarding` `#ux` `#report`
+- **Скелет в коде:** `projects/tg_control/src/services/funnel_stats.py` (новый), `src/services/billing.py`, `src/handlers/start_handler.py`, `src/texts.py`, `src/ui/keyboards.py`, `src/services/briefing.py`
+- **Суть:** Подготовить бота к закрытой бете: владелец видит воронку и метрики в одном сообщении, новый пользователь получает онбординг и демо за 10 секунд, а тексты, ошибки, таймауты и утренний брифинг звучат по-человечески.
+- **Очередь:**
+  - [ ] Шаг 1/3 🟢 Лёгкая аналитика воронки (`services/funnel_stats.py`) + команды `/stats` и `/report` для владельца (`#analytics` `#funnel` `#report` `#stats` `#beta`)
+  - [ ] Шаг 2/3 🟢 Онбординг `/start` + кнопка «Попробовать за 10 секунд» (`#onboarding` `#start` `#demo` `#ux` `#retention`)
+  - [ ] Шаг 3/3 🟢 Полировка UX-меню, человеческих текстов ошибок/таймаутов и утреннего брифинга 09:00 (`#ux` `#briefing` `#errors` `#copy` `#menu`)
+
+### Этап 15 [ВЫСОКИЙ]: Очередь багов со скриншотов 80/20
+- **Теги:** `#bugfix` `#ux` `#video` `#ai` `#byok`
+- **Скелет в коде:** `src/services/media_tools.py`, `src/media_dl.py`, `src/services/gemini_ai.py`, `src/services/worker_pool.py`, `src/services/vault.py`, `src/handlers/ai_handler.py`, `src/texts.py`, `src/services/billing.py`
+- **Суть:** Закрыть 5 подтверждённых багов из скриншотов пользователей: скорость видео и звук, зависания ИИ при очереди запросов, удаление BYOK-ключей, очистка чата и озвучка, начисление подарков + аудит скачивания ссылок.
+- **Очередь:**
+  - [ ] Шаг 1/5 🟢 Фикс скорости видео 5x + аудиодорожки (`atempo`) + удаление исходной ссылки после скачки видео (`#video` `#ffmpeg` `#speed` `#audio` `#cleanup`)
+  - [ ] Шаг 2/5 🟢 Фикс зависания ИИ при очереди запросов (жёсткие таймауты + конкурентность) + ротация пула нескольких ключей Gemini (`#ai` `#concurrency` `#gemini` `#keys` `#ratelimit`)
+  - [ ] Шаг 3/5 🟢 Выборочное удаление BYOK-ключей + экран подтверждения при «Удалить все» (`#byok` `#security` `#ux` `#keys` `#confirm`)
+  - [ ] Шаг 4/5 🟢 Фикс очистки чата `/clean` (без дубля визитки, автоудаление «Чат очищен» через 5с, подсказка про 48ч лимит Telegram) + иконка кнопки `Проверка` + проверка озвучки ответов ИИ (`#clean` `#ux` `#tts` `#ui` `#telegram-limits`)
+  - [ ] Шаг 5/5 🟢 Проверка начисления подарков (`billing.py`) + аудит скачки ссылок (Shorts/Reels/TikTok) + новые поведенческие E2E-тесты `tests/test_e2e_user_flows.py` (`#gifts` `#billing` `#ytdlp` `#e2e-tests` `#audit`)
+
+### Этап 16 [СРЕДНИЙ]: Новые продуктовые идеи и упаковка — ❄️ заморожено до завершения Этапов 14–15
+- **Теги:** `#product` `#ideas` `#monetization` `#branding` `#sideproject`
+- **Скелет в коде:** `src/handlers/notes_handler.py`, `src/texts.py`, `src/services/vault.py`, `src/services/gemini_ai.py`, `src/services/billing.py`, `src/ui/keyboards.py`
+- **Суть:** Идеи следующей волны: обратная связь с медиа, голос OpenAI, qwen для Pro, реестр фич в закрепе и побочный продукт (Chrome Extension). Не начинать, пока не закрыты Этапы 14–15.
+- **Очередь:**
+  - [ ] Скриншоты/фото в «Предложить идею автору» с пересылкой владельцу (`#feedback` `#screenshots` `#media` `#support` `#ux`)
+  - [ ] Опциональное подключение голосовых OpenAI (Whisper + OpenAI TTS) (`#voice` `#openai` `#whisper` `#tts` `#audio`)
+  - [ ] Триггер `qwen/qwen4-max` в OpenRouter-каскаде строго для Pro при выручке 5 000–15 000 ₽ (`#openrouter` `#qwen` `#pro` `#models` `#billing`)
+  - [ ] Сводный реестр всех фич → мультфильм в закреп + финальная «внешка» (`#onboarding` `#video` `#features` `#branding` `#pinned`)
+  - [ ] Побочный продукт А: Chrome Extension «Датчик топлива / индикатор лимитов ИИ» для ChatGPT, Claude, Gemini, DeepSeek (`#extension` `#chrome` `#limits` `#saas` `#sideproject`)
+
+### Этап 17 [КРИТИЧЕСКИЙ]: Защита от атак на VPS, контейнер и бота — в работу перед открытием широкого доступа
+- **Теги:** `#security` `#hardening` `#antiflood` `#limits` `#abuse`
+- **Скелет в коде:** `projects/tg_control/deploy/`, `docker-compose.yml`, `src/bot.py`, `src/media_dl.py`, `src/services/media_tools.py`, `src/services/billing.py`, `src/services/gemini_ai.py`, `src/config.py`
+- **Суть:** До открытия широкого доступа закрыть внешний периметр, ограничить ресурсы контейнера и тяжёлых медиа-операций, ввести антифлуд, дневные квоты Free, обрезку промптов и авто-mute спамеров.
+- **Очередь:**
+  - [ ] Шаг 1/3 🔴 Периметр VPS — UFW (закрытие портов кроме SSH), Fail2Ban, sysctl SYN-cookies (`#security` `#vps` `#ufw` `#fail2ban` `#hardening`)
+  - [ ] Шаг 2/3 🔴 Лимиты Docker (RAM/CPU/PIDs) + лимиты размера/длительности для `yt-dlp` и `ffmpeg` (`#docker` `#limits` `#ytdlp` `#ffmpeg` `#dos`)
+  - [ ] Шаг 3/3 🔴 Middleware антифлуда, жёсткие дневные квоты Free, обрезка длины промпта и авто-mute спамеров (`#antiflood` `#ratelimit` `#abuse` `#tokens` `#protection`)
 
 
 ### Этапы 9–11: Визионерские концепции (R&D)
