@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-13 03:16 | private-project
+- Время: 2026-12-13 03:16
+- Проект: private-project
+- Запрос: Яндекс.Диск 403 при ночном бэкапе: диагностика и фикс
+- Итог: Причина: токен со скоупом папки приложения, код писал в disk:/ → 403 ForbiddenError. Путь переведён на app:/ (config.YANDEX_BACKUP_ROOT=app:), добавлен безопасный лог error/description/message из тела 403, причина в с...
+- Файлы: projects/private-project/src/services/cloud_backup.py, src/config.py, tests/test_tg_recent.py, BACKLOG.md
+- Статус: done
 ### 2026-12-13 03:13 | private-project
 - Время: 2026-12-13 03:13
 - Проект: private-project
@@ -70,11 +77,4 @@
 - Итог: gost-socks5 inactive/disabled; cron 0 9 */3 (12:00 МСК) + очередь pending_alerts пуста; BOT_TOKEN -> 401 Unauthorized (невалиден с 09.12, тот же во всех .env); код VPS был на 9 файлов позади origin/main (7030b26), без...
 - Файлы: src/* (VPS), /etc/private-project/secrets.env, docker-compose.yml
 - Статус: partial: код обновлён, бот ждёт валидный BOT_TOKEN
-### 2026-12-11 18:40 | core
-- Время: 2026-12-11 18:40
-- Проект: core
-- Запрос: push: chore(private-project): strip UTF-8 BOM from python modules
-- Итог: chore(private-project): strip UTF-8 BOM from python modules (299a1cf)
-- Файлы: README.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
 <!-- session-log:end -->
