@@ -7,6 +7,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 01:00 | private-project
+- Время: 2026-12-14 01:00
+- Проект: private-project
+- Запрос: Редизайн алертов ВЕКТОР, Discord, чистый пинг, Статус сервера и закрытие Этапа 15
+- Итог: Успешно обновлены тексты, статус сервера, алерты и Discord webhook, тесты прошли.
+- Файлы: projects/private-project/src/pc.py, projects/private-project/src/handlers/pc_handler.py, projects/private-project/src/services/alerts.py, BACKLOG.md
+- Статус: success
+### 2026-12-14 01:00 | core
+- Время: 2026-12-14 01:00
+- Проект: core
+- Запрос: push: Ред. КОСМОДРОМ->ВЕКТОР, объединение алертов, Discord, чистый пинг, статус сервера (БД/логи/бэкап/прокси) и закрытие Этапа 15
+- Итог: Ред. КОСМОДРОМ->ВЕКТОР, объединение алертов, Discord, чистый пинг, статус сервера (БД/логи/бэкап/прокси) и закрытие Этапа 15 (bff063f)
+- Файлы: BACKLOG.md
+- Статус: pushed
 ### 2026-12-14 00:26 | private-project
 - Время: 2026-12-14 00:26
 - Проект: private-project
@@ -63,18 +77,4 @@
 - Итог: change_video_speed: setpts + atempo-каскад + проверка аудио, libx264/fast; удаление исходной ссылки после отправки видео; 6 тестов, 422 OK
 - Файлы: src/services/media_tools.py, src/handlers/media_handler.py, tests/test_tg_recent.py, BACKLOG.md
 - Статус: ok
-### 2026-12-13 11:37 | private-project
-- Время: 2026-12-13 11:37
-- Проект: private-project
-- Запрос: Проверка VPS после ночи + фиксация очереди в BACKLOG
-- Итог: container healthy (образ 04:11 МСК), open_errors пуст, бэкап 03:00 МСК ещё 403 на старом образе; BACKLOG дополнен этапами 14-17
-- Файлы: BACKLOG.md
-- Статус: ok
-### 2026-12-13 03:16 | private-project
-- Время: 2026-12-13 03:16
-- Проект: private-project
-- Запрос: Яндекс.Диск 403 при ночном бэкапе: диагностика и фикс
-- Итог: Причина: токен со скоупом папки приложения, код писал в disk:/ → 403 ForbiddenError. Путь переведён на app:/ (config.YANDEX_BACKUP_ROOT=app:), добавлен безопасный лог error/description/message из тела 403, причина в с...
-- Файлы: projects/private-project/src/services/cloud_backup.py, src/config.py, tests/test_tg_recent.py, BACKLOG.md
-- Статус: done
 <!-- session-log:end -->
