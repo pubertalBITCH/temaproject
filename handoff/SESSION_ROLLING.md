@@ -10,6 +10,13 @@
 ### 2026-12-14 18:21 | core
 - Время: 2026-12-14 18:21
 - Проект: core
+- Запрос: push: docs: add Release v1.2 GitHub R&D radar and Autopilot Snake to BACKLOG.md
+- Итог: docs: add Release v1.2 GitHub R&D radar and Autopilot Snake to BACKLOG.md (8907418)
+- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
+### 2026-12-14 18:21 | core
+- Время: 2026-12-14 18:21
+- Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
 - Файлы: -
@@ -69,12 +76,5 @@
 - Запрос: Выгрузка свежего кода private-project/src на VPS ***SECRET*** и пересборка Docker
 - Итог: Успешно скопирован src на VPS, пересобран образ без кэша, контейнер запущен и здоров (healthy).
 - Файлы: projects/private-project/src/
-- Статус: SUCCESS
-### 2026-12-14 16:41 | private-project
-- Время: 2026-12-14 16:41
-- Проект: private-project
-- Запрос: Проверка статуса Шага 3/3 Этапа 14 и деплой на VPS
-- Итог: Проверен git status, образ private-project-bot на VPS и отметка в BACKLOG.md
-- Файлы: BACKLOG.md
 - Статус: SUCCESS
 <!-- session-log:end -->
