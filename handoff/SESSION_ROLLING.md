@@ -7,6 +7,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 16:41 | private-project
+- Время: 2026-12-14 16:41
+- Проект: private-project
+- Запрос: Проверка статуса Шага 3/3 Этапа 14 и деплой на VPS
+- Итог: Проверен git status, образ private-project-bot на VPS и отметка в BACKLOG.md
+- Файлы: BACKLOG.md
+- Статус: SUCCESS
+### 2026-12-14 16:41 | core
+- Время: 2026-12-14 16:41
+- Проект: core
+- Запрос: push: chore: mark Step 3/3 of Stage 14 completed in BACKLOG.md
+- Итог: chore: mark Step 3/3 of Stage 14 completed in BACKLOG.md (2fa28f9)
+- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-14 16:21 | core
 - Время: 2026-12-14 16:21
 - Проект: core
@@ -61,20 +75,6 @@
 - Проект: core
 - Запрос: push: Add e2e user flows tests and billing audit
 - Итог: Add e2e user flows tests and billing audit (945fd7e)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-14 00:24 | core
-- Время: 2026-12-14 00:24
-- Проект: core
-- Запрос: push: Audit billing gifts and video link downloads, add E2E user flows tests
-- Итог: Auto-backup: 2026-12-14 00:12 (77054bc)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed (no new commit)
-### 2026-12-14 00:06 | core
-- Время: 2026-12-14 00:06
-- Проект: core
-- Запрос: push: Шаг 4/6 Этапа 15: фикс очистки чата, кнопки Проверка и TTS озвучки в private-project
-- Итог: Шаг 4/6 Этапа 15: фикс очистки чата, кнопки Проверка и TTS озвучки в private-project (9b39bda)
 - Файлы: handoff/SESSION_ROLLING.md
 - Статус: pushed
 <!-- session-log:end -->
