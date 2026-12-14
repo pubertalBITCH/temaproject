@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 16:21 | core
+- Время: 2026-12-14 16:21
+- Проект: core
+- Запрос: push: private-project: update welcome card & ready for vps deploy
+- Итог: Auto-backup: 2026-12-14 14:12 (c5c76fb)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed (no new commit)
 ### 2026-12-14 14:10 | core
 - Время: 2026-12-14 14:10
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: Шаг 4/6 Этапа 15: фикс очистки чата, кнопки Проверка и TTS озвучки в private-project (9b39bda)
 - Файлы: handoff/SESSION_ROLLING.md
 - Статус: pushed
-### 2026-12-14 00:05 | private-project
-- Время: 2026-12-14 00:05
-- Проект: private-project
-- Запрос: Фикс /clean без дубля визитки, автоудаление статуса за 5с, правка кнопки Проверка и TTS озвучка
-- Итог: Успешно обновлены cleaner.py, keyboards.py, texts.py и тесты в test_tg_recent.py / test_e2e_clean_flow.py (42+1 тестов пройдены)
-- Файлы: projects/private-project/src/ui/cleaner.py,projects/private-project/src/texts.py,projects/private-project/src/ui/keyboards.py,projects/private-project/BACKLOG.md
-- Статус: success
 <!-- session-log:end -->
