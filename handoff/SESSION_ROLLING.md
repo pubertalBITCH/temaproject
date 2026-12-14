@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 14:10 | core
+- Время: 2026-12-14 14:10
+- Проект: core
+- Запрос: push: private-project: update /start welcome card (demo/send-own buttons) + test
+- Итог: SESSION_ROLLING: шаг Этап 14 1/3 (91145c1)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed (no new commit)
 ### 2026-12-14 13:44 | core
 - Время: 2026-12-14 13:44
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: Успешно обновлены cleaner.py, keyboards.py, texts.py и тесты в test_tg_recent.py / test_e2e_clean_flow.py (42+1 тестов пройдены)
 - Файлы: projects/private-project/src/ui/cleaner.py,projects/private-project/src/texts.py,projects/private-project/src/ui/keyboards.py,projects/private-project/BACKLOG.md
 - Статус: success
-### 2026-12-13 23:38 | private-project
-- Время: 2026-12-13 23:38
-- Проект: private-project
-- Запрос: Выборочное удаление BYOK-ключей, подтверждение удаления всех, BACKLOG Этап 15
-- Итог: Каждый ключ с маской+кнопкой удаления, экран подтверждения, vault.delete_api_key, 6 тестов, 445 passed
-- Файлы: src/handlers/ai_handler.py, src/services/vault.py, src/ui/keyboards.py, src/texts.py, tests/test_tg_recent.py, BACKLOG.md
-- Статус: done
 <!-- session-log:end -->
