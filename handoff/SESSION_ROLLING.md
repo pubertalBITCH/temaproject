@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 17:50 | core
+- Время: 2026-12-14 17:50
+- Проект: core
+- Запрос: push: feat: add prompt budget rule to private-project PROJECT_CONTEXT.md
+- Итог: Auto-backup: 2026-12-14 17:42 (965112a)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed (no new commit)
 ### 2026-12-14 17:31 | private-project
 - Время: 2026-12-14 17:31
 - Проект: private-project
@@ -70,11 +77,4 @@
 - Итог: Успешно обновлены тексты, статус сервера, алерты и Discord webhook, тесты прошли.
 - Файлы: projects/private-project/src/pc.py, projects/private-project/src/handlers/pc_handler.py, projects/private-project/src/services/alerts.py, BACKLOG.md
 - Статус: success
-### 2026-12-14 01:00 | core
-- Время: 2026-12-14 01:00
-- Проект: core
-- Запрос: push: Ред. КОСМОДРОМ->ВЕКТОР, объединение алертов, Discord, чистый пинг, статус сервера (БД/логи/бэкап/прокси) и закрытие Этапа 15
-- Итог: Ред. КОСМОДРОМ->ВЕКТОР, объединение алертов, Discord, чистый пинг, статус сервера (БД/логи/бэкап/прокси) и закрытие Этапа 15 (bff063f)
-- Файлы: BACKLOG.md
-- Статус: pushed
 <!-- session-log:end -->
