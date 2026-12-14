@@ -7,6 +7,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 17:31 | private-project
+- Время: 2026-12-14 17:31
+- Проект: private-project
+- Запрос: Монтирование ./src в контейнер private-project-bot на VPS
+- Итог: Успешно добавлен bind-mount директории src, контейнер перезапущен, health status healthy, файлы funnel_stats.py и welcome_try_10 успешно подтверждены внутри контейнера.
+- Файлы: projects/private-project/src/, docker-compose.yml
+- Статус: SUCCESS
+### 2026-12-14 17:26 | private-project
+- Время: 2026-12-14 17:26
+- Проект: private-project
+- Запрос: Выгрузка свежего кода private-project/src на VPS ***SECRET*** и пересборка Docker
+- Итог: Успешно скопирован src на VPS, пересобран образ без кэша, контейнер запущен и здоров (healthy).
+- Файлы: projects/private-project/src/
+- Статус: SUCCESS
 ### 2026-12-14 16:41 | private-project
 - Время: 2026-12-14 16:41
 - Проект: private-project
@@ -62,19 +76,5 @@
 - Запрос: push: Ред. КОСМОДРОМ->ВЕКТОР, объединение алертов, Discord, чистый пинг, статус сервера (БД/логи/бэкап/прокси) и закрытие Этапа 15
 - Итог: Ред. КОСМОДРОМ->ВЕКТОР, объединение алертов, Discord, чистый пинг, статус сервера (БД/логи/бэкап/прокси) и закрытие Этапа 15 (bff063f)
 - Файлы: BACKLOG.md
-- Статус: pushed
-### 2026-12-14 00:26 | private-project
-- Время: 2026-12-14 00:26
-- Проект: private-project
-- Запрос: Audit billing gifts and video link downloads, add E2E user flows tests
-- Итог: Created tests/test_e2e_user_flows.py, verified billing and UTM link parsing, passed pytest
-- Файлы: projects/private-project/tests/test_e2e_user_flows.py, BACKLOG.md
-- Статус: success
-### 2026-12-14 00:25 | core
-- Время: 2026-12-14 00:25
-- Проект: core
-- Запрос: push: Add e2e user flows tests and billing audit
-- Итог: Add e2e user flows tests and billing audit (945fd7e)
-- Файлы: handoff/SESSION_ROLLING.md
 - Статус: pushed
 <!-- session-log:end -->
