@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 13:44 | private-project
+- Время: 2026-12-14 13:44
+- Проект: private-project
+- Запрос: Этап 14 шаг 1/3: аналитика воронки, /stats, /report
+- Итог: funnel_stats: 7-дневный ритм +5/+5/+4 для всех тарифов (trial и Pro), 6 маркеров, отчёт владельцу; тесты в test_tg_recent.py
+- Файлы: src/services/funnel_stats.py, src/handlers/stats_handler.py, src/handlers/start_handler.py, src/handlers/ai_handler.py, src/handlers/media_handler.py, src/handlers/billing_handler.py, src/ui/cleaner.py, tests/test_tg_recent.py, BACKLOG.md
+- Статус: done
 ### 2026-12-14 01:00 | private-project
 - Время: 2026-12-14 01:00
 - Проект: private-project
@@ -70,11 +77,4 @@
 - Итог: Жёсткий дедлайн 20с на цепочку, round-robin пула GEMINI_API_KEYS с cooldown и фолбэком на Groq, 7 регресс-тестов
 - Файлы: src/config.py, src/services/gemini_ai.py, tests/test_tg_recent.py, BACKLOG.md
 - Статус: done
-### 2026-12-13 11:43 | private-project
-- Время: 2026-12-13 11:43
-- Проект: private-project
-- Запрос: Этап 15 шаг 1/5: фикс 5x видео + atempo + удаление ссылки
-- Итог: change_video_speed: setpts + atempo-каскад + проверка аудио, libx264/fast; удаление исходной ссылки после отправки видео; 6 тестов, 422 OK
-- Файлы: src/services/media_tools.py, src/handlers/media_handler.py, tests/test_tg_recent.py, BACKLOG.md
-- Статус: ok
 <!-- session-log:end -->

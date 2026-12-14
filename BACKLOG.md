@@ -72,7 +72,7 @@
 - **Скелет в коде:** `projects/tg_control/src/services/funnel_stats.py` (новый), `src/services/billing.py`, `src/handlers/start_handler.py`, `src/texts.py`, `src/ui/keyboards.py`, `src/services/briefing.py`
 - **Суть:** Подготовить бота к закрытой бете: владелец видит воронку и метрики в одном сообщении, новый пользователь получает онбординг и демо за 10 секунд, а тексты, ошибки, таймауты и утренний брифинг звучат по-человечески.
 - **Очередь:**
-  - [ ] Шаг 1/3 🟢 Лёгкая аналитика воронки (`services/funnel_stats.py`) + команды `/stats` и `/report` для владельца (`#analytics` `#funnel` `#report` `#stats` `#beta`)
+  - [x] Шаг 1/3 🟢 Лёгкая аналитика воронки (`services/funnel_stats.py`) + команды `/stats` и `/report` для владельца (`#analytics` `#funnel` `#report` `#stats` `#beta`)
   - [ ] Шаг 2/3 🟢 Онбординг `/start` + кнопка «Попробовать за 10 секунд» (`#onboarding` `#start` `#demo` `#ux` `#retention`)
   - [ ] Шаг 3/3 🟢 Полировка UX-меню, человеческих текстов ошибок/таймаутов и утреннего брифинга 09:00 (`#ux` `#briefing` `#errors` `#copy` `#menu`)
 
