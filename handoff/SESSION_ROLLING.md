@@ -7,6 +7,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 17:53 | core
+- Время: 2026-12-14 17:53
+- Проект: core
+- Запрос: Добавить в BACKLOG.md раздел Релиз v1.1 с предохранителем БЮДЖЕТ ПРОМПТА
+- Итог: Запись добавлена в BACKLOG.md и успешно запушена через core/push.py
+- Файлы: BACKLOG.md
+- Статус: success
+### 2026-12-14 17:53 | core
+- Время: 2026-12-14 17:53
+- Проект: core
+- Запрос: push: Add prompt budget guard directive to release v1.1 backlog
+- Итог: Add prompt budget guard directive to release v1.1 backlog (2567a9c)
+- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-14 17:51 | private-project
 - Время: 2026-12-14 17:51
 - Проект: private-project
@@ -63,18 +77,4 @@
 - Итог: Auto-backup: 2026-12-14 14:12 (c5c76fb)
 - Файлы: handoff/SESSION_ROLLING.md
 - Статус: pushed (no new commit)
-### 2026-12-14 14:10 | core
-- Время: 2026-12-14 14:10
-- Проект: core
-- Запрос: push: private-project: update /start welcome card (demo/send-own buttons) + test
-- Итог: SESSION_ROLLING: шаг Этап 14 1/3 (91145c1)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed (no new commit)
-### 2026-12-14 13:44 | core
-- Время: 2026-12-14 13:44
-- Проект: core
-- Запрос: push: Этап 14 шаг 1/3: аналитика воронки, /stats и /report, ритм +5/+5/+4 для всех тарифов
-- Итог: Этап 14 шаг 1/3: аналитика воронки, /stats и /report, ритм +5/+5/+4 для всех тарифов (6eda725)
-- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
 <!-- session-log:end -->
