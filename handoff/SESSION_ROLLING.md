@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 18:39 | core
+- Время: 2026-12-14 18:39
+- Проект: core
+- Запрос: push: mark этап 14 шаг 2 as done in BACKLOG.md
+- Итог: mark этап 14 шаг 2 as done in BACKLOG.md (a960560)
+- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-14 18:34 | core
 - Время: 2026-12-14 18:34
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed
-### 2026-12-14 18:21 | core
-- Время: 2026-12-14 18:21
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->
