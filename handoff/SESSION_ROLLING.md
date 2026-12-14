@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 19:12 | core
+- Время: 2026-12-14 19:12
+- Проект: core
+- Запрос: push: Refactor and separate KOSMODROM and private-project into C:\WORK\01_PROJECTS
+- Итог: Refactor and separate KOSMODROM and private-project into C:\WORK\01_PROJECTS (3c6e370)
+- Файлы: AGENTS.md, archive/root_cleanup/check_import.py, archive/root_cleanup/fix_tests.py, archive/root_cleanup/fix_tests2.py, archive/root_cleanup/fix_tests_final.py, archive/root_cleanup/run_tests.py (+4)
+- Статус: pushed
 ### 2026-12-14 19:11 | core
 - Время: 2026-12-14 19:11
 - Проект: core
@@ -70,11 +77,4 @@
 - Итог: Auto-backup: 2026-12-14 18:42 (c42bbe7)
 - Файлы: handoff/SESSION_ROLLING.md
 - Статус: pushed (no new commit)
-### 2026-12-14 18:39 | core
-- Время: 2026-12-14 18:39
-- Проект: core
-- Запрос: push: mark этап 14 шаг 2 as done in BACKLOG.md
-- Итог: mark этап 14 шаг 2 as done in BACKLOG.md (a960560)
-- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
 <!-- session-log:end -->
