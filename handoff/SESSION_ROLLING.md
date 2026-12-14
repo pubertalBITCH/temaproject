@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 18:42 | core
+- Время: 2026-12-14 18:42
+- Проект: core
+- Запрос: push: feat: auto 3-level security scan for all incoming files
+- Итог: Auto-backup: 2026-12-14 18:42 (c42bbe7)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed (no new commit)
 ### 2026-12-14 18:39 | core
 - Время: 2026-12-14 18:39
 - Проект: core
@@ -69,12 +76,5 @@
 - Запрос: push: docs: add Release v1.2 GitHub R&D radar and Autopilot Snake to BACKLOG.md
 - Итог: docs: add Release v1.2 GitHub R&D radar and Autopilot Snake to BACKLOG.md (8907418)
 - Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-14 18:21 | core
-- Время: 2026-12-14 18:21
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
 - Статус: pushed
 <!-- session-log:end -->
