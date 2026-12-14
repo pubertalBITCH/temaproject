@@ -7,6 +7,55 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 18:34 | core
+- Время: 2026-12-14 18:34
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-14 18:34 | core
+- Время: 2026-12-14 18:34
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-14 18:32 | core
+- Время: 2026-12-14 18:32
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-14 18:32 | core
+- Время: 2026-12-14 18:32
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-14 18:26 | private-project
+- Время: 2026-12-14 18:26
+- Проект: private-project
+- Запрос: Sync src/ to VPS ***SECRET*** and restart container
+- Итог: Synced projects/private-project/src to /opt/private-project/src, restarted private-project service, verified healthy status
+- Файлы: projects/private-project/src/*
+- Статус: success
+### 2026-12-14 18:23 | private-project
+- Время: 2026-12-14 18:23
+- Проект: private-project
+- Запрос: Фикс воронки, /report, 32-байтного ключа, ошибок selftest и текстов #ERR
+- Итог: Успешно исправлены метрики воронки без owner_id, HTML-теги /report и заголовок ВЕКТОР, снято падение vault на произвольных base64/строковых ключах и selftest на reminder tzinfo/gemini. Добавлен скрывающийся демо-приме...
+- Файлы: src/services/funnel_stats.py, src/handlers/stats_handler.py, src/services/vault.py, src/services/selftest.py, src/services/calendar_ics.py, src/bot.py, src/ui/keyboards.py
+- Статус: SUCCESS
+### 2026-12-14 18:23 | core
+- Время: 2026-12-14 18:23
+- Проект: core
+- Запрос: push: fix #ERR-6496/#ERR-7236 and funnel owner metrics /selftest PASS
+- Итог: fix #ERR-6496/#ERR-7236 and funnel owner metrics /selftest PASS (2e78637)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-14 18:21 | core
 - Время: 2026-12-14 18:21
 - Проект: core
@@ -28,53 +77,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-14 17:53 | core
-- Время: 2026-12-14 17:53
-- Проект: core
-- Запрос: Добавить в BACKLOG.md раздел Релиз v1.1 с предохранителем БЮДЖЕТ ПРОМПТА
-- Итог: Запись добавлена в BACKLOG.md и успешно запушена через core/push.py
-- Файлы: BACKLOG.md
-- Статус: success
-### 2026-12-14 17:53 | core
-- Время: 2026-12-14 17:53
-- Проект: core
-- Запрос: push: Add prompt budget guard directive to release v1.1 backlog
-- Итог: Add prompt budget guard directive to release v1.1 backlog (2567a9c)
-- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-14 17:51 | private-project
-- Время: 2026-12-14 17:51
-- Проект: private-project
-- Запрос: Add prompt budget rule to PROJECT_CONTEXT.md
-- Итог: Added [БЮДЖЕТ ПРОМПТА] to projects/private-project/PROJECT_CONTEXT.md and pushed via core/push.py
-- Файлы: projects/private-project/PROJECT_CONTEXT.md
-- Статус: success
-### 2026-12-14 17:51 | core
-- Время: 2026-12-14 17:51
-- Проект: core
-- Запрос: push: feat: add prompt budget rule to private-project PROJECT_CONTEXT.md
-- Итог: feat: add prompt budget rule to private-project PROJECT_CONTEXT.md (f23b4a3)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-14 17:50 | core
-- Время: 2026-12-14 17:50
-- Проект: core
-- Запрос: push: feat: add prompt budget rule to private-project PROJECT_CONTEXT.md
-- Итог: Auto-backup: 2026-12-14 17:42 (965112a)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed (no new commit)
-### 2026-12-14 17:31 | private-project
-- Время: 2026-12-14 17:31
-- Проект: private-project
-- Запрос: Монтирование ./src в контейнер private-project-bot на VPS
-- Итог: Успешно добавлен bind-mount директории src, контейнер перезапущен, health status healthy, файлы funnel_stats.py и welcome_try_10 успешно подтверждены внутри контейнера.
-- Файлы: projects/private-project/src/, docker-compose.yml
-- Статус: SUCCESS
-### 2026-12-14 17:26 | private-project
-- Время: 2026-12-14 17:26
-- Проект: private-project
-- Запрос: Выгрузка свежего кода private-project/src на VPS ***SECRET*** и пересборка Docker
-- Итог: Успешно скопирован src на VPS, пересобран образ без кэша, контейнер запущен и здоров (healthy).
-- Файлы: projects/private-project/src/
-- Статус: SUCCESS
 <!-- session-log:end -->
