@@ -7,6 +7,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-14 13:44 | core
+- Время: 2026-12-14 13:44
+- Проект: core
+- Запрос: push: Этап 14 шаг 1/3: аналитика воронки, /stats и /report, ритм +5/+5/+4 для всех тарифов
+- Итог: Этап 14 шаг 1/3: аналитика воронки, /stats и /report, ритм +5/+5/+4 для всех тарифов (6eda725)
+- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-14 13:44 | private-project
 - Время: 2026-12-14 13:44
 - Проект: private-project
@@ -69,12 +76,5 @@
 - Запрос: Выборочное удаление BYOK-ключей, подтверждение удаления всех, BACKLOG Этап 15
 - Итог: Каждый ключ с маской+кнопкой удаления, экран подтверждения, vault.delete_api_key, 6 тестов, 445 passed
 - Файлы: src/handlers/ai_handler.py, src/services/vault.py, src/ui/keyboards.py, src/texts.py, tests/test_tg_recent.py, BACKLOG.md
-- Статус: done
-### 2026-12-13 23:32 | private-project
-- Время: 2026-12-13 23:32
-- Проект: private-project
-- Запрос: Фикс зависания ИИ и пул ключей Gemini при 429
-- Итог: Жёсткий дедлайн 20с на цепочку, round-robin пула GEMINI_API_KEYS с cooldown и фолбэком на Groq, 7 регресс-тестов
-- Файлы: src/config.py, src/services/gemini_ai.py, tests/test_tg_recent.py, BACKLOG.md
 - Статус: done
 <!-- session-log:end -->
