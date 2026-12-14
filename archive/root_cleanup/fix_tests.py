@@ -2,7 +2,7 @@
 """One-shot helper to fix AI-related test assertions in test_sample_project.py."""
 import io
 
-PATH = r"C:\Users\user\Downloads\temaproject\projects\sample_project\tests\test_sample_project.py"
+PATH = r"C:\WORK\01_PROJECTS\KOSMODROM\projects\sample_project\tests\test_sample_project.py"
 
 with io.open(PATH, "r", encoding="utf-8") as f:
     content = f.read()

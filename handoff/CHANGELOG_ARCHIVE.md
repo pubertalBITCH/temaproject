@@ -24,7 +24,7 @@
 - AutoHotkey v2 (Store Edition 2.0.2602.0) — алиас C:\Users\user\AppData\Local\Microsoft\WindowsApps\AutoHotkey.exe; реальный движок: C:\Program Files\WindowsApps\53721Descolada.AutoHotkeyv2StoreEdition_2.0.2602.0_x64__m6g97a4f38wd4\VFS\ProgramFilesX64\AutoHotkey\v2\AutoHotkey.exe (там же: AutoHotkey32.exe, AutoHotkey64.exe, AutoHotkeyU32.exe, AutoHotkeyU64.exe, UX\AutoHotkeyUX.exe).
 - Windows 10/11 (win32).
 
-**Дерево проекта (C:\Users\user\Downloads\temaproject):**
+**Дерево проекта (C:\WORK\01_PROJECTS\KOSMODROM):**
 ```
 .
 ├── core/                      # системное ядро экосистемы
@@ -67,7 +67,7 @@
 - `TELEGRAM_BOT_TOKEN` — токен Telegram-бота.
 - `OPENAI_API_KEY` — API-ключ OpenAI.
 - `DEBUG` — флаг отладки (пример значения: True).
-- **Microsoft Defender exclusions (`ExclusionPath`):** путь `C:\Users\user\Downloads\temaproject` добавлен через `Add-MpPreference -ExclusionPath "C:\Users\user\Downloads\temaproject"` — защита не сканирует проект (скрипты, `.venv`, будущие сборки), чтобы не тормозить запуск и работу.
+- **Microsoft Defender exclusions (`ExclusionPath`):** путь `C:\WORK\01_PROJECTS\KOSMODROM` добавлен через `Add-MpPreference -ExclusionPath "C:\WORK\01_PROJECTS\KOSMODROM"` — защита не сканирует проект (скрипты, `.venv`, будущие сборки), чтобы не тормозить запуск и работу.
 
 Загрузка: `core/config.py` → `load_dotenv(dotenv_path=PROJECT_ROOT / ".env")`; `PROJECT_ROOT = Path(__file__).resolve().parent.parent`; API: `get(name, default)`, `get_bool(name, default=False)`, `get_int(name, default=0)`.
 
@@ -77,7 +77,7 @@
 - Тесты проекта: `python -m unittest discover -s projects/<имя>/tests` или `pytest`
 - Активация venv: `.venv\Scripts\Activate.ps1` (PowerShell) / `.venv\Scripts\activate.bat` (CMD)
 - Ручной пуш: `core\push.bat [сообщение]` (по умолчанию: `"Quick update"`; `cd /d "%~dp0.."` — всегда работает из корня репозитория)
-- Ручной запуск панели AHK: `& "C:\Users\user\AppData\Local\Microsoft\WindowsApps\AutoHotkey.exe" screenshot.ahk` (рабочая директория: C:\Users\user\Downloads\temaproject\core)
+- Ручной запуск панели AHK: `& "C:\Users\user\AppData\Local\Microsoft\WindowsApps\AutoHotkey.exe" screenshot.ahk` (рабочая директория: C:\WORK\01_PROJECTS\KOSMODROM\core)
 
 **PATH (пользовательский PATH Windows — HKU\Environment\Path):** C:\Users\user\AppData\Local\Programs\Python\Python315\Scripts\; C:\Users\user\AppData\Local\Programs\Python\Python315\; C:\Users\user\AppData\Local\Programs\Python\Launcher\; C:\Users\user\AppData\Local\Microsoft\WindowsApps. В OpenCode-терминале (tool) эти пути не видны (устаревшее окружение) — использовать полные пути.
 
@@ -95,14 +95,14 @@
 6. **Хоткеи со скан-кодами (RU-раскладка)** → `F8`, `^SC01A` (сохранены), новые: `^!SC030`, `^!SC019`, `^!SC026`, `^!SC023` (B/И, P/З, L/Д, H/Р). Почему: символы `]`, `И`, `З`, `Д`, `Р` на RU-раскладке на других физических клавишах — скан-коды работают при любой раскладке.
 7. **Tray-меню и панель управления** → `A_TrayMenu.Add(...)` (4 пункта), функции `BackupAndPush`, `OpenProjectDir`, `OpenBackupLog`, `ShowHelp`; папка автозагрузки Windows. Почему: удобный доступ к операциям мышью из трея.
 8. **Реструктуризация** → `core/` (auto_backup.py: `ROOT_DIR = Path(__file__).resolve().parent.parent`; config.py: `PROJECT_ROOT = Path(__file__).resolve().parent.parent`; screenshot.ahk: путь к `core/auto_backup.py`; push.bat: `cd /d "%~dp0.."`), `projects/` + .gitkeep, `tests/` + .gitkeep, `docs/` + .gitkeep, `core/new_project.py`. Почему: чистая иерархия — система в core, проекты в projects, шаблоны в tests/docs.
-9. **Фоновый бэкап каждые 30 мин** → Планировщик задач Windows: задание `AutoBackup`, команда `C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe C:\Users\user\Downloads\temaproject\core\auto_backup.py`, `MO 30`. Почему: системный планировщик, без входа, pythonw — без окна.
-10. **Автозагрузка панели** → `TemaProject_Hotkeys.lnk` в `C:\Users\user\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup` → `C:\Users\user\Downloads\temaproject\core\screenshot.ahk` (рабочая директория `C:\Users\user\Downloads\temaproject\core`). Почему: стандартная папка автозагрузки.
+9. **Фоновый бэкап каждые 30 мин** → Планировщик задач Windows: задание `AutoBackup`, команда `C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe C:\WORK\01_PROJECTS\KOSMODROM\core\auto_backup.py`, `MO 30`. Почему: системный планировщик, без входа, pythonw — без окна.
+10. **Автозагрузка панели** → `TemaProject_Hotkeys.lnk` в `C:\Users\user\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup` → `C:\WORK\01_PROJECTS\KOSMODROM\core\screenshot.ahk` (рабочая директория `C:\WORK\01_PROJECTS\KOSMODROM\core`). Почему: стандартная папка автозагрузки.
 
 **Тупиковые ветки (чтобы будущие агенты не повторяли ошибки):**
 1. `winget` (из PATH) — не найден в tool → `C:\Program Files\WindowsApps\Microsoft.DesktopAppInstaller_1.29.379.0_x64__8wekyb3d8bbwe\winget.exe`.
 2. `gh auth setup-git` — ошибка "unable to find git executable in PATH" → добавить `C:\Program Files\Git\cmd` в сессионный PATH.
 3. AHK VFS-пути — `& "...VFS\ProgramFilesX64\AutoHotkey\AutoHotkeyU32.exe" screenshot.ahk` → NativeCommandFailed; Start-Process на VFS-пути → InvalidOperationException → использовать алиас `C:\Users\user\AppData\Local\Microsoft\WindowsApps\AutoHotkey.exe` (работает: PID 18080).
-4. `schtasks /Change` — возвращает мусор → верифицировать через `schtasks /Query /TN "AutoBackup" /V /FO LIST` ("Команда: C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe C:\Users\user\Downloads\temaproject\core\auto_backup.py").
+4. `schtasks /Change` — возвращает мусор → верифицировать через `schtasks /Query /TN "AutoBackup" /V /FO LIST` ("Команда: C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe C:\WORK\01_PROJECTS\KOSMODROM\core\auto_backup.py").
 5. PowerShell tool: `powershell.exe -File script.ps1` — блокируется execution policy → `-ExecutionPolicy Bypass`; сложные one-liners — "Portable shell scanner cannot analyze command: invalid-structure" → отдельные простые вызовы или временные .ps1.
 6. Tray-меню: скрипт загружается и работает (PID 18080 + движок PID 11684) — визуальное подтверждение кликом по иконке не проведено — верификация на старте агента.
 
@@ -127,12 +127,12 @@
 - В OpenCode-терминале: `python`/`git`/`gh` не находятся через PATH — использовать полные пути.
 - `python` — AppX-алиас в WindowsApps — сейчас не работает без шима (`python.exe.alias-off` + `python.cmd`).
 - TrayTip: `TrayTip("Бэкап и GitHub синхронизированы!", "TemaProject", 1)`.
-- Запущенные процессы AHK: `AutoHotkey64.exe` PID 14392 (панель `screenshot.ahk`, старт 27.11.2026 15:56:40; командная строка `...\VFS\ProgramFilesX64\AutoHotkey\v2\AutoHotkey64.exe "C:\Users\user\Downloads\temaproject\core\screenshot.ahk"`).
+- Запущенные процессы AHK: `AutoHotkey64.exe` PID 14392 (панель `screenshot.ahk`, старт 27.11.2026 15:56:40; командная строка `...\VFS\ProgramFilesX64\AutoHotkey\v2\AutoHotkey64.exe "C:\WORK\01_PROJECTS\KOSMODROM\core\screenshot.ahk"`).
 - Реестр/PATH: пользовательский PATH Windows обновлён (`HKU\Environment\Path`).
 - `.env`: `TELEGRAM_BOT_TOKEN`, `OPENAI_API_KEY`, `DEBUG=True` (секреты, без значений в документах).
 - Запущенный `AutoBackup`: last run 27.11.2026 20:12:01, next run 27.11.2026 20:42:00, Last Task Result 0, Status: Ready (`schtasks /Query /TN "AutoBackup" /V /FO LIST`).
 - Watchdog `sample_project` не использует `pgrep` (его нет на Windows): проверка живости — по отслеживаемому процессу и занятому порту `127.0.0.1:8765`.
-- Аргументы `RunWait("C:\...pythonw.exe C:\...core\auto_backup.py")` и `Run("C:\Windows\explorer.exe C:\Users\user\Downloads\temaproject")` — согласно v2 docs (Target с параметрами).
+- Аргументы `RunWait("C:\...pythonw.exe C:\...core\auto_backup.py")` и `Run("C:\Windows\explorer.exe C:\WORK\01_PROJECTS\KOSMODROM")` — согласно v2 docs (Target с параметрами).
 
 ### Изменения сессии 27/28.11.2026 — иконки выбора режима, защита закрепов при /clean, бэкап только в 📱 (58/58 тестов)
 
@@ -210,9 +210,9 @@
 - **Планировщик задач Windows (`schtasks`)** — проверка задач `AutoBackup` и `TgControlWatchdog` подтвердила использование бесшумного интерпретатора `pythonw.exe`. Задача `TgControlWatchdog` перезапущена, порт моста `127.0.0.1:8765` успешно слушается.
 - **Тесты и репозиторий:** все тесты `downloads_cleaner` (9/9) зелёные; выполнен коммит **`827dd48`** "fix(core,sample_project): add CREATE_NO_WINDOW to all subprocess calls on Windows" и отправлен в приватный GitHub-репозиторий.
 
-- **AHK панель (auto-старт):** ярлык `TemaProject_Hotkeys.lnk` в автозагрузке (Startup) → `C:\Users\user\Downloads\temaproject\core\screenshot.ahk`. `Get-Process -Name AutoHotkey*` → один процесс `AutoHotkey64.exe` PID **14392** (старт 27.11.2026 15:56:40, PID не менялся с прошлой проверки), командная строка: `"...\VFS\ProgramFilesX64\AutoHotkey\v2\AutoHotkey64.exe" "C:\Users\user\Downloads\temaproject\core\screenshot.ahk"`.
+- **AHK панель (auto-старт):** ярлык `TemaProject_Hotkeys.lnk` в автозагрузке (Startup) → `C:\WORK\01_PROJECTS\KOSMODROM\core\screenshot.ahk`. `Get-Process -Name AutoHotkey*` → один процесс `AutoHotkey64.exe` PID **14392** (старт 27.11.2026 15:56:40, PID не менялся с прошлой проверки), командная строка: `"...\VFS\ProgramFilesX64\AutoHotkey\v2\AutoHotkey64.exe" "C:\WORK\01_PROJECTS\KOSMODROM\core\screenshot.ahk"`.
 - **Хоткеи:** F8 → `ms-screenclip:`; Ctrl+] (SC01A) → `^v`; Ctrl+Alt+B/P/L/H; **Ctrl+Alt+C (SC02E)** — копирование `handoff/PROJECT_CONTEXT.md` в буфер обмена.
-- **Планировщик (AutoBackup):** `schtasks /Query /TN "AutoBackup" /V /FO LIST` — Status: **Ready**; Last Run **27.11.2026 20:12:01**, Next Run **27.11.2026 20:42:00**, Last Result **0**; Repeat: Every 0 Hour(s), 30 Minute(s); команда `C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe C:\Users\user\Downloads\temaproject\core\auto_backup.py`.
+- **Планировщик (AutoBackup):** `schtasks /Query /TN "AutoBackup" /V /FO LIST` — Status: **Ready**; Last Run **27.11.2026 20:12:01**, Next Run **27.11.2026 20:42:00**, Last Result **0**; Repeat: Every 0 Hour(s), 30 Minute(s); команда `C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe C:\WORK\01_PROJECTS\KOSMODROM\core\auto_backup.py`.
 - **Бэкапы:** 20 копий в `backup/` (последние `backup_2026-11-27_19-12`, `backup_2026-11-27_20-12`, `backup_2026-11-27_20-32` — 56 файлов; при ротации вытеснена `backup_2026-11-23_22-52`); лог `backup/backup.log` — 20:12 «нет изменений для отправки в GitHub», 20:32 создание копии и коммит `Auto-backup: 2026-11-27 20:32`; `.last_hash` = `ce9a57bd0c04d…833a88e7400`.
 - **TG-панель:** Watchdog PID **12376** (`pythonw ...\src\watchdog.py`, старт 20:23:18; задача `TgControlWatchdog` — Status: Running) + бот PID **10420** (`pythonw ...\src\main.py`, старт 20:23:22); `Test-NetConnection 127.0.0.1:8765` → **True**. `ui_state.json` (`projects/notes/`): `mode=full`, `start_message_id=109`, `pinned_card_id=110`, `pinned_status_id=112`, `protected_media_ids=[117]`, `menu_message_id=120`, `notes_message_id=119`, `ephemeral_message_ids=[120]` (старые ключи при загрузке мигрируют автоматически).
 - **Git:** `git status --porcelain` → ` M projects/notes/ui_state.json` (runtime-состояние бота, записано после авто-бэкапа 20:32; код бота и тесты уже закоммичены); HEAD **`b2103f0`** "Auto-backup: 2026-11-27 20:32". Ранее в этой сессии изменения отправлены вручную коммитом `8b72a09` через `core\push.bat`.
@@ -256,7 +256,7 @@
   - Дубликаты: суффиксы `_1`, `_2`…; `shutil.move` обёрнут в `try/except (PermissionError, OSError)` — занятые файлы пропускаются с warning; CLI: `--dry-run` (предпросмотр без переноса).
   - `src/main.py` — точка входа, вызывает `cleaner.main()`.
 - **Автотесты** `projects/downloads_cleaner/tests/test_cleaner.py` (`unittest` + `tempfile.TemporaryDirectory`): 9 тестов — раскладка по всем категориям + «Прочее», дубликаты (`_1`), `dry_run=True` (ничего не перемещено), неприкосновенность `temaproject` (любой регистр) + файлов внутри, `.crdownload`/`.lnk` и др., папки-категории, прямые проверки `get_category`. Прогон: `C:\Users\user\AppData\Local\Programs\Python\Python315\python.exe -m unittest discover -s projects/downloads_cleaner/tests` — **Ran 9 tests — OK**.
-- **`core/screenshot.ahk`** — добавлены пункт меню `A_TrayMenu.Add("Разобрать Загрузки", SortDownloads)` и функция `SortDownloads()` (запуск `C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe C:\Users\user\Downloads\temaproject\projects\downloads_cleaner\cleaner.py`, после успеха `TrayTip("КОСМОДРОМ", "Загрузки разобраны по категориям!", 1)`). Панель перезапущена через алиас `AutoHotkey.exe` (согласно ADR #3 — запуск через VFS-путь не работает, нужен алиас).
+- **`core/screenshot.ahk`** — добавлены пункт меню `A_TrayMenu.Add("Разобрать Загрузки", SortDownloads)` и функция `SortDownloads()` (запуск `C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe C:\WORK\01_PROJECTS\KOSMODROM\projects\downloads_cleaner\cleaner.py`, после успеха `TrayTip("КОСМОДРОМ", "Загрузки разобраны по категориям!", 1)`). Панель перезапущена через алиас `AutoHotkey.exe` (согласно ADR #3 — запуск через VFS-путь не работает, нужен алиас).
 - **Тестовый прогон `cleaner.py --dry-run` на реальных Загрузках** (`--target C:\Users\user\Downloads`): файлы не перемещены, категорий не создано. Найдено 24 файла → план: Софт — `Battle.net-Setup.exe`, `Cloudflare_WARP_2026.8.2115.0.msi`, `FixSecHealth_Admin.ps1`, `InstallDefenderEngine.ps1`, `jre-8u51-windows-x64.exe`, `MSIAfterburnerSetup466.exe`, `opencode-desktop-win-x64.exe`, `Radmin_VPN_2.0.4899.9.exe`, `tightvnc-2.8.85-gpl-setup-64bit.msi`, `TLauncher-Installer-1.9.5.4.exe`, `uTorrent_Classic.windows.exe`, `vpnka-setup.exe`, `windhawk_setup.exe`, `Yandex.exe`; Архивы — `MC_Eternal_2_rus_1_3_nekolands.zip`, `scrcpy-win64-v5.0.1.zip`; Медиа — `preview.gif`, `VID_20260128014900.gif`; Прочее — `project.json`, `scene.pkg`, `source.url`, `Покупка вилспинов.ahk`, `Фарм 2.ahk`.
 
 **Изменения сессии 25.11.2026 (~14:45–14:55, закоммичено в GitHub как `9c6108a` "Auto-backup: 2026-11-25 13:42"):**

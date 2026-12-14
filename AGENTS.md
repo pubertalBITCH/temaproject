@@ -48,7 +48,7 @@
 
 ## Среда и безопасность
 
-- Корень: `C:\Users\user\Downloads\temaproject`. В tool-терминале PATH может быть устаревшим: используй полные пути `C:\Users\user\AppData\Local\Programs\Python\Python315\python.exe` или `.venv\Scripts\python.exe`.
+- Корень: `C:\WORK\01_PROJECTS\KOSMODROM`. В tool-терминале PATH может быть устаревшим: используй полные пути `C:\Users\user\AppData\Local\Programs\Python\Python315\python.exe` или `.venv\Scripts\python.exe`.
 - Запрещено читать `.env` и выводить секреты; не удаляй и не изменяй `.venv`, `python.cmd` в WindowsApps, скан-коды в `core/screenshot.ahk`, исключения Defender и обходные решения из ADR без прямого указания пользователя.
 - Фоновые процессы: только `pythonw.exe`/`schtasks`; `subprocess` на Windows — с `creationflags=0x08000000`.
 - После завершения задачи напоминай про `python core/push.py` (любая ОС) или `/handoff` **только если в рабочем дереве остались незафиксированные/незапушенные изменения**. Если агент сам обновил `handoff/PROJECT_CONTEXT.md` и уже сделал пуш — напоминание не нужно.
