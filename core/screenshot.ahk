@@ -99,7 +99,7 @@ for key, item in HotkeysConfig
 
 ; --- Пути и инфраструктурные переменные ---------------------------------------
 
-global ROOT := "C:\Users\user\Downloads\temaproject"
+global ROOT := "C:\WORK\01_PROJECTS\KOSMODROM"
 global PYTHONW := "C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe"
 global VENV_PYTHONW := ROOT "\.venv\Scripts\pythonw.exe"
 global BACKUP_PY := ROOT "\core\auto_backup.py"

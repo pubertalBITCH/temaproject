@@ -7,6 +7,27 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-15 14:06 | core
+- Время: 2026-12-15 14:06
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-15 14:06 | core
+- Время: 2026-12-15 14:06
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-14 19:17 | core
+- Время: 2026-12-14 19:17
+- Проект: core
+- Запрос: push: Sync after C:\WORK restructuring
+- Итог: Sync after C:\WORK restructuring (1a268db)
+- Файлы: handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-14 19:12 | core
 - Время: 2026-12-14 19:12
 - Проект: core
@@ -55,26 +76,5 @@
 - Запрос: push: msg
 - Итог: msg (-)
 - Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-14 18:46 | private-project
-- Время: 2026-12-14 18:46
-- Проект: private-project
-- Запрос: Автоматический 3-уровневый каскад проверки файлов (VirusTotal, глубокий инспектор, ИИ-вердикт)
-- Итог: Каскад задействован по умолчанию, формат отчёта обновлён, юнит-тесты зелёные
-- Файлы: projects/private-project/src/services/security_scanner.py, projects/private-project/tests/test_tg_recent.py
-- Статус: ok
-### 2026-12-14 18:45 | core
-- Время: 2026-12-14 18:45
-- Проект: core
-- Запрос: push: feat: 3-level security cascade for all incoming files
-- Итог: feat: 3-level security cascade for all incoming files (f286820)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-14 18:42 | core
-- Время: 2026-12-14 18:42
-- Проект: core
-- Запрос: push: feat: auto 3-level security scan for all incoming files
-- Итог: Auto-backup: 2026-12-14 18:42 (c42bbe7)
-- Файлы: handoff/SESSION_ROLLING.md
 - Статус: pushed (no new commit)
 <!-- session-log:end -->
