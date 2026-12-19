@@ -951,6 +951,16 @@ def _append_persistent_request(model: str, status: str, latency_ms: int, cost_us
         con.close()
     except Exception:
         pass
+
+def _read_opencode_key() -> str:
+    try:
+        for cand in [Path(__file__).resolve().parents[3] / "opencode.json", Path("opencode.json")]:
+            if cand.exists():
+                d = json.loads(cand.read_text(encoding="utf-8"))
+                return d.get("provider", {}).get("anymodel", {}).get("options", {}).get("apiKey", "")
+    except Exception:
+        pass
+    return ""
 async def handle_chat_completions(request: web.Request) -> web.Response:
     """Main endpoint: /v1/chat/completions с каскадным фолбэком по рейтингу Монстра."""
     global state
@@ -967,9 +977,9 @@ async def handle_chat_completions(request: web.Request) -> web.Response:
     
     api_key = request.headers.get("Authorization", "").replace("Bearer ", "").strip()
     if not api_key or api_key == "monster-local" or not api_key.startswith("sk-"):
-        api_key = "sk-dc9d4b7df36ba555-8el7qt-7f98438f"
+        api_key = (os.environ.get("ANYMODEL_API_KEY") or _read_opencode_key())
     if not api_key:
-        api_key = (os.environ.get("ANYMODEL_API_KEY") or "sk-dc9d4b7df36ba555-8el7qt-7f98438f") or "sk-dc9d4b7df36ba555-8el7qt-7f98438f"
+        api_key = (os.environ.get("ANYMODEL_API_KEY") or (os.environ.get("ANYMODEL_API_KEY") or _read_opencode_key())) or (os.environ.get("ANYMODEL_API_KEY") or _read_opencode_key())
     
     if not api_key:
         return web.json_response({"error": "No API key provided"}, status=401)
