@@ -3,6 +3,7 @@ if sys.stdout is None:
     sys.stdout = open(os.path.join(os.path.dirname(__file__), "bridge_runtime.log"), "a", encoding="utf-8", buffering=1)
 if sys.stderr is None:
     sys.stderr = sys.stdout
+import asyncio
 import ctypes
 import json
 import re
@@ -123,7 +124,7 @@ def submit_msg():
     return {"ok": True}
 
 @app.post("/exec")
-def api_exec(req: ExecRequest, x_bridge_token: Optional[str] = Header(None)):
+async def api_exec(req: ExecRequest, x_bridge_token: Optional[str] = Header(None)):
     policy = load_policy()
     if x_bridge_token != policy.get("auth_token"):
         raise HTTPException(status_code=403, detail="Invalid token")
@@ -151,7 +152,8 @@ def api_exec(req: ExecRequest, x_bridge_token: Optional[str] = Header(None)):
     )
 
     try:
-        proc = subprocess.run(
+        proc = await asyncio.to_thread(
+            subprocess.run,
             ["powershell", "-NoProfile", "-NonInteractive", "-Command", wrapped],
             cwd=str(allowed_root),
             capture_output=True,
@@ -159,6 +161,8 @@ def api_exec(req: ExecRequest, x_bridge_token: Optional[str] = Header(None)):
             encoding="utf-8",
             errors="replace",
             timeout=policy.get("command_timeout_sec", 30),
+            stdin=subprocess.DEVNULL,
+            creationflags=0x08000000
         )
         limit = policy.get("max_stdout_chars", 3500)
         full_out = proc.stdout.strip()
