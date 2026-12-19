@@ -1,0 +1,55 @@
+{
+  "provider": {
+    "anymodel": {
+      "models": {
+        "deepseek/deepseek-chat": {
+          "name": "1. DeepSeek V3 (Супер-эконом)"
+        },
+        "glm/glm-4.7": {
+          "name": "3. GLM-4.7 (Эконом)"
+        },
+        "am/free": {
+          "name": "0. Free Auto (0$)"
+        },
+        "google/gemini-2.5-flash": {
+          "name": "2. Gemini 2.5 Flash (Быстро и дёшево)"
+        },
+        "glm/glm-5": {
+          "name": "4. GLM-5 (Про)"
+        }
+      },
+      "name": "AnyModel",
+      "options": {
+        "apiKey": "sk-dc9d4b7df36ba555-8el7qt-7f98438f",
+        "baseURL": "https://anymodel.org/v1"
+      },
+      "npm": "@ai-sdk/openai-compatible"
+    },
+    "monster": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Monster",
+      "options": {
+        "baseURL": "http://127.0.0.1:8045",
+        "apiKey": "monster-local"
+      },
+      "models": {
+        "auto": {
+          "name": "Monster (Auto)",
+          "limit": {
+            "context": 128000,
+            "output": 8192
+          }
+        }
+      }
+    }
+  },
+  "model": "monster/auto",
+  "tools": {
+    "websearch": false,
+    "webfetch": false,
+    "codesearch": false,
+    "todowrite": false,
+    "todoread": false,
+    "question": false
+  }
+}

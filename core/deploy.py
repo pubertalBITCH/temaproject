@@ -67,7 +67,7 @@ def deploy(dry_run: bool = False) -> bool:
         print("❌ Ошибка: DEPLOY_HOST не задан в .env")
         return False
 
-    print(f"🚀 [КОСМОДРОМ DEPLOY] Старт деплоя на {user}@{host}:{path_dir} (контейнер: {container})...")
+    print(f"🚀 [ВЕКТОР DEPLOY] Старт деплоя на {user}@{host}:{path_dir} (контейнер: {container})...")
 
     if dry_run:
         print("🔍 Dry-run: конфигурация загружена успешно, все проверки пройдены.")
@@ -171,7 +171,7 @@ def deploy(dry_run: bool = False) -> bool:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Универсальный безопасный скрипт деплоя КОСМОДРОМ")
+    parser = argparse.ArgumentParser(description="Универсальный безопасный скрипт деплоя ВЕКТОР")
     parser.add_argument("--dry-run", action="store_true", help="Проверить конфигурацию без выполнения команд")
     args = parser.parse_args(argv)
 

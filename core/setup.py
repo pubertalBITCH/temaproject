@@ -1,4 +1,4 @@
-"""Первичная настройка КОСМОДРОМА: .env из .env.example и режим обновлений.
+"""Первичная настройка ВЕКТОРА: .env из .env.example и режим обновлений.
 
 Контракт: main(argv=None, root=ROOT) -> int; setup(mode, root=ROOT) -> dict.
 Поддерживает `python core/setup.py --mode auto|notify|manual`. При отсутствии
@@ -130,7 +130,7 @@ def setup(mode, root=ROOT) -> dict:
 
 def main(argv=None, root=ROOT) -> int:
     """Точка входа: python core/setup.py --mode auto|notify|manual."""
-    parser = argparse.ArgumentParser(description="Настройка режима обновлений ядра КОСМОДРОМА")
+    parser = argparse.ArgumentParser(description="Настройка режима обновлений ядра ВЕКТОРА")
     parser.add_argument("--mode", choices=MODES, help="режим обновлений ядра")
     args = parser.parse_args(list(sys.argv[1:] if argv is None else argv))
 

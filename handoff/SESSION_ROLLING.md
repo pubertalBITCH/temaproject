@@ -10,6 +10,41 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-19 20:22 | core
+- Время: 2026-12-19 20:22
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-19 20:22 | core
+- Время: 2026-12-19 20:22
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-19 17:05 | KOSMODROM
+- Время: 2026-12-19 17:05
+- Проект: KOSMODROM
+- Запрос: Спринт по Директиве Оркестр: /week, Vault Q&A, ephemeral cleanup и value funnel
+- Итог: Коммит cd23c6e (11 файлов, 22 теста зелёные), запущен общий push
+- Файлы: projects/private-project/src/bot.py,projects/private-project/src/handlers/notes_handler.py,projects/private-project/src/handlers/stats_handler.py,projects/private-project/src/services/billing.py
+- Статус: ok
+### 2026-12-19 17:05 | core
+- Время: 2026-12-19 17:05
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-19 17:05 | core
+- Время: 2026-12-19 17:05
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
 ### 2026-12-19 15:40 | KOSMODROM
 - Время: 2026-12-19 15:40
 - Проект: KOSMODROM
@@ -44,40 +79,5 @@
 - Запрос: push: Quick update
 - Итог: Quick update (d8af787)
 - Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-15 14:48 | core
-- Время: 2026-12-15 14:48
-- Проект: core
-- Запрос: push: Quick update
-- Итог: Quick update (2c708c2)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-15 14:47 | core
-- Время: 2026-12-15 14:47
-- Проект: core
-- Запрос: push: Quick update
-- Итог: Quick update (dbc0421)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-15 14:41 | core
-- Время: 2026-12-15 14:41
-- Проект: core
-- Запрос: push: Quick update
-- Итог: Quick update (7e92198)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-15 14:37 | core
-- Время: 2026-12-15 14:37
-- Проект: core
-- Запрос: push: Quick update
-- Итог: Quick update (f1bd2cf)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-15 14:11 | core
-- Время: 2026-12-15 14:11
-- Проект: core
-- Запрос: push: Quick update
-- Итог: Quick update (e2b00ba)
-- Файлы: archive/root_cleanup/test_out.txt, archive/root_cleanup/test_output.txt, core/screenshot.ahk, handoff/SESSION_ROLLING.md, opencode.json
 - Статус: pushed
 <!-- session-log:end -->

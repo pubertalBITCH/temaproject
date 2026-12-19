@@ -1,4 +1,4 @@
-"""Безопасное обновление ядра КОСМОДРОМА с изоляцией пользовательских данных.
+"""Безопасное обновление ядра ВЕКТОРА с изоляцией пользовательских данных.
 
 Контракт: main(argv=None, root=ROOT, mode=None, url=None) -> int;
 check(root=ROOT, mode=None, url=None) -> dict;
@@ -37,8 +37,8 @@ CREATE_NO_WINDOW = 0x08000000
 DAILY_SECONDS = 24 * 60 * 60
 NETWORK_TIMEOUT_SEC = 60  # клон/чтение upstream не должны виснуть при обрыве сети
 
-UPDATE_NOTICE = "🔔 Доступно обновление ядра КОСМОДРОМ. Подробнее в репозитории."
-APPLIED_NOTICE = "✅ Апдейт ядра КОСМОДРОМ получен. Подробнее в репозитории."
+UPDATE_NOTICE = "🔔 Доступно обновление ядра ВЕКТОР. Подробнее в репозитории."
+APPLIED_NOTICE = "✅ Апдейт ядра ВЕКТОР получен. Подробнее в репозитории."
 UPDATE_MARKERS = (UPDATE_NOTICE, APPLIED_NOTICE)
 CONTEXT_REL = "handoff/PROJECT_CONTEXT.md"
 

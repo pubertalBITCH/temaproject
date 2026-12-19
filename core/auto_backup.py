@@ -1,4 +1,4 @@
-"""Умный бэкап КОСМОДРОМА: SHA-256, ротация, Git Auto-Sync и карта репозитория.
+"""Умный бэкап ВЕКТОРА: SHA-256, ротация, Git Auto-Sync и карта репозитория.
 
 Контракт: main() -> None; generate_repo_map(root_dir=ROOT_DIR) -> Path;
 iter_nested_repos(root_dir=ROOT_DIR) -> list[Path] (projects/*/.git);
@@ -108,7 +108,7 @@ def generate_repo_map(root_dir: Path = ROOT_DIR) -> Path:
     root_dir = Path(root_dir)
     target = root_dir / "handoff" / "REPO_MAP.md"
     header = [
-        "# REPO_MAP.md — компактная карта КОСМОДРОМА",
+        "# REPO_MAP.md — компактная карта ВЕКТОРА",
         "",
         "Автообновление: `python core/auto_backup.py --repo-map` или при каждом бэкапе.",
         "Формат: `путь` — первая строка docstring; открывай модуль шапкой `limit=30`.",
@@ -176,7 +176,7 @@ SHOWCASE_COOLDOWN_SEC = 604800  # 7 дней в секундах — жёстк�
 SHOWCASE_RETRY_HOURS = 1
 SHOWCASE_BRIDGE_URL = "http://127.0.0.1:8765/notify"
 SHOWCASE_REMINDER = (
-    "🛠 КОСМОДРОМ: накопилось 15 обновлений — пора провести плановое «ТО витрины».\n"
+    "🛠 ВЕКТОР: накопилось 15 обновлений — пора провести плановое «ТО витрины».\n"
     "Скопируй и отправь ИИ-помощнику фразу:\n"
     "Проведи плановое ТО витрины для всех 3 репозиториев по регламенту AGENTS.md"
 )

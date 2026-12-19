@@ -1,4 +1,4 @@
-"""Тесты системных генераторов КОСМОДРОМА: карта репозитория и новый проект."""
+"""Тесты системных генераторов ВЕКТОРА: карта репозитория и новый проект."""
 
 import ast
 import io
@@ -793,7 +793,7 @@ class PushBadgeTestCase(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             readme = root / "README.md"
-            original = ("# Витрина — КОСМОДРОМ ✔\r\n"
+            original = ("# Витрина — ВЕКТОР ✔\r\n"
                         "![Tests: 1 Passing]"
                         "(https://img.shields.io/badge/Tests%3A%201%20Passing-brightgreen)\r\n")
             readme.write_bytes(original.encode("utf-8"))
@@ -806,7 +806,7 @@ class PushBadgeTestCase(unittest.TestCase):
             self.assertEqual(changed, ["README.md: 42"])
             self.assertIn("Tests: 42 Passing", text)
             self.assertIn("Tests%3A%2042%20Passing", text)
-            self.assertIn("КОСМОДРОМ ✔", text)
+            self.assertIn("ВЕКТОР ✔", text)
             self.assertEqual(text.count("\r\n"), 2)
 
     def test_parse_repo_about_and_symbol_badges(self):

@@ -3,7 +3,7 @@
 Persistent()
 
 ; ==============================================================================
-; КОСМОДРОМ — Единый настраиваемый конструктор горячих клавиш (AHK v2)
+; ВЕКТОР — Единый настраиваемый конструктор горячих клавиш (AHK v2)
 ; ==============================================================================
 ; 
 ; Уважаемый пользователь! 
@@ -93,7 +93,7 @@ for key, item in HotkeysConfig
     }
     catch as err
     {
-        TrayTip("Ошибка регистрации хоткея: " . key, "КОСМОДРОМ", 1)
+        TrayTip("Ошибка регистрации хоткея: " . key, "ВЕКТОР", 1)
     }
 }
 
@@ -227,17 +227,17 @@ RunPython(script, title)
     global ROOT
     if !FileExist(script)
     {
-        TrayTip("Не найден скрипт: " . script, "КОСМОДРОМ", 1)
+        TrayTip("Не найден скрипт: " . script, "ВЕКТОР", 1)
         return false
     }
     exe := PythonExe()
     if (exe = "")
     {
-        TrayTip("Не найден pythonw.exe (системный или .venv)", "КОСМОДРОМ", 1)
+        TrayTip("Не найден pythonw.exe (системный или .venv)", "ВЕКТОР", 1)
         return false
     }
     RunWait('"' exe '" "' script '"', ROOT, "Hide")
-    TrayTip(title, "КОСМОДРОМ", 1)
+    TrayTip(title, "ВЕКТОР", 1)
     return true
 }
 
@@ -250,7 +250,7 @@ BackupAndPush(*)
         return
     if ProcessWithText(BACKUP_PY)
     {
-        TrayTip("Бэкап уже выполняется — дубль не запущен", "КОСМОДРОМ", 1)
+        TrayTip("Бэкап уже выполняется — дубль не запущен", "ВЕКТОР", 1)
         return
     }
     RunPython(BACKUP_PY, "Бэкап и GitHub синхронизированы!")
@@ -263,7 +263,7 @@ PushRepo(*)
         return
     if ProcessWithText(PUSH_PY)
     {
-        TrayTip("Push уже выполняется — дубль не запущен", "КОСМОДРОМ", 1)
+        TrayTip("Push уже выполняется — дубль не запущен", "ВЕКТОР", 1)
         return
     }
     RunPython(PUSH_PY, "Git Push выполнен!")
@@ -276,7 +276,7 @@ SortDownloads(*)
         return
     if ProcessWithText(CLEANER_PY)
     {
-        TrayTip("Разбор Загрузок уже идёт — дубль не запущен", "КОСМОДРОМ", 1)
+        TrayTip("Разбор Загрузок уже идёт — дубль не запущен", "ВЕКТОР", 1)
         return
     }
     RunPython(CLEANER_PY, "Загрузки разобраны по категориям!")
@@ -288,7 +288,7 @@ OpenProjectDir(*)
     if DirExist(ROOT)
         Run("C:\Windows\explorer.exe " . ROOT)
     else
-        TrayTip("Папка проекта не найдена", "КОСМОДРОМ", 1)
+        TrayTip("Папка проекта не найдена", "ВЕКТОР", 1)
 }
 
 OpenBackupLog(*)
@@ -297,19 +297,19 @@ OpenBackupLog(*)
     if FileExist(BACKUP_LOG)
         Run("C:\Windows\System32\notepad.exe " . BACKUP_LOG)
     else
-        TrayTip("Лог бэкапа ещё не создан", "КОСМОДРОМ", 1)
+        TrayTip("Лог бэкапа ещё не создан", "ВЕКТОР", 1)
 }
 
 ShowHelp(*)
 {
     global HotkeysConfig
-    helpText := "КОСМОДРОМ: Активные горячие клавиши (Конструктор AHK):`n`n"
+    helpText := "ВЕКТОР: Активные горячие клавиши (Конструктор AHK):`n`n"
     for key, item in HotkeysConfig
     {
         helpText .= item["desc"] . "`n"
     }
     helpText .= "`nВы можете свободно переназначать, добавлять или удалять любые комбинации в верхней части скрипта в карте HotkeysConfig!`n`nПункты трея защищены от дубликатов по таймауту и ProcessWithText."
-    MsgBox(helpText, "Шпаргалка КОСМОДРОМ")
+    MsgBox(helpText, "Шпаргалка ВЕКТОР")
 }
 
 ; --- Горячий кэш для ИИ: всплывающее меню выбора (Ctrl+Alt+C) ----------------
@@ -326,14 +326,14 @@ CopyContextFile(path, label)
 {
     if !FileExist(path)
     {
-        TrayTip("Не найден файл: " . path, "КОСМОДРОМ", 1)
+        TrayTip("Не найден файл: " . path, "ВЕКТОР", 1)
         return
     }
     try
         A_Clipboard := FileRead(path, "UTF-8")
     catch as e
     {
-        TrayTip("Не удалось прочитать контекст", "КОСМОДРОМ", 1)
+        TrayTip("Не удалось прочитать контекст", "ВЕКТОР", 1)
         return
     }
     ToolTip("Скопировано: " . label)
@@ -357,13 +357,13 @@ CopySessionLog(*)
     global SESSION_LOG_MD, SESSION_LOG_PY, ROOT
     if !FileExist(SESSION_LOG_MD)
     {
-        TrayTip("Не найден журнал: " . SESSION_LOG_MD, "КОСМОДРОМ", 1)
+        TrayTip("Не найден журнал: " . SESSION_LOG_MD, "ВЕКТОР", 1)
         return
     }
     exe := PythonExe()
     if (exe = "")
     {
-        TrayTip("Не найден pythonw.exe (системный или .venv)", "КОСМОДРОМ", 1)
+        TrayTip("Не найден pythonw.exe (системный или .venv)", "ВЕКТОР", 1)
         return
     }
     sanitized := ""
@@ -384,7 +384,7 @@ CopySessionLog(*)
     }
     if (Trim(sanitized) = "")
     {
-        TrayTip("Журнал пуст — копировать нечего", "КОСМОДРОМ", 1)
+        TrayTip("Журнал пуст — копировать нечего", "ВЕКТОР", 1)
         return
     }
     sanitized := RegExReplace(sanitized, "i)((?:api[_-]?key|token|secret|password|passwd|pwd|authorization)\s*[:=]\s*)[^\s,;`"']+", "$1***SECRET***")
@@ -401,11 +401,11 @@ CopySessionLog(*)
         A_Clipboard := sanitized
         ToolTip("Скопировано: живой журнал сессии (эстафета) — шагов: " . steps)
         SetTimer(() => ToolTip(), -1800)
-        TrayTip("Живой журнал (санитайз) в буфере: " . steps . " шагов", "КОСМОДРОМ", 1)
+        TrayTip("Живой журнал (санитайз) в буфере: " . steps . " шагов", "ВЕКТОР", 1)
     }
     catch as e
     {
-        TrayTip("Не удалось скопировать журнал", "КОСМОДРОМ", 1)
+        TrayTip("Не удалось скопировать журнал", "ВЕКТОР", 1)
     }
 }
 
@@ -416,7 +416,7 @@ RestartTgBot(*)
     global ROOT, WATCHDOG_PY, START_VBS
     if !AllowAction("restart", 15)
         return
-    TrayTip("Перезапуск TG-бота...", "КОСМОДРОМ", 1)
+    TrayTip("Перезапуск TG-бота...", "ВЕКТОР", 1)
     if FileExist(WATCHDOG_PY) && ProcessWithText(WATCHDOG_PY)
     {
         wmi := ComObjGet("winmgmts:")
@@ -433,7 +433,7 @@ RestartTgBot(*)
     if FileExist(START_VBS)
         Run('"' START_VBS '"', ROOT, "Hide")
     else
-        TrayTip("Не найден start_bot.vbs", "КОСМОДРОМ", 1)
+        TrayTip("Не найден start_bot.vbs", "ВЕКТОР", 1)
 }
 
 ; --- Кастомное меню трея (A_TrayMenu) ---------------------------------------

@@ -1,0 +1,30 @@
+{
+  "auth_token": "7edd38ebd87145babc1f743838632585",
+  "active_profile": "Sandbox",
+  "profiles": {
+    "Sandbox": "C:\\WORK\\01_PROJECTS\\KOSMODROM\\ps_bridge\\sandbox",
+    "KOSMODROM": "C:\\WORK\\01_PROJECTS\\KOSMODROM",
+    "MONSTER_LAB": "C:\\WORK\\02_MONSTER_LAB"
+  },
+  "max_stdout_chars": 3500,
+  "command_timeout_sec": 30,
+  "blocked_patterns": [
+    "format-volume",
+    "clear-disk",
+    "remove-partition",
+    "stop-computer",
+    "restart-computer",
+    "reg delete",
+    "reg add",
+    "net user",
+    "invoke-webrequest",
+    "curl ",
+    "wget ",
+    "iwr ",
+    "set-executionpolicy",
+    "icacls",
+    "takeown",
+    "security_policy.json",
+    "ps_agent_bridge.py"
+  ]
+}

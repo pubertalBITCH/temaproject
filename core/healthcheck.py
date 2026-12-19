@@ -1,4 +1,4 @@
-"""Лёгкая самодиагностика экосистемы КОСМОДРОМА: env, ffmpeg, диск, Git, порт, ядро.
+"""Лёгкая самодиагностика экосистемы ВЕКТОРА: env, ffmpeg, диск, Git, порт, ядро.
 
 Контракт: main(argv=None) -> int (0 — всё [OK], 1 — есть [WARN]);
 checks(root=ROOT) -> list[(status, name, detail)]; format_report(items) -> str.

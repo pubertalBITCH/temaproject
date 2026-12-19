@@ -1,4 +1,4 @@
-"""Анонимный учёт установок и обновлений КОСМОДРОМА.
+"""Анонимный учёт установок и обновлений ВЕКТОРА.
 
 Контракт: record(event, root=ROOT, *, install_id=None, mode=None,
 version=None, now=None) -> dict | None;
