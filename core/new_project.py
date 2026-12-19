@@ -1,4 +1,4 @@
-"""Генератор новых проектов КОСМОДРОМА: код, тесты и ленивый скилл.
+﻿"""Генератор новых проектов ВЕКТОРА: код, тесты и ленивый скилл.
 
 Контракт: create_project(name, root=BASE_DIR) -> Path; main(argv=None) -> int.
 Вход: имя `[a-z][a-z0-9_]*`; эффекты: projects/<name>/ и .opencode/skills/<name>-dev/.
@@ -169,9 +169,9 @@ if __name__ == "__main__":
     )
     _write(
         project_dir / "PROJECT_CONTEXT.md",
-        f'''# PROJECT_CONTEXT.md — КОСМОДРОМ ({name})
+        f'''# PROJECT_CONTEXT.md — ВЕКТОР ({name})
 
-[ДИРЕКТИВА СВЕТОФОРА 80/20]: Поток задач режь в очередь раздельных промптов (Шаг 1/N: сначала 🟢 ≤3 файлов/--green, затем 🔴 --red), сохраняя очередь в BACKLOG.md. В КАЖДЫЙ выдаваемый промпт вставляй строку: «Файлов: X/3 | 💡 Запуск: в чистой вкладке (+)».
+[ДИРЕКТИВА ОРКЕСТР -> ПОДСИСТЕМА СВЕТОФОР 80/20]: 80% 🟢 <=3 файлов (параллельно) / 20% 🔴 стыки и ядро, без кастрации фич.
 [РЕВИЗИЯ ИДЕЙ]: Перед новой идеей проверь реестр фич, BACKLOG.md (с синонимами) и SYMBOLS.md — если скелет есть, продолжай от него. Новые записи в BACKLOG.md сохраняй с 4–5 тегами-синонимами.
 
 > Контекст и детали проекта `{name}`. Карта — `handoff/REPO_MAP.md`, символы — `handoff/SYMBOLS.md`.
@@ -223,7 +223,7 @@ description: Ленивый скилл для projects/{name}; загружат�
 
 def main(argv: list[str] | None = None) -> int:
     """CLI: `python core/new_project.py <имя_проекта>`."""
-    parser = argparse.ArgumentParser(description="Создать каркас проекта КОСМОДРОМА")
+    parser = argparse.ArgumentParser(description="Создать каркас проекта ВЕКТОРА")
     parser.add_argument("name", help="имя проекта, например my_tool")
     args = parser.parse_args(argv)
     try:
@@ -238,3 +238,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
