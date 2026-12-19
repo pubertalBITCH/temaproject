@@ -5,7 +5,7 @@ from unittest.mock import patch
 from aiohttp.test_utils import AioHTTPTestCase
 
 ROOT = Path(__file__).resolve().parent
-for cand in [ROOT, ROOT.parent / "02_MONSTER_LAB", ROOT.parent / "projects" / "tg_control" / "02_MONSTER_LAB"]:
+for cand in [ROOT.parent / "02_MONSTER_LAB", ROOT.parent / "projects" / "tg_control" / "02_MONSTER_LAB", ROOT]:
     if (cand / "local_bridge.py").exists():
         sys.path.insert(0, str(cand))
         break
@@ -41,7 +41,7 @@ class TestMonsterE2ERegression(AioHTTPTestCase):
             return {"id": "chatcmpl-test", "choices": [{"message": {"role": "assistant", "content": "OK"}, "finish_reason": "stop"}]}, None
 
         with patch.object(local_bridge, "_read_opencode_key", return_value="sk-test-valid-key"), patch.object(
-            local_bridge, "_fetch_anymodel_live_models_async", side_effect=fake_proxy
+            local_bridge, "proxy_chat_completion", side_effect=fake_proxy
         ):
             resp = await self.client.post(
                 "/v1/chat/completions",
@@ -56,7 +56,7 @@ class TestMonsterE2ERegression(AioHTTPTestCase):
             return {"id": "chatcmpl-sse", "choices": [{"message": {"role": "assistant", "content": "SSE_OK"}, "finish_reason": "stop"}]}, None
 
         with patch.object(local_bridge, "_read_opencode_key", return_value="sk-test-valid-key"), patch.object(
-            local_bridge, "_fetch_anymodel_live_models_async", side_effect=fake_proxy
+            local_bridge, "proxy_chat_completion", side_effect=fake_proxy
         ):
             resp = await self.client.post(
                 "/chat/completions",

@@ -1,8 +1,3 @@
-from __future__ import annotations
-
-def _filter_real_models(items):
-    return [x for x in items if 'monster' not in str(x.get('id', x.get('model', ''))).lower() and not str(x.get('id', x.get('model', ''))).lower().endswith('/auto')]
-
 #!/usr/bin/env python3
 """Local Bridge — неубиваемый шлюз для AnyModel с каскадным фолбэком.
 
@@ -14,8 +9,14 @@ Features:
 - Поддержка streaming (SSE) в формате OpenAI
 - Загрузка API ключей из .env файлов
 - Полный каталог моделей из opencode.json (все провайдеры)
+- Загрузка живого списка моделей из GET https://anymodel.org/v1/models (кэш 10 мин)
+- Импорт исторической телеметрии из data/ai_router_stats.db (gemini_ai.py)
+- Фильтрация monster/auto и */auto мета-алиасов из каталога
+- Сортировка каталога по убыванию рейтинга + кол-ву запросов
+- Фильтры: Все / Бесплатные / Платные AnyModel
 - Сохранение телеметрии в SQLite + JSON (история не теряется при рестарте)
 """
+from __future__ import annotations
 
 import asyncio
 import json
@@ -67,13 +68,25 @@ BRIDGE_PORT = 8045
 ANYMODEL_BASE_URL = "https://anymodel.org/v1"
 
 # Пути к конфигурации и телеметрии
-OPENCODE_CONFIG_PATH = Path(r"C:\WORK\01_PROJECTS\KOSMODROM\opencode.json") if Path(r"C:\WORK\01_PROJECTS\KOSMODROM\opencode.json").exists() else Path(__file__).parent.parent.parent.parent / "opencode.json"
+OPENCODE_CONFIG_PATH = Path(__file__).parent.parent / "opencode.json"
 TELEMETRY_DIR = Path(__file__).parent
 TELEMETRY_JSON_PATH = TELEMETRY_DIR / "router_telemetry.json"
 TELEMETRY_DB_PATH = TELEMETRY_DIR / "ai_router_stats.db"
 
+# Путь к БД gemini_ai.py (data/ai_router_stats.db) — импортируем историю
+_GEMINI_DB_CANDIDATES = [
+    Path(__file__).parent.parent / "data" / "ai_router_stats.db",
+    Path(__file__).parent.parent.parent / "data" / "ai_router_stats.db",
+    Path.cwd() / "data" / "ai_router_stats.db",
+]
+
 # Каскад моделей для фолбэка (базовый порядок, будет расширен из opencode.json)
-MODEL_CASCADE = ['cc/claude-sonnet-4-6', 'glm/glm-5.4', 'glm/glm-4.7', 'gc/gemini-3.1-flash-lite-preview', 'qwen/qwen4-max', 'am/free']
+MODEL_CASCADE = [
+    "ag/gemini-3-flash",
+    "google/gemini-2.5-pro",
+    "anthropic/claude-sonnet-4",
+    "openai/gpt-4o",
+]
 
 # Надёжные модели AnyModel (высокий приоритет при отсутствии статистики)
 RELIABLE_MODELS = {
@@ -92,6 +105,23 @@ KEY_BAN_DURATION = 3600
 # Сколько сообщений сохранять при обрезке (последние N)
 CONTEXT_KEEP_LAST = 6
 
+# Кэш живых моделей AnyModel API (10 минут)
+_ANYMODEL_LIVE_CACHE: dict[str, Any] | None = None
+_ANYMODEL_LIVE_CACHE_TIME: float = 0.0
+ANYMODEL_CACHE_TTL = 600  # 10 минут
+
+# Известные бесплатные модели AnyModel (по id-префиксам или точным именам)
+_FREE_MODEL_PATTERNS = {
+    "am/free", "glm/glm-4.7", "glm/glm-5", "deepseek/deepseek-chat",
+    "google/gemini-2.5-flash", "ag/gemini-3-flash",
+}
+
+
+def _is_auto_alias(model_id: str) -> bool:
+    """True если это мета-алиас вида */auto или monster/auto."""
+    parts = model_id.split("/")
+    return len(parts) >= 2 and parts[-1].lower() == "auto"
+
 
 # === SQLITE TELEMETRY STORAGE ===
 def init_telemetry_db() -> None:
@@ -99,9 +129,8 @@ def init_telemetry_db() -> None:
     conn = sqlite3.connect(TELEMETRY_DB_PATH)
     cursor = conn.cursor()
     
-    # Таблица запросов
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS persistent_request_log (
+        CREATE TABLE IF NOT EXISTS requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             ts TEXT NOT NULL,
             model TEXT NOT NULL,
@@ -115,7 +144,6 @@ def init_telemetry_db() -> None:
         )
     """)
     
-    # Таблица агрегированной статистики по моделям
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS model_stats (
             model TEXT PRIMARY KEY,
@@ -129,7 +157,6 @@ def init_telemetry_db() -> None:
         )
     """)
     
-    # Индекс для быстрого поиска
     cursor.execute("""
         CREATE INDEX IF NOT EXISTS idx_requests_model ON requests(model)
     """)
@@ -139,6 +166,160 @@ def init_telemetry_db() -> None:
     
     conn.commit()
     conn.close()
+
+
+def _import_gemini_db_history() -> None:
+    """Импортирует историю из data/ai_router_stats.db (gemini_ai.py) в локальную БД.
+    
+    Таблица provider_stats → наша model_stats / requests.
+    Таблица response_ratings → наша model_stats (рейтинги).
+    Запускается один раз при старте; повторный импорт не дублирует данные.
+    """
+    source_db: Path | None = None
+    for candidate in _GEMINI_DB_CANDIDATES:
+        if candidate.exists():
+            source_db = candidate
+            break
+    
+    if source_db is None:
+        return
+    
+    try:
+        src = sqlite3.connect(str(source_db))
+        src.row_factory = sqlite3.Row
+        dst = sqlite3.connect(str(TELEMETRY_DB_PATH))
+        
+        # Проверяем, была ли уже выполнена импортировка
+        dst_cur = dst.cursor()
+        dst_cur.execute("SELECT COUNT(*) FROM model_stats")
+        already = dst_cur.fetchone()[0]
+        if already > 0:
+            src.close()
+            dst.close()
+            return
+        
+        src_cur = src.cursor()
+        
+        # Импортируем из provider_stats → model_stats + requests
+        try:
+            src_cur.execute("""
+                SELECT provider, model,
+                       COUNT(*) as total,
+                       SUM(success) as successes,
+                       SUM(latency_ms) as total_latency,
+                       SUM(cost_cents) as total_cost
+                FROM provider_stats
+                GROUP BY provider, model
+            """)
+            rows = src_cur.fetchall()
+        except Exception:
+            rows = []
+        
+        ts_now = time.strftime("%Y-%m-%d %H:%M:%S")
+        for row in rows:
+            model = row["model"]
+            if _is_auto_alias(model):
+                continue
+            dst_cur.execute("""
+                INSERT INTO model_stats
+                    (model, total_requests, successes, total_latency_ms, total_cost_usd,
+                     sum_ratings, count_ratings, last_updated)
+                VALUES (?, ?, ?, ?, ?, 0, 0, ?)
+                ON CONFLICT(model) DO UPDATE SET
+                    total_requests = total_requests + ?,
+                    successes = successes + ?,
+                    total_latency_ms = total_latency_ms + ?,
+                    total_cost_usd = total_cost_usd + ?,
+                    last_updated = ?
+            """, (
+                model,
+                int(row["total"] or 0),
+                int(row["successes"] or 0),
+                int(row["total_latency"] or 0),
+                float(row["total_cost"] or 0) / 100.0,  # центы → доллары
+                ts_now,
+                # ON CONFLICT values:
+                int(row["total"] or 0),
+                int(row["successes"] or 0),
+                int(row["total_latency"] or 0),
+                float(row["total_cost"] or 0) / 100.0,
+                ts_now,
+            ))
+        
+        # Импортируем оценки из response_ratings → model_stats
+        try:
+            src_cur.execute("""
+                SELECT model,
+                       COUNT(*) as cnt,
+                       SUM(rating) as sum_r
+                FROM response_ratings
+                GROUP BY model
+            """)
+            rating_rows = src_cur.fetchall()
+        except Exception:
+            rating_rows = []
+        
+        for row in rating_rows:
+            model = row["model"]
+            if _is_auto_alias(model):
+                continue
+            dst_cur.execute("""
+                INSERT INTO model_stats
+                    (model, total_requests, successes, total_latency_ms, total_cost_usd,
+                     sum_ratings, count_ratings, last_updated)
+                VALUES (?, 0, 0, 0, 0, ?, ?, ?)
+                ON CONFLICT(model) DO UPDATE SET
+                    sum_ratings = sum_ratings + ?,
+                    count_ratings = count_ratings + ?,
+                    last_updated = ?
+            """, (
+                model,
+                int(row["sum_r"] or 0),
+                int(row["cnt"] or 0),
+                ts_now,
+                int(row["sum_r"] or 0),
+                int(row["cnt"] or 0),
+                ts_now,
+            ))
+        
+        # Импортируем последние 200 запросов из provider_stats → requests
+        try:
+            src_cur.execute("""
+                SELECT provider, model,
+                       datetime(timestamp, 'unixepoch') as ts,
+                       success, latency_ms, error_code,
+                       cost_cents
+                FROM provider_stats
+                ORDER BY timestamp DESC
+                LIMIT 200
+            """)
+            req_rows = src_cur.fetchall()
+        except Exception:
+            req_rows = []
+        
+        for row in req_rows:
+            model = row["model"]
+            if _is_auto_alias(model):
+                continue
+            dst_cur.execute("""
+                INSERT INTO requests
+                    (ts, model, status, latency_ms, cost_usd, rating, error_type)
+                VALUES (?, ?, ?, ?, ?, NULL, ?)
+            """, (
+                row["ts"] or ts_now,
+                model,
+                "success" if row["success"] else "error",
+                int(row["latency_ms"] or 0),
+                float(row["cost_cents"] or 0) / 100.0,
+                str(row["error_code"]) if row["error_code"] else None,
+            ))
+        
+        dst.commit()
+        src.close()
+        dst.close()
+        print(f"[telemetry] Импортирована история из {source_db}")
+    except Exception as e:
+        print(f"[telemetry] Ошибка импорта из gemini DB: {e}")
 
 
 def save_request_to_db(
@@ -152,19 +333,19 @@ def save_request_to_db(
     output_tokens: int | None = None,
 ) -> None:
     """Сохраняет запрос в SQLite базу."""
+    if _is_auto_alias(model):
+        return
     try:
         conn = sqlite3.connect(TELEMETRY_DB_PATH)
         cursor = conn.cursor()
         
         ts = time.strftime("%Y-%m-%d %H:%M:%S")
         
-        # Сохраняем запрос
         cursor.execute("""
-            INSERT INTO persistent_request_log (ts, model, status, latency_ms, cost_usd, rating, error_type, input_tokens, output_tokens)
+            INSERT INTO requests (ts, model, status, latency_ms, cost_usd, rating, error_type, input_tokens, output_tokens)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (ts, model, status, latency_ms, cost_usd, rating, error_type, input_tokens, output_tokens))
         
-        # Обновляем агрегированную статистику
         cursor.execute("""
             INSERT INTO model_stats (model, total_requests, successes, total_latency_ms, total_cost_usd, sum_ratings, count_ratings, last_updated)
             VALUES (?, 1, ?, ?, ?, ?, 1, ?)
@@ -183,7 +364,6 @@ def save_request_to_db(
             cost_usd or 0,
             rating or 0,
             ts,
-            # Для UPDATE
             1 if status == "success" else 0,
             latency_ms or 0,
             cost_usd or 0,
@@ -212,6 +392,8 @@ def load_model_stats_from_db() -> dict[str, dict[str, Any]]:
         
         for row in cursor.fetchall():
             model, total, successes, total_latency, total_cost, sum_ratings, count_ratings = row
+            if _is_auto_alias(model):
+                continue
             result[model] = {
                 "total": total,
                 "successes": successes,
@@ -243,6 +425,8 @@ def load_recent_requests_from_db(limit: int = 50) -> list[dict[str, Any]]:
         
         for row in cursor.fetchall():
             ts, model, status, latency_ms, cost_usd, rating, error_type = row
+            if _is_auto_alias(model):
+                continue
             result.append({
                 "ts": ts,
                 "model": model,
@@ -283,26 +467,22 @@ def load_telemetry_json() -> dict[str, Any]:
 
 def merge_all_telemetry() -> dict[str, Any]:
     """Объединяет телеметрию из JSON, SQLite и оперативной памяти."""
-    # Загружаем из JSON
     json_data = load_telemetry_json()
-    
-    # Загружаем из SQLite
     db_stats = load_model_stats_from_db()
     db_requests = load_recent_requests_from_db()
     
-    # Объединяем модели
     models: dict[str, Any] = {}
     
-    # Из JSON
     for model, stats in json_data.get("models", {}).items():
-        models[model] = stats.copy()
+        if not _is_auto_alias(model):
+            models[model] = stats.copy()
     
-    # Из SQLite (имеет приоритет)
     for model, stats in db_stats.items():
+        if _is_auto_alias(model):
+            continue
         if model not in models:
             models[model] = stats
         else:
-            # Объединяем данные
             existing = models[model]
             existing.setdefault("ratings", [])
             existing.setdefault("latencies_ms", [])
@@ -310,28 +490,89 @@ def merge_all_telemetry() -> dict[str, Any]:
             existing["total"] = max(existing.get("total", 0), stats.get("total", 0))
             existing["successes"] = max(existing.get("successes", 0), stats.get("successes", 0))
     
-    # Объединяем запросы (берём из обоих источников, удаляем дубликаты)
     requests = json_data.get("requests", []) + db_requests
     
     return {
         "router_mode": json_data.get("router_mode", "auto"),
         "models": models,
-        "requests": requests[-100:],  # Последние 100
+        "requests": requests[-100:],
         "updated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
 
 
-# Инициализируем БД при старте
+# Инициализируем БД и импортируем историю при старте
 init_telemetry_db()
+_import_gemini_db_history()
+
+
+# === ЗАГРУЗКА ЖИВЫХ МОДЕЛЕЙ ИЗ ANYMODEL API (кэш 10 мин) ===
+async def _fetch_anymodel_live_models_async() -> dict[str, dict[str, Any]]:
+    """Загружает список моделей из GET https://anymodel.org/v1/models."""
+    global _ANYMODEL_LIVE_CACHE, _ANYMODEL_LIVE_CACHE_TIME
+    
+    now = time.time()
+    if (_ANYMODEL_LIVE_CACHE is not None and
+            now - _ANYMODEL_LIVE_CACHE_TIME < ANYMODEL_CACHE_TTL):
+        return _ANYMODEL_LIVE_CACHE
+    
+    api_key = os.environ.get("ANYMODEL_API_KEY", "")
+    if not api_key:
+        return _ANYMODEL_LIVE_CACHE or {}
+    
+    try:
+        async with ClientSession() as session:
+            async with session.get(
+                f"{ANYMODEL_BASE_URL}/models",
+                headers={"Authorization": f"Bearer {api_key}"},
+                timeout=10,
+            ) as resp:
+                if resp.status != 200:
+                    return _ANYMODEL_LIVE_CACHE or {}
+                data = await resp.json()
+    except Exception as e:
+        print(f"[anymodel] Не удалось загрузить список моделей: {e}")
+        return _ANYMODEL_LIVE_CACHE or {}
+    
+    result: dict[str, dict[str, Any]] = {}
+    items = data if isinstance(data, list) else data.get("data", [])
+    
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        model_id = str(item.get("id") or "").strip()
+        if not model_id or _is_auto_alias(model_id):
+            continue
+        
+        # Определяем платность
+        pricing = item.get("pricing", {})
+        is_free = False
+        if isinstance(pricing, dict):
+            prompt_price = float(pricing.get("prompt", 1) or 1)
+            is_free = prompt_price == 0.0
+        # Также проверяем по известным бесплатным паттернам
+        if any(model_id.startswith(p) or model_id == p for p in _FREE_MODEL_PATTERNS):
+            is_free = True
+        
+        result[model_id] = {
+            "name": str(item.get("name") or model_id),
+            "provider": "anymodel",
+            "provider_display": "AnyModel",
+            "model_id": model_id,
+            "is_free": is_free,
+            "context_length": item.get("context_length"),
+            "source": "anymodel_api",
+        }
+    
+    if result:
+        _ANYMODEL_LIVE_CACHE = result
+        _ANYMODEL_LIVE_CACHE_TIME = now
+    
+    return result
 
 
 # === ЗАГРУЗКА МОДЕЛЕЙ ИЗ OPENCODE.JSON ===
 def load_all_models_from_opencode() -> dict[str, dict[str, Any]]:
-    """Загружает ВСЕ модели из opencode.json со всеми провайдерами.
-    
-    Returns:
-        Словарь {full_model_id: {name, provider, ...}}
-    """
+    """Загружает ВСЕ модели из opencode.json, исключая */auto алиасы."""
     models: dict[str, dict[str, Any]] = {}
     
     if OPENCODE_CONFIG_PATH.exists():
@@ -354,11 +595,17 @@ def load_all_models_from_opencode() -> dict[str, dict[str, Any]]:
                     else:
                         full_id = f"{provider_name}/{model_id}"
                     
+                    # Исключаем monster/auto и любые */auto алиасы
+                    if _is_auto_alias(full_id):
+                        continue
+                    
                     models[full_id] = {
                         "name": model_config.get("name", model_id) if isinstance(model_config, dict) else str(model_config),
                         "provider": provider_name,
                         "provider_display": provider_display_name,
                         "model_id": model_id,
+                        "is_free": full_id in _FREE_MODEL_PATTERNS,
+                        "source": "opencode",
                     }
         except Exception as e:
             print(f"[config] Error loading opencode.json: {e}")
@@ -367,15 +614,13 @@ def load_all_models_from_opencode() -> dict[str, dict[str, Any]]:
 
 
 def get_model_cascade_list() -> list[str]:
-    """Возвращает список всех моделей для каскада."""
-    all_opencode_models = load_all_models_from_opencode()
+    """Возвращает список всех моделей для каскада (без auto-алиасов)."""
+    all_models = load_all_models_from_opencode()
     
-    # Базовый каскад всегда в начале
     cascade = MODEL_CASCADE.copy()
     
-    # Добавляем остальные модели
-    for model_id in all_opencode_models.keys():
-        if model_id not in cascade and not model_id.startswith("monster/"):
+    for model_id in all_models.keys():
+        if model_id not in cascade and not _is_auto_alias(model_id):
             cascade.append(model_id)
     
     return cascade
@@ -389,29 +634,92 @@ def get_router_mode() -> str:
 
 # Загружаем модели при старте
 _all_models_cache: dict[str, dict[str, Any]] | None = None
+_all_models_cache_time: float = 0.0
+_ALL_MODELS_CACHE_TTL = 600  # 10 минут
 
-
-def _load_107_catalog_models() -> dict[str, dict[str, Any]]:
-    res: dict[str, dict[str, Any]] = {}
-    for cand in [Path(r"C:\WORK\01_PROJECTS\KOSMODROM\02_MONSTER_LAB\anymodel_ids.txt"), Path(__file__).parent / "anymodel_ids.txt"]:
-        if cand.exists():
-            for line in cand.read_text(encoding="utf-8-sig").splitlines():
-                mid = line.strip()
-                if mid and "monster" not in mid.lower() and not mid.lower().endswith("/auto"):
-                    prov = mid.split("/")[0] if "/" in mid else "AnyModel"; res[mid] = {"name": mid, "provider": prov, "provider_display": prov.capitalize(), "model_id": mid}
-    return res
 
 def get_all_models() -> dict[str, dict[str, Any]]:
-    """?????????? ?????? ??????? ?? 107+ ???????? ??????? ??? monster/auto."""
-    global _all_models_cache
-    if _all_models_cache is None:
-        models = _load_107_catalog_models()
-        for k, v in load_all_models_from_opencode().items():
-            if "monster" not in k.lower() and not k.lower().endswith("/auto"):
-                models.setdefault(k, v)
-        _all_models_cache = models
+    """Кешированный доступ к объединённому каталогу моделей.
+    
+    Объединяет:
+    1. opencode.json (все провайдеры)
+    2. живой список AnyModel API (если кэш свежий)
+    Исключает все */auto алиасы.
+    """
+    global _all_models_cache, _all_models_cache_time
+    now = time.time()
+    if _all_models_cache is not None and now - _all_models_cache_time < _ALL_MODELS_CACHE_TTL:
+        return _all_models_cache
+    
+    base = load_all_models_from_opencode()
+    
+    # Добавляем живые модели из кэша AnyModel (если уже загружен)
+    if _ANYMODEL_LIVE_CACHE:
+        for model_id, info in _ANYMODEL_LIVE_CACHE.items():
+            if _is_auto_alias(model_id):
+                continue
+            if model_id not in base:
+                base[model_id] = info
+            else:
+                # Обогащаем существующую запись данными из API
+                existing = base[model_id]
+                if "is_free" not in existing:
+                    existing["is_free"] = info.get("is_free", False)
+                if "context_length" not in existing:
+                    existing["context_length"] = info.get("context_length")
+    
+    _all_models_cache = base
+    _all_models_cache_time = now
     return _all_models_cache
 
+
+def invalidate_models_cache() -> None:
+    """Сбрасывает кэш каталога моделей."""
+    global _all_models_cache, _all_models_cache_time
+    _all_models_cache = None
+    _all_models_cache_time = 0.0
+
+
+# === STATE ===
+@dataclass
+class ProviderState:
+    """Состояние провайдера/ключа."""
+    banned_at: float | None = None
+    ban_duration: int = KEY_BAN_DURATION
+    
+    def is_banned(self) -> bool:
+        if self.banned_at is None:
+            return False
+        return time.time() - self.banned_at < self.ban_duration
+    
+    def ban(self) -> None:
+        self.banned_at = time.time()
+    
+    def reset(self) -> None:
+        self.banned_at = None
+
+
+@dataclass
+class BridgeState:
+    """Глобальное состояние шлюза."""
+    providers: dict[str, ProviderState] = field(default_factory=dict)
+    stats: dict[str, Any] = field(default_factory=lambda: {
+        "total_requests": 0,
+        "cascade_fallbacks": 0,
+        "context_trims": 0,
+        "key_bans": 0,
+    })
+    
+    def get_provider(self, name: str) -> ProviderState:
+        if name not in self.providers:
+            self.providers[name] = ProviderState()
+        return self.providers[name]
+
+
+state = BridgeState()
+
+
+# === HELPER FUNCTIONS ===
 def trim_messages(messages: list[dict]) -> list[dict]:
     """Обрезает середину messages, сохраняя system и последние N сообщений."""
     if len(messages) <= CONTEXT_KEEP_LAST + 1:
@@ -508,7 +816,6 @@ def rank_models_by_monster_rating(
     telemetry_path: Path | None = None,
 ) -> list[str]:
     """Сортирует модели по рейтингу Монстра (1-10★) и метрикам надёжности."""
-    # Если передан путь, используем его, иначе объединённую телеметрию
     if telemetry_path is not None:
         models_stats = _safe_load_telemetry(telemetry_path).get("models", {})
     else:
@@ -518,6 +825,8 @@ def rank_models_by_monster_rating(
     scored: list[tuple[str, float]] = []
     
     for model in candidates:
+        if _is_auto_alias(model):
+            continue
         score = _compute_model_score(model, models_stats)
         scored.append((model, score))
     
@@ -587,11 +896,15 @@ th,td{padding:.5rem;text-align:left;border-bottom:1px solid #30363d}
 .status{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-size:.8rem}
 .online{background:#238636;color:#fff}.offline{background:#da3633;color:#fff}
 .banned{background:#6e7681;color:#fff}
-button{background:#238636;color:#fff;border:none;padding:.4rem .8rem;border-radius:4px;cursor:pointer}
+button{background:#238636;color:#fff;border:none;padding:.4rem .8rem;border-radius:4px;cursor:pointer;margin-right:.4rem}
+button.active{background:#1f6feb}
 code{background:#30363d;padding:.1rem .3rem;border-radius:3px;font-size:.9rem}
 .model-tag{font-size:0.75rem;padding:0.15rem 0.4rem;border-radius:3px;background:#30363d;margin-left:0.3rem}
-.search-box{width:100%;padding:0.5rem;margin-bottom:1rem;background:#0d1116;border:1px solid #30363d;color:#e6edf3;border-radius:4px}
+.search-box{width:calc(100% - 1rem);padding:0.5rem;margin-bottom:.5rem;background:#0d1116;border:1px solid #30363d;color:#e6edf3;border-radius:4px}
 .rating-9{color:#3fb950}.rating-8{color:#a5d6ff}.rating-7{color:#ffa657}.rating-low{color:#f85149}
+.free-badge{font-size:.7rem;padding:.1rem .3rem;border-radius:3px;background:#1f6feb;color:#fff;margin-left:.3rem}
+.paid-badge{font-size:.7rem;padding:.1rem .3rem;border-radius:3px;background:#8957e5;color:#fff;margin-left:.3rem}
+.filters{display:flex;gap:.5rem;margin-bottom:.75rem;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -611,6 +924,11 @@ code{background:#30363d;padding:.1rem .3rem;border-radius:3px;font-size:.9rem}
 <div class="card">
   <h3>🤖 Каталог моделей <span id="model_count" class="model-tag">0</span></h3>
   <input type="text" class="search-box" id="model_search" placeholder="Поиск модели..." oninput="filterModels()">
+  <div class="filters">
+    <button id="filter_all" class="active" onclick="setFilter('all')">Все</button>
+    <button id="filter_free" onclick="setFilter('free')">🆓 Бесплатные</button>
+    <button id="filter_paid" onclick="setFilter('paid')">💰 Платные AnyModel</button>
+  </div>
   <div id="models"></div>
 </div>
 <div class="card">
@@ -622,23 +940,47 @@ code{background:#30363d;padding:.1rem .3rem;border-radius:3px;font-size:.9rem}
   <div id="providers"></div>
 </div>
 <script>
-let allModels = [];
+let allModels = {};
+let currentFilter = 'all';
 let timer = null;
 
 async function refresh() {
   try {
     const r = await fetch('/api/stats');
     const data = await r.json();
+    document.getElementById('status').textContent = 'Активен';
+    document.getElementById('status').className = 'status online';
     document.getElementById('router_mode').textContent = data.router_mode || 'auto';
     renderStats(data);
     renderProviders(data.providers || {});
     allModels = data.all_models || {};
-    renderModels(allModels);
+    applyFilter();
     renderRequests(data.recent_requests || []);
   } catch (e) {
     document.getElementById('status').textContent = 'Ошибка';
     document.getElementById('status').className = 'status offline';
   }
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+  document.getElementById('filter_' + f).classList.add('active');
+  applyFilter();
+}
+
+function applyFilter() {
+  const search = (document.getElementById('model_search').value || '').toLowerCase();
+  const filtered = {};
+  for (const [id, info] of Object.entries(allModels)) {
+    // Текстовый фильтр
+    if (search && !id.toLowerCase().includes(search) && !(info.name || '').toLowerCase().includes(search)) continue;
+    // Фильтр по типу
+    if (currentFilter === 'free' && !info.is_free) continue;
+    if (currentFilter === 'paid' && (info.provider !== 'anymodel' || info.is_free)) continue;
+    filtered[id] = info;
+  }
+  renderModels(filtered);
 }
 
 function renderStats(data) {
@@ -653,21 +995,20 @@ function renderStats(data) {
   `;
 }
 
-function filterModels() {
-  const search = document.getElementById('model_search').value.toLowerCase();
-  const filtered = {};
-  for (const [id, info] of Object.entries(allModels)) {
-    if (id.toLowerCase().includes(search) || (info.name || '').toLowerCase().includes(search)) {
-      filtered[id] = info;
-    }
-  }
-  renderModels(filtered);
-}
+function filterModels() { applyFilter(); }
 
 function renderModels(models) {
   const el = document.getElementById('models');
   const countEl = document.getElementById('model_count');
-  const entries = Object.entries(models);
+
+  // Сортируем: сначала по avg_rating desc, затем по total_requests desc
+  const entries = Object.entries(models).sort((a, b) => {
+    const ra = a[1].avg_rating || 0;
+    const rb = b[1].avg_rating || 0;
+    if (rb !== ra) return rb - ra;
+    return (b[1].total_requests || 0) - (a[1].total_requests || 0);
+  });
+
   countEl.textContent = entries.length;
   
   if (!entries.length) {
@@ -675,19 +1016,21 @@ function renderModels(models) {
     return;
   }
   
-  let html = '<table><tr><th>Провайдер</th><th>Модель</th><th>★ Рейтинг</th><th>Успех %</th><th>Запросов</th></tr>';
+  let html = '<table><tr><th>#</th><th>Провайдер</th><th>Модель</th><th>★ Рейтинг</th><th>Успех %</th><th>Запросов</th></tr>';
   
-  for (const [id, info] of entries) {
+  entries.forEach(([id, info], idx) => {
     const rating = info.avg_rating;
     const ratingClass = rating >= 9 ? 'rating-9' : rating >= 8 ? 'rating-8' : rating >= 7 ? 'rating-7' : rating ? 'rating-low' : '';
+    const freeBadge = info.is_free ? '<span class="free-badge">FREE</span>' : (info.provider === 'anymodel' ? '<span class="paid-badge">PAID</span>' : '');
     html += `<tr>
+      <td style="color:#8b949e">${idx + 1}</td>
       <td><code>${info.provider_display || info.provider || '—'}</code></td>
-      <td><code>${id}</code><br><small style="color:#8b949e">${info.name || ''}</small></td>
+      <td><code>${id}</code>${freeBadge}<br><small style="color:#8b949e">${info.name || ''}</small></td>
       <td class="${ratingClass}">${rating ? rating.toFixed(1) + '★' : '—'}</td>
-      <td>${info.success_rate ? info.success_rate.toFixed(1) + '%' : '—'}</td>
+      <td>${info.success_rate != null ? info.success_rate.toFixed(1) + '%' : '—'}</td>
       <td>${info.total_requests || 0}</td>
     </tr>`;
-  }
+  });
   html += '</table>';
   el.innerHTML = html;
 }
@@ -761,69 +1104,62 @@ async def handle_ui(request: web.Request) -> web.Response:
     )
 
 
-
-def _get_numbered_history(limit: int = 100) -> list[dict]:
-    if not TELEMETRY_DB_PATH.exists():
-        return []
-    try:
-        con = sqlite3.connect(TELEMETRY_DB_PATH)
-        rows = con.execute("SELECT * FROM persistent_request_log ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
-        con.close()
-        out = []
-        for r in rows:
-            num = r[0]
-            ts = str(r[1] or "")
-            raw_m = str(r[2] or "unknown")
-            st_val = str(r[3] or "ok")
-            lat = int(r[4] or 0) if len(r) > 4 and isinstance(r[4], (int, float)) else (int(r[5] or 0) if len(r) > 5 and isinstance(r[5], (int, float)) else 0)
-            out.append({
-                "num": num,
-                "id": f"#{num}",
-                "timestamp": ts,
-                "model": f"#{num} ? {raw_m}",
-                "raw_model": raw_m,
-                "provider": raw_m.split("/")[0] if "/" in raw_m else "AnyModel",
-                "status": "ok" if st_val in ("ok", "success") else st_val,
-                "latency_ms": lat,
-                "cost_usd": 0.0,
-            })
-        return out
-    except Exception:
-        return []
-
-
 async def handle_stats(request: web.Request) -> web.Response:
+    """Возвращает полную статистику шлюза с историей запросов."""
+    providers_status = {}
+    for name, prov in state.providers.items():
+        providers_status[name] = {
+            "banned": prov.is_banned(),
+            "banned_at": prov.banned_at,
+        }
+    
     router_mode = get_router_mode()
+    
+    # Инициируем фоновое обновление кэша живых моделей (не блокируем ответ)
+    asyncio.ensure_future(_fetch_anymodel_live_models_async()).add_done_callback(
+        lambda fut: invalidate_models_cache() if not fut.exception() and fut.result() else None
+    )
+    
+    # Получаем все модели с метриками
     all_models = get_all_models()
     merged_telemetry = merge_all_telemetry()
     model_stats = merged_telemetry.get("models", {})
-    models_with_stats = {}
+    
+    # Обогащаем модели статистикой, исключаем auto-алиасы
+    models_with_stats: dict[str, Any] = {}
     for model_id, model_info in all_models.items():
-        if "monster" in model_id.lower() or model_id.lower().endswith("/auto"):
+        if _is_auto_alias(model_id):
             continue
-        st = model_stats.get(model_id, {})
-        reqs = int(st.get("requests", 0) or 0)
-        succ = int(st.get("successes", 0) or 0)
+        stats = model_stats.get(model_id, {})
+        total = stats.get("total", 0)
+        successes = stats.get("successes", 0)
+        ratings = stats.get("ratings", [])
+        latencies = stats.get("latencies_ms", [])
+        costs = stats.get("costs_usd", [])
+        
         models_with_stats[model_id] = {
-            "name": model_info.get("name", model_id),
-            "provider": model_info.get("provider", "AnyModel"),
-            "rating": round(float(st.get("avg_rating", 8.2) or 8.2), 1),
-            "success_rate": round((succ / reqs * 100.0), 1) if reqs else 100.0,
-            "requests": reqs,
-            "avg_latency_ms": int(st.get("avg_latency_ms", 0) or 0),
-            "cost_usd": round(float(st.get("cost_usd", 0.0) or 0.0), 4),
+            **model_info,
+            "total_requests": total,
+            "success_rate": (successes / total * 100) if total > 0 else None,
+            "avg_rating": (sum(ratings) / len(ratings)) if ratings else None,
+            "avg_latency_ms": (sum(latencies) / len(latencies)) if latencies else None,
+            "total_cost_usd": sum(costs) if costs else 0,
         }
-    sorted_models = dict(sorted(models_with_stats.items(), key=lambda kv: (-kv[1]["requests"], -kv[1]["rating"], kv[0])))
+    
+    # Последние запросы
+    recent_requests = merged_telemetry.get("requests", [])
+    
     return web.json_response({
-        "status": "ok",
+        "status": "active",
         "router_mode": router_mode,
-        "total_requests": sum(v["requests"] for v in sorted_models.values()),
-        "cascade_fallbacks": 0,
-        "context_trims": 0,
-        "banned_keys": 0,
-        "all_models": sorted_models,
-        "recent_requests": _get_numbered_history(100),
-        "providers": {},
+        "total_requests": state.stats["total_requests"],
+        "cascade_fallbacks": state.stats["cascade_fallbacks"],
+        "context_trims": state.stats["context_trims"],
+        "key_bans": state.stats["key_bans"],
+        "providers": providers_status,
+        "model_cascade": [m for m in get_model_cascade_list() if not _is_auto_alias(m)],
+        "all_models": models_with_stats,
+        "recent_requests": recent_requests,
     })
 
 
@@ -854,7 +1190,7 @@ async def proxy_chat_completion(
     payload = {
         "model": model,
         "messages": messages,
-        "stream": False,
+        "stream": stream,
         **extra,
     }
     
@@ -866,10 +1202,9 @@ async def proxy_chat_completion(
             
             if resp.status == 200:
                 if stream:
-                    return await resp.json(), None
+                    return resp, None
                 else:
                     data = await resp.json()
-                    # Сохраняем успешный запрос
                     usage = data.get("usage", {})
                     save_request_to_db(
                         model=model,
@@ -928,29 +1263,6 @@ def _get_next_ranked_model(ranked_models: list[str], tried: set[str]) -> str | N
     return None
 
 
-class _BridgeState:
-    def __init__(self):
-        self.stats = {"total_requests": 0, "cascade_fallbacks": 0, "context_trims": 0}
-        self.providers = {}
-    def get_provider(self, name):
-        class _P:
-            banned_at = None
-            def is_banned(self): return False
-            def ban(self): pass
-        return self.providers.setdefault(name, _P())
-if "state" not in globals():
-    state = _BridgeState()
-def _append_persistent_request(model: str, status: str, latency_ms: int, cost_usd: float = 0.0, preview: str = ""):
-    try:
-        from datetime import datetime
-        TELEMETRY_DB_PATH.parent.mkdir(exist_ok=True)
-        con = sqlite3.connect(TELEMETRY_DB_PATH)
-        con.execute("CREATE TABLE IF NOT EXISTS persistent_request_log (id INTEGER PRIMARY KEY AUTOINCREMENT, timestamp TEXT, model TEXT, provider TEXT, status TEXT, latency_ms INTEGER DEFAULT 0, cost_usd REAL DEFAULT 0.0, prompt_preview TEXT DEFAULT '')")
-        con.execute("INSERT INTO persistent_request_log (timestamp, model, provider, status, latency_ms, cost_usd, prompt_preview) VALUES (?, ?, ?, ?, ?, ?, ?)", (datetime.now().strftime("%Y-%m-%d %H:%M:%S"), model, model.split("/")[0] if "/" in model else "AnyModel", status, int(latency_ms), float(cost_usd), preview[:120]))
-        con.commit()
-        con.close()
-    except Exception:
-        pass
 
 def _read_opencode_key() -> str:
     try:
@@ -977,20 +1289,20 @@ async def handle_chat_completions(request: web.Request) -> web.Response:
     
     api_key = request.headers.get("Authorization", "").replace("Bearer ", "").strip()
     if not api_key or api_key == "monster-local" or not api_key.startswith("sk-"):
-        api_key = (os.environ.get("ANYMODEL_API_KEY") or _read_opencode_key())
+        api_key = os.environ.get("ANYMODEL_API_KEY") or _read_opencode_key()
     if not api_key:
-        api_key = (os.environ.get("ANYMODEL_API_KEY") or (os.environ.get("ANYMODEL_API_KEY") or _read_opencode_key())) or (os.environ.get("ANYMODEL_API_KEY") or _read_opencode_key())
+        api_key = os.environ.get("ANYMODEL_API_KEY", "")
     
     if not api_key:
         return web.json_response({"error": "No API key provided"}, status=401)
     
-    (state.stats if "state" in globals() else {})["total_requests"] += 1
+    state.stats["total_requests"] += 1
     
-    # Динамическая сортировка моделей по рейтингу
-    cascade = get_model_cascade_list()
+    # Динамическая сортировка моделей по рейтингу (без auto-алиасов)
+    cascade = [m for m in get_model_cascade_list() if not _is_auto_alias(m)]
     ranked_models = rank_models_by_monster_rating(cascade)
     
-    if requested_model not in ("auto", "monster/auto", "monster") and requested_model not in ranked_models:
+    if requested_model not in ranked_models and not _is_auto_alias(requested_model):
         ranked_models = [requested_model] + ranked_models
     elif requested_model in ranked_models:
         provider = state.get_provider(requested_model)
@@ -998,7 +1310,7 @@ async def handle_chat_completions(request: web.Request) -> web.Response:
             ranked_models.remove(requested_model)
             ranked_models = [requested_model] + ranked_models
     
-    current_model = ranked_models[0]
+    current_model = ranked_models[0] if ranked_models else get_model_cascade_list()[0]
     tried_models: set[str] = set()
     current_messages = messages.copy()
     trim_attempted = False
@@ -1031,23 +1343,20 @@ async def handle_chat_completions(request: web.Request) -> web.Response:
             
             if error is None:
                 if stream:
-                    _append_persistent_request(current_model, "ok", 0, 0.0, str(messages[-1].get("content", "")) if messages else "")
-                    choice = (result.get("choices") or [{}])[0]
-                    msg = choice.get("message") or {"role": "assistant", "content": ""}
-                    chunk_payload = {
-                        "id": result.get("id", generate_chunk_id()),
-                        "object": "chat.completion.chunk",
-                        "created": result.get("created", int(time.time())),
-                        "model": current_model,
-                        "choices": [{"index": 0, "delta": msg, "finish_reason": choice.get("finish_reason") or "stop"}],
-                    }
-                    sse_text = "data: " + json.dumps(chunk_payload, ensure_ascii=False) + chr(10) + chr(10) + "data: [DONE]" + chr(10) + chr(10)
-                    return web.Response(text=sse_text, content_type="text/event-stream")
+                    response = web.StreamResponse(status=200)
+                    response.content_type = "text/event-stream"
+                    response.headers["Cache-Control"] = "no-cache"
+                    response.headers["Connection"] = "keep-alive"
+                    response.headers["X-Accel-Buffering"] = "no"
+                    await response.prepare(request)
+                    
+                    await stream_openai_sse(response, result, current_model)
+                    return response
                 else:
-                    _append_persistent_request(current_model, "ok", 0, 0.0, str(messages[-1].get("content", "")) if messages else ""); return web.json_response(result)
+                    return web.json_response(result)
             
             if error == "RATE_LIMIT":
-                (state.stats if "state" in globals() else {})["cascade_fallbacks"] += 1
+                state.stats["cascade_fallbacks"] += 1
                 next_model = _get_next_ranked_model(ranked_models, tried_models)
                 if next_model:
                     current_model = next_model
@@ -1065,14 +1374,14 @@ async def handle_chat_completions(request: web.Request) -> web.Response:
                         status=413,
                     )
                 
-                (state.stats if "state" in globals() else {})["context_trims"] += 1
+                state.stats["context_trims"] += 1
                 current_messages = trim_messages(current_messages)
                 trim_attempted = True
                 tried_models.discard(current_model)
                 continue
             
             if error == "UNAUTHORIZED":
-                (state.stats if "state" in globals() else {})["key_bans"] += 1
+                state.stats["key_bans"] += 1
                 provider.ban()
                 
                 next_model = _get_next_ranked_model(ranked_models, tried_models)
@@ -1086,7 +1395,7 @@ async def handle_chat_completions(request: web.Request) -> web.Response:
                     )
             
             status = result.get("status", 500) if isinstance(result, dict) else 500
-            _append_persistent_request(current_model, "ok" if status == 200 else f"err_{status}", 0, 0.0, str(messages[-1].get("content", "")) if messages else ""); return web.json_response(result, status=status)
+            return web.json_response(result, status=status)
     
     return web.json_response({"error": "Unexpected state"}, status=500)
 
