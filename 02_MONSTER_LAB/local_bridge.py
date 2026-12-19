@@ -843,6 +843,19 @@ async def stream_openai_sse(
 ) -> None:
     """Транслирует SSE поток в формате OpenAI."""
     chunk_id = generate_chunk_id()
+    if isinstance(upstream_resp, dict):
+        choice = (upstream_resp.get("choices") or [{}])[0]
+        msg = choice.get("message") or {"role": "assistant", "content": ""}
+        chunk_payload = {
+            "id": upstream_resp.get("id", chunk_id),
+            "object": "chat.completion.chunk",
+            "created": upstream_resp.get("created", int(time.time())),
+            "model": model,
+            "choices": [{"index": 0, "delta": msg, "finish_reason": choice.get("finish_reason") or "stop"}],
+        }
+        await response.write(("data: " + json.dumps(chunk_payload, ensure_ascii=False) + chr(10) + chr(10)).encode("utf-8"))
+        await response.write(("data: [DONE]" + chr(10) + chr(10)).encode("utf-8"))
+        return
     buffer = b""
     
     async for chunk in upstream_resp.content:
@@ -1104,6 +1117,17 @@ async def handle_ui(request: web.Request) -> web.Response:
     )
 
 
+
+def _offline_ids_catalog() -> dict:
+    res = {}
+    for cand in [Path(__file__).resolve().parent / "anymodel_ids.txt", Path("02_MONSTER_LAB/anymodel_ids.txt"), Path("projects/tg_control/02_MONSTER_LAB/anymodel_ids.txt")]:
+        if cand.exists():
+            for line in cand.read_text(encoding="utf-8-sig").splitlines():
+                mid = line.strip()
+                if mid and "monster" not in mid.lower() and not mid.lower().endswith("/auto"):
+                    res[mid] = {"name": mid, "provider": mid.split("/")[0] if "/" in mid else "AnyModel"}
+    return res
+
 async def handle_stats(request: web.Request) -> web.Response:
     """Возвращает полную статистику шлюза с историей запросов."""
     providers_status = {}
@@ -1121,7 +1145,7 @@ async def handle_stats(request: web.Request) -> web.Response:
     )
     
     # Получаем все модели с метриками
-    all_models = get_all_models()
+    all_models = {**_offline_ids_catalog(), **get_all_models()}
     merged_telemetry = merge_all_telemetry()
     model_stats = merged_telemetry.get("models", {})
     
