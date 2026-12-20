@@ -50,7 +50,7 @@ def test_06_vps_guard_restarts_down_container(tmp_path, monkeypatch):
     Path(os.path.join(str(tmp_path), ".env")).write_text("DEPLOY_HOST=10.0.0.1\nDEPLOY_CONTAINER=tg_control\n", encoding="utf-8")
     lim = inq.ExterminatusLimiter()
     fake_resp = MagicMock(returncode=1, stdout="false", stderr="")
-    with patch.object(inq.subprosess, "run", return_value=fake_resp) as mock_run:
+    with patch.object(inq.subprocess, "run", return_value=fake_resp) as mock_run:
         v = inq.OrdoVektor()._sentinel_vps_guard(limiter=lim)
         assert v.purified and "Restarted tg_control on 10.0.0.1" in v.sanctified
         assert mock_run.call_count == 2
