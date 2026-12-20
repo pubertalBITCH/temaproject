@@ -10,5 +10,11 @@
     "port": 8045,
     "match": "local_bridge.py",
     "cmd": "pythonw.exe C:\\WORK\\01_PROJECTS\\KOSMODROM\\02_MONSTER_LAB\\local_bridge.py"
+  },
+  {
+    "name": "LORD_INQUISITOR",
+    "match": "inquisitor_daemon.py",
+    "cmd": "pythonw.exe C:\\WORK\\01_PROJECTS\\KOSMODROM\\03_INQUISITOR\\inquisitor_daemon.py",
+    "port": 8090
   }
 ]
