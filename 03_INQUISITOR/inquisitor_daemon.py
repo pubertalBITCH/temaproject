@@ -220,7 +220,7 @@ class OrdoVektor(BaseOrdo):
         if key_path:
             ssh_base += ['-i', key_path]
         target = f'{user}@{host}'
-        probe_cmd = f'docker inspect -f "{{{.State.Running}}}" {container} 2>/dev/null || echo MISSING'
+        probe_cmd = f'docker inspect -f "{{{{.State.Running}}}}" {container} 2>/dev/null || echo MISSING'
         proc = subprocess.run(ssh_base + [target, probe_cmd], capture_output=True, text=True, timeout=10)
         out = (proc.stdout or '').strip()
         if proc.returncode == 0 and out == 'true':
