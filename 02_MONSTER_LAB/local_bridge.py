@@ -31,39 +31,49 @@ from aiohttp import web, ClientSession, ClientResponseError
 
 # === ЗАГРУЗКА .ENV ===
 def load_env_files() -> None:
-    """Загружает переменные из .env файлов, если они не заданы в os.environ."""
+    """????????? ?????????? ?? .env ?????? ? fallback ?? opencode.json."""
     env_paths = [
         Path(__file__).parent.parent / ".env",
         Path(__file__).parent / ".env",
         Path.cwd() / ".env",
     ]
-    
     env_keys = ["ANYMODEL_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY"]
-    
     for env_path in env_paths:
         if not env_path.exists():
             continue
         try:
-            with open(env_path, encoding="utf-8") as f:
+            with open(env_path, encoding="utf-8-sig") as f:
                 for line in f:
                     line = line.strip()
-                    if not line or line.startswith("#"):
-                        continue
-                    if "=" not in line:
+                    if not line or line.startswith("#") or "=" not in line:
                         continue
                     key, _, value = line.partition("=")
                     key = key.strip()
                     value = value.strip().strip('"').strip("'")
-                    if key in env_keys and key not in os.environ:
+                    if key in env_keys and value and not os.environ.get(key):
                         os.environ[key] = value
         except Exception:
             pass
+
+    if not os.environ.get("ANYMODEL_API_KEY"):
+        for cfg_p in (
+            Path(__file__).parent.parent / "opencode.json",
+            Path.home() / ".config" / "opencode" / "opencode.json",
+        ):
+            if cfg_p.exists():
+                try:
+                    data = json.loads(cfg_p.read_text(encoding="utf-8-sig"))
+                    k = (data.get("provider", {}).get("anymodel", {}).get("options", {}).get("apiKey") or "").strip()
+                    if k and k.startswith("sk-"):
+                        os.environ["ANYMODEL_API_KEY"] = k
+                        break
+                except Exception:
+                    pass
 
 
 load_env_files()
 
 
-# === КОНФИГУРАЦИЯ ===
 BRIDGE_PORT = 8045
 ANYMODEL_BASE_URL = "https://anymodel.org/v1"
 

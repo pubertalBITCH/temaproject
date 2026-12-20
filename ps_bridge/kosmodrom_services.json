@@ -1,0 +1,14 @@
+[
+  {
+    "name": "ORBITA_4_5",
+    "port": 8765,
+    "match": "8765",
+    "cmd": "pythonw.exe C:\\WORK\\01_PROJECTS\\KOSMODROM\\ps_bridge\\ps_agent_bridge.py"
+  },
+  {
+    "name": "MONSTER_BRIDGE",
+    "port": 8045,
+    "match": "local_bridge.py",
+    "cmd": "pythonw.exe C:\\WORK\\01_PROJECTS\\KOSMODROM\\02_MONSTER_LAB\\local_bridge.py"
+  }
+]
