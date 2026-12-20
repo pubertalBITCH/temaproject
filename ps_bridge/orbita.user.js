@@ -10,13 +10,13 @@
     'use strict';
     const URL = 'http://' + '127.0.0.1' + ':8765';
     const TOK = '7edd38ebd87145babc1f743838632585';
-    const MAX = 15;
+    const MAX = 10;
     const BT = String.fromCharCode(96).repeat(3);
     let auto = false, askMode = false, busy = false, step = 0, done = new Set(), cand = '', ticks = 0;
     let st, dot, tBtn, shieldBtn, profSelect, miniDot, panelEl, miniEl;
     function log(m, c = '#9aa0a6') { if (st) { st.textContent = m; st.style.color = c; } }
     function snap() { document.querySelectorAll('code, pre').forEach(e => { const t = (e.innerText || '').trim(); if (t.startsWith('#PS_EXEC')) { const c = t.replace(/^#PS_EXEC\s*/i, '').trim(); if (c) done.add(c); } }); }
-    function toggleAuto() { auto = !auto; if (auto) { step = 0; snap(); tBtn.textContent = 'Авто: ВКЛ'; tBtn.style.background = '#137333'; log('Жду #PS_EXEC...', '#81c995'); } else { tBtn.textContent = 'Авто: ВЫКЛ'; tBtn.style.background = '#2d2e30'; log('Пауза'); } }
+    function toggleAuto() { auto = !auto; if (auto) { step = 0; snap(); tBtn.textContent = 'Авто: ВКЛ'; tBtn.style.background = '#137333'; log('Жду команду ИИ...', '#81c995'); } else { tBtn.textContent = 'Авто: ВЫКЛ'; tBtn.style.background = '#2d2e30'; log('Пауза'); } }
     function toggleMinimize() { if (!panelEl || !miniEl) return; const h = panelEl.style.display === 'none'; panelEl.style.display = h ? 'flex' : 'none'; miniEl.style.display = h ? 'none' : 'flex'; }
     /*orbita_clamp*/ window.addEventListener("resize",()=>{const e=document.getElementById("k-ps");if(e&&(e.offsetLeft>window.innerWidth-160||e.offsetTop>window.innerHeight-50)){e.style.left="auto";e.style.top="auto";e.style.right="14px";e.style.bottom="14px";}}); window.addEventListener('keydown', (e) => { if (e.code === 'F9' || e.key === 'F9') { e.preventDefault(); e.stopPropagation(); toggleMinimize(); } if (e.altKey && e.code === 'KeyQ') { e.preventDefault(); toggleMinimize(); } if (e.altKey && e.code === 'KeyA') { e.preventDefault(); toggleAuto(); } }, true);
     function askApproval(cmd) {
@@ -88,7 +88,7 @@
             ed.textContent = ''; document.execCommand('insertText', false, txt); ed.dispatchEvent(new Event('input', { bubbles: true }));
             ed.focus();
         }
-        if (sub) setTimeout(async () => { ed.focus(); await api('/submit', 'GET'); log('Шаг ' + step + ': отправлено', '#8ab4f8'); }, 600);
+        if (sub) setTimeout(async () => { ed.focus(); await api('/submit', 'GET'); log('Шаг ' + step + '/10: готово', '#8ab4f8'); }, 600);
     }
     function api(path, m = 'GET', body = null) {
         return new Promise(res => {
@@ -111,7 +111,7 @@
             log('Жду подтверждения...', '#fdd663');
             if (!(await askApproval(cmd))) { busy = false; send('[ORBITA 4.5 | Отклонено]\nПользователь запретил команду.', true); return; }
         }
-        log('Шаг ' + step + ': PS...', '#fdd663');
+        log('Шаг ' + step + '/10: выполняю...', '#fdd663');
         try {
             const r = await api('/exec', 'POST', { command: cmd });
             if (!r) { log('Сервер оффлайн!', '#f28b82'); return; }
@@ -133,10 +133,10 @@
         const now = Date.now();
         const lastMsg = (document.querySelector('div[role="presentation"]') || document.body).innerText || '';
         if (lastMsg !== __orbitaLastText) { __orbitaLastText = lastMsg; __orbitaLastChange = now; }
-        if (stopBtn && (now - __orbitaLastChange) < 2500) { log('ИИ пишет...', '#fdd663'); cand = ''; ticks = 0; return; }
+        if (stopBtn && (now - __orbitaLastChange) < 2500) { log('ИИ печатает...', '#fdd663'); cand = ''; ticks = 0; return; }
         const c = getCmd();
         if (!c || done.has(c)) return;
-        if (c === cand) ticks++; else { cand = c; ticks = 1; log('Читаю код...', '#fdd663'); }
+        if (c === cand) ticks++; else { cand = c; ticks = 1; log('Проверяю код...', '#fdd663'); }
         if (ticks >= 2) { cand = ''; ticks = 0; await runStep(c); }
     }, 800);
 })();
