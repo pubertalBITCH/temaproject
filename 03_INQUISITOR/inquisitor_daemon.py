@@ -192,7 +192,44 @@ class OrdoVektor(BaseOrdo):
     ordo_name = 'OrdoVektor'
     domain_name = 'VEKTOR_TG_CONTROL'
     def service_sentinels(self, limiter: ExterminatusLimiter) -> list[Any]:
-        return [self._sentinel_latin1_headers, self._sentinel_remote_beacon]
+        return [self._sentinel_latin1_headers, self._sentinel_remote_beacon, lambda: self._sentinel_vps_guard(limiter)]
+
+    def _read_deploy_cfg(self) -> dict[str, str]:
+        cfg = dict(os.environ)
+        for env_p in (ROOT / '.env', ROOT / 'projects' / 'tg_control' / '.env'):
+            if env_p.is_file():
+                for line in env_p.read_text('utf-8', errors='ignore').splitlines():
+                    line = line.strip()
+                    if line and not line.startswith('#') and '=' in line:
+                        k, v = line.split('=', 1)
+                        k, v = k.strip(), v.strip().strip(chr(34)).strip(chr(39))
+                        if k and v and k not in cfg:
+                            cfg[k] = v
+        return cfg
+
+    def _sentinel_vps_guard(self, limiter: ExterminatusLimiter) -> SentinelVerdict:
+        cfg = self._read_deploy_cfg()
+        host = cfg.get('DEPLOY_HOST', '').strip()
+        if not host:
+            return SentinelVerdict('SentinelVpsGuard', purified=True, meta={'vps': 'not_configured'})
+        user = cfg.get('DEPLOY_USER', 'root').strip() or 'root'
+        port = cfg.get('DEPLOY_PORT', '22').strip() or '22'
+        container = cfg.get('DEPLOY_CONTAINER', 'tg_control').strip() or 'tg_control'
+        key_path = cfg.get('DEPLOY_KEY', '').strip()
+        ssh_base = ['ssh', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=no', '-o', 'ConnectTimeout=5', '-p', port]
+        if key_path:
+            ssh_base += ['-i', key_path]
+        target = f'{user}@{host}'
+        probe_cmd = f'docker inspect -f "{{{.State.Running}}}" {container} 2>/dev/null || echo MISSING'
+        proc = subprocess.run(ssh_base + [target, probe_cmd], capture_output=True, text=True, timeout=10)
+        out = (proc.stdout or '').strip()
+        if proc.returncode == 0 and out == 'true':
+            return SentinelVerdict('SentinelVpsGuard', purified=True, meta={'vps': host, 'container': container, 'state': 'running'})
+        if limiter.authorize_purge('VEKTOR_VPS'):
+            subprocess.run(ssh_base + [target, f'docker restart {container}'], capture_output=True, text=True, timeout=15)
+            return SentinelVerdict('SentinelVpsGuard', purified=True, heresy=f'VPS {host} {container} state={out}', sanctified=f'Restarted {container} on {host}', meta={'vps': host, "container": container, "state": "restarted"})
+        return SentinelVerdict('SentinelVpsGuard', purified=False, heresy=f'VPS {host} {container} down')
+
     def _sentinel_latin1_headers(self) -> SentinelVerdict:
         src_root = ROOT / 'projects' / 'tg_control' / 'src'
         if not src_root.exists():
@@ -323,11 +360,49 @@ async def _on_cleanup(app: web.Application) -> None:
     if task:
         task.cancel()
 
+async def handle_dashboard(request: web.Request) -> web.Response:
+    html = """<!doctype html>
+<html lang='ru'><head><meta charset='utf-8'><title>LORD INQUISITOR - KOSMODROM</title>
+<style>
+body{background:#0b0e14;color:#e6edf3;font-family:Segoe UI,sans-serif;margin:0;padding:24px}
+h1{margin:0 0 8px;font-size:22px;color:#f0c674}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:12px}
+.ok{background:#123524;color:#3fb950;border:1px solid #2ea043}
+.bad{background:#3d1418;color:#f85149;border:1px solid #da3633}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px}
+.card h2{margin:0 0 10px;font-size:16px;color:#79c0ff}
+.item{padding:8px 0;border-top:1px solid #21262d;font-size:13px}
+pre{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:12px;color:#c9d1d9}
+</style></head><body>
+<h1>LORD INQUISITOR :: KOSMODROM</h1>
+<div id='top'>Loading...</div>
+<div class='grid' id='ordos'></div>
+<h2 style="margin-top:24px;font-size:16px;color:#f0c674'>Incidents Report</h2>
+<pre id='rep'></pre>
+<script>
+async function refresh(){
+  const h = await (await fetch('/health')).json();
+  const c = h.conclave;
+  document.getElementById("top").innerHTML = `<span class="badge ${c.overall_healthy?"ok":"bad"}">${c.imperial_verdict}</span> &nbsp; ${c.ts}`;
+  const box = document.getElementById("ordos"); box.innerHTML = "";
+  for(const [name, o] of Object.entries(c.ordos)){
+    const sent = o.service_sentinels.map(s=>`<div class="item"><b>${s.purified?"OK":"FAIL"} ${s.name}</b> ${s.sanctified?"[FIXED: "+s.sanctified+"]":""} ${s.heresy?"[ISSQE: "+s.heresy+"]":""} <div style="color:#8b949e;font-size:11px">${JSON.stringify(s.meta)}</div></div>`).join("");
+    box.innerHTML += `<div class="card"><h2>${name} <span style="color:#8b949e;font-size:12px">(${o.domain})</span></h2>${sent}</div>`;
+  }
+  document.getElementById('Rep'.toLowerCase()).textContent = await (await fetch('/report')).text();
+}
+refresh(); setInterval(refresh, 5000);
+</script></body></html>"""
+    return web.Response(text=html, content_type='text/html; charset=utf-8')
+
 def create_app() -> web.Application:
     app = web.Application()
     app.router.add_get('/health', handle_health)
     app.router.add_get('/audit', handle_audit_now)
     app.router.add_get('/report', handle_report)
+    app.router.add_get(chr(47)+chr(100)+chr(97)+chr(115)+chr(104)+chr(98)+chr(111)+chr(97)+chr(114)+chr(100), handle_dashboard)
+    app.router.add_get(chr(47), handle_dashboard)
     app.on_startup.append(_on_startup)
     app.on_cleanup.append(_on_cleanup)
     return app

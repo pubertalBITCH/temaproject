@@ -1,5 +1,6 @@
 import json, os, sys
 from pathlib import Path
+from unittest.mock import patch, MagicMock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, os.path.join(str(ROOT), "03_INQUISITOR"))
@@ -36,10 +37,20 @@ def test_04_vektor_purges_non_latin1_ua(tmp_path, monkeypatch):
     monkeypatch.setattr(inq, "ROOT", tmp_path)
     s = os.path.join(str(tmp_path), "projects", "tg_control", "src")
     os.makedirs(s)
-    f = Path(os.path.join(s, "a.py")); f.write_text('{"User-Agent": "Mozilla/5.0 (ВЕКТОР))"}', encoding="utf-8")
+    f = Path(os.path.join(s, "a.py")); f.write_text('{"User-Agent": "Mozilla/5.0 (ВЕКТОР)"}', encoding="utf-8")
     assert inq.OrdoVektor()._sentinel_latin1_headers().sanctified
     assert "ВЕКТОР" not in f.read_text(encoding="utf-8")
 
 def test_05_exterminatus_limiter():
     lim = inq.ExterminatusLimiter(max_purges=2, window_sec=300)
     assert lim.authorize_purge("X") and lim.authorize_purge("X") and not lim.authorize_purge("X")
+
+def test_06_vps_guard_restarts_down_container(tmp_path, monkeypatch):
+    monkeypatch.setattr(inq, "ROOT", tmp_path)
+    Path(os.path.join(str(tmp_path), ".env")).write_text("DEPLOY_HOST=10.0.0.1\nDEPLOY_CONTAINER=tg_control\n", encoding="utf-8")
+    lim = inq.ExterminatusLimiter()
+    fake_resp = MagicMock(returncode=1, stdout="false", stderr="")
+    with patch.object(inq.subprosess, "run", return_value=fake_resp) as mock_run:
+        v = inq.OrdoVektor()._sentinel_vps_guard(limiter=lim)
+        assert v.purified and "Restarted tg_control on 10.0.0.1" in v.sanctified
+        assert mock_run.call_count == 2
