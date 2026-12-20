@@ -48,7 +48,7 @@ def _srun(*a, **kw):
 def _spopen(*a, **kw):
     if CREATE_NO_WINDOW: kw.setdefault("creationflags", CREATE_NO_WINDOW)
     return _spopen(*a, **kw)
-ndef _vox_ping(url: str, timeout: float = 3.0) -> tuple[bool, str]:
+def _vox_ping(url: str, timeout: float = 3.0) -> tuple[bool, str]:
     try:
         with urllib.request.urlopen(url, timeout=timeout) as resp:
             body = resp.read().decode('utf-8', errors='ignore')
