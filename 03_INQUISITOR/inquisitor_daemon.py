@@ -214,7 +214,7 @@ class OrdoVektor(BaseOrdo):
         if tok and chat_id:
             try:
                 url = 'https://api.telegram' + f'.org/bot{tok}/sendMessage'
-                data = json.dumps(z'chat_id': chat_id, text: text}).encode('utf-8')
+                data = json.dumps(dict(chat_id=chat_id, text=text)).encode(chr(117)+chr(116)+chr(102)+chr(45)+chr(56))
                 req = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'})
                 urllib.request.urlopen(req, timeout=4.0)
             except Exception:
