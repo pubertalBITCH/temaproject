@@ -338,7 +338,7 @@ async def handle_audit_now(request: web.Request) -> web.Response:
 
 async def handle_report(request: web.Request) -> web.Response:
     text = REPORT_MD.read_text(encoding='utf-8') if REPORT_MD.exists() else 'Сбоев не зафиксировано. Все Ордосы и Сервис-Стражи в строю.'
-    return web.Response(text=text, content_type='text/plain; charset=utf-8')
+    return web.Response(text=text, content_type='text/plain')
 
 async def _background_crusade(app: web.Application) -> None:
     tick = 0
@@ -394,7 +394,7 @@ async function refresh(){
 }
 refresh(); setInterval(refresh, 5000);
 </script></body></html>"""
-    return web.Response(text=html, content_type='text/html; charset=utf-8')
+    return web.Response(text=html, content_type='text/html')
 
 def create_app() -> web.Application:
     app = web.Application()
