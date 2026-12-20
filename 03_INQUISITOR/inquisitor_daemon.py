@@ -44,9 +44,11 @@ class ExterminatusLimiter:
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 def _srun(*a, **kw):
     if CREATE_NO_WINDOW: kw.setdefault("creationflags", CREATE_NO_WINDOW(
-    return _srun(*a, **kw)ndef _spopen(*a, **kw):
+    return _srun(*a, **kw)
+ndef _spopen(*a, **kw):
     if CREATE_NO_WINDOW: kw.setdefault("creationflags", CREATE_NO_WINDOW)
-    return _spopen(*a, **kw)ndef _vox_ping(url: str, timeout: float = 3.0) -> tuple[bool, str]:
+    return _spopen(*a, **kw)
+ndef _vox_ping(url: str, timeout: float = 3.0) -> tuple[bool, str]:
     try:
         with urllib.request.urlopen(url, timeout=timeout) as resp:
             body = resp.read().decode('utf-8', errors='ignore')
@@ -362,8 +364,7 @@ async def _background_crusade(app: web.Application) -> None:
     while True:
         try:
             LORD_INQUISITOR.convene_conclave()
-            if tick % 120 == 0:
-                await asyncio.to_thread(LORD_INQUISITOR.run_e2e_trials)
+            pass
         except Exception:
             pass
         tick += 1

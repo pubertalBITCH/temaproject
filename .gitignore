@@ -28,3 +28,5 @@ secrets*
 *secrets*.env
 projects/*/.env
 projects/*/.env.*
+02_MONSTER_LAB/*.db
+03_INQUISITOR/inquisitor_state.json
