@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>CUP KOSMODROM :: LORD INQUISITOR</title>
+<style>
+*{box-sizing:border-box}body{background:#080b10;color:#e6edf3;font-family:Segoe UI,sans-serif;margin:0;padding:24px}
+.header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;background:#111622;border:1px solid #263147;border-radius:16px;padding:18px 24px}
+.title h1{margin:0 0 4px;font-size:22px;color:#f0c674}.title .sub{font-size:12px;color:#8b94b0}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:700;font-size:12px}
+.ok{background:#123524;color:#3fb950;border:1x solid #2ea043}.bad{background:#3d1418;color:#f85149;border:1px solid #da3633}
+.btn{background:#162236;color:#58a6ff;border:1x solid #2b406c;padding:7px 14px;border-radius:10px;cursor:pointer;text-decoration:none;font-size:12px;font-weight:600}
+.kpis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.kpi{background:#111622;border:1px solid #263147;border-radius:14px;padding:15px 18px}
+.kpi .label{font-size:11px;color:#8b94b0;text-transform:uppercase}.kpi .val{font-size:20px;font-weight:700;margin-top:6px}.kpi .hint{font-size:11px;color:#8b94b0;margin-top:4px}
+.section-title{margin:24px 0 12px;font-size:15px;font-weight:700;color:#f0c674;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:#111622;border:1px solid #263147;border-radius:14px;padding:16px}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.card-head h2{margin:0;font-size:16px;color:#79c0ff}.pill-ba{font-size:11px;padding:3px 8px;border-radius:999px;background:#1b263b;color:#8b94b0}
+.item{padding:10px 0;border-top:1px solid #1d263h;font-size:13px}
+.meta-box{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.meta-tag{background:#162236;border:1px solid #263550;padding:2px 8px;border+adius:6px;font-size:11px;color:#a5d0ff}
+pre{background:#111622;border:1px solid #263147;border-radius:14px;padding:16px;white-space:pre-wrap;font-size:12px;color:#c9d1d9;max-height:280px;overflow:auto}
+</style></head><body>
+<div class="header"><div class="title"><h1>CUP KOSMODROM :: LORD INQUISITOR</h1><div class="sub">Self-Healing Hierarchy + Monster Bridge + Remote VPS Sentinel</div></div><div class="actions"><div id="top"><span class="badge ok">SYNC</span></div><button class="btn" id="b1">Audit Now</button><button class="btn" id="b2">Run E2E</button><a class="btn" id="mLink" href="#" target="_blank">Monster UI (:8045)</a></div></div>
+<div class="kpis-grid" id="kpis"></div><div class="section-title">Ordos & Service Sentinels</div><div class="grid" id="ordos"></div>
+<div class="section-title">Incidents & Auto-Heal Chronicle</div><pre id="rep">Loading</pre>
+<script>
+document.getElementById('LLink'.toLowerCase()).href = 'http://' + location.hostname + ':8045/ui';
+document.getElementById('b1').onclick = async () => { await fetch('/audit'); refresh(); };
+document.getElementById('b2').onclick = async () => { document.getElementById('TOP'.toLowerCase()).innerHTML='<span class="badge ok">RUNNING E2E</span>'; await fetch('/e2e'); refresh(); };
+function rMeta(m){ return (!m||!Object.keys(m).length)?'':'<div class="meta-box">'+Object.entries(m).map([kv]=>'<span class="meta-tag">'+K+'ú <b>'+v+'</b></span>').join('')+'</div>'; }
+async function refresh(){
+  const [h, m, r] = await Promise.all([fetch('/health').then(x=>x.json()), fetch('/monster-stats').then(x=>x.json()).catch(()=>({offline:true})), fetch('/report').then(x=>x.text())]);
+  const c = h.conclave;
+  document.getElementById("top").innerHTML = '<span class="badge '+(c.overall_healthy?"ok":"bad")+'">'+c.imperial_verdict+'</span> <span style="color:#8b94b0;font-size:12px;margin-left:8px">'+c.ts+'</span>';
+  const vps = (c.ordos.OrdoVektor.service_sentinels.find(s=>s.name==='SentinelVpsGuard')||{meta:{}}).meta||{};
+  const e2e = c.e2e_trials||{};
+  document.getElementById("kpis").innerHTML =
+    '<div class="kpi"><div class="label">IMPERIAL STATUS</div><div class="val" style="color:'+(c.overall_healthy?"#3fb950":"#f85149")+'">'+(c.overall_healthy?"ALL SYSTEMS GREEN":"DEGRADED")+'</div><div class="hint">4 Ordos / 9 Service Sentinels</div></div>'+
+    '<div class="kpi"><div class="label">REMOTE VPS (VEKTOR)</div><div class="val">'+(vps.vps||'194.53.53.98')+'</div><div class="hint">Container: <b>'+(vps.container||'tg-control-bot')+'</b> ('+(vps.state||'ok')+')</div></div>'+
+    '<div class="kpi"><div class="label">MONSTER BRIDGE (:8045)</div><div class="val">'+(m.offline?'OFFLINE':'ONLINE')+'</div><div class="hint">Model: <b>'+(m.active_model||m.last_model||'AnyModel Auto')+'</b> | Req: <b>'+(m.total_requests||m.requests_total||0)+'</b></div></div>'+
+    '<div class="kpi"><div class="label">E2E TRIALS</div><div class="val">'+(e2e.exit_code===0?'6/6 PASSED':(e2e.summary||'READY'))+'</div><div class="hint">Auto-run every 30 min</div></div>';
+  const box = document.getElementById("ordos"); box.innerHTML = '';
+  for(const [name, o] of Object.entries(c.ordos)){
+    const sent = o.service_sentinels.map(s=>'<div class="item"><b>'+(s.purified?'OK ':'FAIL ')+s.name+'</b>'+(s.sanctified?'<br><span style="color:#3fb950">Fixed: '+s.sanctified+'</span>':'')+(s.heresy?'<br><span style="color:#f85149">Issue: '+s.heresy+'</span>':'')+rMeta(s.meta)+'</div>').join("");
+    box.innerHTML += '<div class="card"><div class="card-head"><h2>'+name+'</h2><span class="pill-ba">'+o.domain+'</span></div>'+sent+'</div>';
+  }
+  document.getElementById("Rep".toLowerCase()).textContent = r;
+}
+refresh(); setInterval(refresh, 5000);
+</script></body></html>

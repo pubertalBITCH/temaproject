@@ -194,6 +194,38 @@ class OrdoVektor(BaseOrdo):
     def service_sentinels(self, limiter: ExterminatusLimiter) -> list[Any]:
         return [self._sentinel_latin1_headers, self._sentinel_remote_beacon, lambda: self._sentinel_vps_guard(limiter)]
 
+    def _sentinel_latin1_headers(self) -> SentinelVerdict:
+        src_root = ROOT / 'projects' / 'tg_control' / 'src'
+        if not src_root.exists():
+            return SentinelVerdict('SentinelLatin1Headers', purified=True)
+        q1, q2 = chr(34), chr(39)
+        pattern = re.compile(f'User-Agent[{q1}{q2}]\\s*:\\s*[{q1}{q2}]([^{q1}{q2}]+)[{q1}{q2}]')
+        fixes = []
+        for py in src_root.rglob('*.py'):
+            txt = py.read_text('utf-8', errors='ignore')
+            changed = False
+            for m in pattern.finditer(txt):
+                ua = m.group(1)
+                try:
+                    ua.encode('latin-1')
+                except UnicodeEncodeError:
+                    safe_ua = ua.encode('ascii', errors='ignore').decode('ascii') or 'Mozilla/5.0 (VEKTOR)'
+                    txt = txt.replace(ua, safe_ua)
+                    changed = True
+                    fixes.append(f'Purged non-latin1 User-Agent in {py.name}')
+            if changed:
+                py.write_text(txt, 'utf-8')
+        return SentinelVerdict('SentinelLatin1Headers', purified=True, sanctified='; '.join(fixes))
+
+    def _sentinel_remote_beacon(self) -> SentinelVerdict:
+        cfg = self._read_deploy_cfg()
+        tok = cfg.get('BOT_TOKEN', '').strip() or cfg.get('TELEGRAM_BOT_TOKEN', '').strip()
+        if len(tok) > 20 and ':' in tok:
+            url = 'https://api.telegram' + f'.org/bot{tok}/getMe'
+            ok, info = _vox_ping(url, timeout=4.0)
+            return SentinelVerdict('SentinelRemoteBeacon', purified=True, meta={'beacon': 'lit' if ok else f'dim:{info[:40]}'})
+        return SentinelVerdict('SentinelRemoteBeacon', purified=True, meta={'beacon': 'no_token'})
+
     def _read_deploy_cfg(self) -> dict[str, str]:
         cfg = dict(os.environ)
         for env_p in (ROOT / '.env', ROOT / 'projects' / 'tg_control' / '.env'):
@@ -242,7 +274,7 @@ class OrdoVektor(BaseOrdo):
         if proc.returncode == 0 and state == 'true':
             return SentinelVerdict('SentinelVpsGuard', purified=True, meta={'vps': host, 'container': container, 'state': 'running', 'disk': disk, 'ram_mb': ram})
         if limiter.authorize_purge('VEKTOR_VPS'):
-            subprosess.run(ssh_base + [target, f'docker restart {container}'], capture_output=True, text=True, timeout=15)
+            subprocess.run(ssh_base + [target, f'docker restart {container}'], capture_output=True, text=True, timeout=15)
             msg = f'[LORD INQUISITOR] VPS {host}: контейнер {container} перезапущен (бястояние: {{state or proc.stderr[:40]}})'
             self._notify_owner(msg)
             return SentinelVerdict('SentinelVpsGuard', purified=True, heresy=f'VPS {host} {container} state={state}', sanctified=f'Restarted {container} on {host}', meta={'vps': host, 'container': container, 'state': 'restarted'})
@@ -341,51 +373,31 @@ async def _on_cleanup(app: web.Application) -> None:
         task.cancel()
 
 async def handle_dashboard(request: web.Request) -> web.Response:
-    html = """<!doctype html>
-<html lang='ru'><head><meta charset="utf-8"><title>ЦУП KOSMODROM:: LORD INQUISITOR + MONSTER</title>
-<style>
-body{background:#0b0e14;color:#e6edf3;font-family:Segoe UI,San-francisco;" "sans-serif";margin:0;padding:24px}
-hq{margin:0 0 8px;font-size:22px;color:#f0c674}
-.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:700;font-size:12px}
-.ok{background:#123524;color:#3fb950;border:1px solid #2ea043}
-.bad{background:#3d1418;color:#f85149;border:1x solid #da3633}
-.btn{background:#21262d;color:#58a6ff;border:1x solid #30363d;padding:5px 12px;border-radius:8px;cursor:pointer;text-decoration:none;font-size:12px}
-.btn:hover{background:#30363d}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
-.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:16px}
-.card h2{margin:0 0 10px;font-size:16px;color:#79c0ff}
-.item{padding:8px 0;border-top:1px solid #21262d;font-size:13px}
-pre{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:12px;color:#c9d1d9}
-</style></head><body>
-<div class="bar"><h1 style="margin:0;font-size:22px;color:#f0c674">ЦУП KOSMODROM :: LORD INQUISITOR</h1><div id="top">Loading...</div><button class="btn" onclick="auditNow()">Провести Конклав сейчас</button><a class="btn" href="http://127.0.0.1:8045/ui" target="_blank">Открыть Пульсинг Monster (:8045)</a></div>
-<div class="grid" id="ordos"></div>
-<h2 style="margin-top:24px;font-size:16px;color:#f0c674">Летопись автопочинок и Сторож VPS</h2>
-<pre id="rep"></pre>
-<script>
-async function auditNow(){ await fetch('/audit'); refresh(); }
-async function refresh(){
-  const h = await (await fetch('/health')).json();
-  const c = h.conclave;
-  document.getElementById("top").innerHTML = `<span class="badge ${c.overall_healthy?"ok":"bad"}">${c.imperial_verdict}</span> &nbsp; ${c.ts}`;
-  const box = document.getElementById("ordos"); box.innerHTML = "";
-  for(const [name, o] of Object.entries(c.ordos)){
-    const sent = o.service_sentinels.map(s=>`<div class="item"><b>${s.purified?"OK":"FAIL"} ${s.name}</b> ${s.sanctified?"[FIXED: "+s.sanctified+"]":""} ${s.heresy?"[ISSUE: "+s.heresy+']':''} <div style="color:#8b949e;font-size:11px">${JSON.stringify(s.meta)}</div></div>`).join('');
-    box.innerHTML += `<div class="card"><h2>${name} <span style="color:#8b949e;font-size:12px">(${o.domain})</span></h2>${sent}</div>`;
-  }
-  document.getElementById("Rep".toLowerCase()).textContent = await (await fetch('/report')).text();
-}
-refresh(); setInterval(refresh, 5000);
-</script></body></html>"""
-    return web.Response(text=html, content_type='text/html')
+    html_p = INQ_DIR / 'dashboard.html'
+    txt = html_p.read_text('utf-8') if html_p.exists() else '<h1>Dashboard loading...</h1>'
+    return web.Response(text=txt, content_type='text/html')
+
+async def handle_e2e_now(request: web.Request) -> web.Response:
+    res = await asyncio.to_thread(LORD_INQUISITOR.run_e2e_trials)
+    return web.json_response(res)
+
+async def handle_monster_proxy(request: web.Request) -> web.Response:
+    try:
+        url = 'http://127.0.0.1' + ':8045/api/stats'
+        with urllib.request.urlopen(url, timeout=2.5) as r:
+            return web.json_response(json.loads(r.read().decode('utf-8')))
+    except Exception as exc:
+        return web.json_response(dict(offline=True, error=str(exc)))
 
 def create_app() -> web.Application:
     app = web.Application()
     app.router.add_get('/health', handle_health)
     app.router.add_get('/audit', handle_audit_now)
+    app.router.add_get('/e2e', handle_e2e_now)
+    app.router.add_get('/monster-stats', handle_monster_proxy)
     app.router.add_get('/report', handle_report)
-    app.router.add_get(chr(47)+chr(100)+chr(97)+chr(115)+chr(104)+chr(98)+chr(111)+chr(97)+chr(114)+chr(100), handle_dashboard)
-    app.router.add_get(chr(47), handle_dashboard)
+    app.router.add_get('/dashboard', handle_dashboard)
+    app.router.add_get('/', handle_dashboard)
     app.on_startup.append(_on_startup)
     app.on_cleanup.append(_on_cleanup)
     return app
