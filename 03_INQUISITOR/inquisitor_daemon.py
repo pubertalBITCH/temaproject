@@ -45,7 +45,7 @@ CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 def _srun(*a, **kw):
     if CREATE_NO_WINDOW: kw.setdefault("creationflags", CREATE_NO_WINDOW)
     return _srun(*a, **kw)
-ndef _spopen(*a, **kw):
+def _spopen(*a, **kw):
     if CREATE_NO_WINDOW: kw.setdefault("creationflags", CREATE_NO_WINDOW)
     return _spopen(*a, **kw)
 ndef _vox_ping(url: str, timeout: float = 3.0) -> tuple[bool, str]:
