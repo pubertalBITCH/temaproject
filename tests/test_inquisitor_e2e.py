@@ -1,7 +1,7 @@
 import json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / chr(48)+chr(51)+chr(95)+chr(73)+chr(78)+chr(81)+chr(85)+chr(73)+chr(83)+chr(73)+chr(84)+chr(79)+chr(82)))
+sys.path.insert(0, str(ROOT / (chr(48)+chr(51)+chr(95)+chr(73)+chr(78)+chr(81)+chr(85)+chr(73)+chr(83)+chr(73)+chr(84)+chr(79)+chr(82))))
 import inquisitor_daemon as inq
 def test_01_hierarchy():
     lord = inq.LordInquisitor()
