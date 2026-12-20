@@ -233,7 +233,7 @@ class OrdoVektor(BaseOrdo):
         if key_path:
             ssh_base += ['-i', key_path]
         target = f'{user}@{host}'
-        probe_cmd = f'docker inspect -f "{{{.State.Running}}}" {container} 2>/dev/null || echo MISSING; df -h / | awk "NR==2{print $5}"; free -m | awk "NR==2{print $3"/"$$2}"'
+        probe_cmd = 'docker inspect -f "{{.State.Running}}" ' + container + ' 2>/dev/null || echo MISSING; df -h / | awk "NR==2{print $5}"; free -m | awk "NR==2{print $3}"'
         proc = subprocess.run(ssh_base + [target, probe_cmd], capture_output=True, text=True, timeout=10)
         lines = [l.strip() for l in (proc.stdout or '').splitlines() if l.strip()]
         state = lines[0] if lines else ''
