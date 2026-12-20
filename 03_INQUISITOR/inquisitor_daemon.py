@@ -41,7 +41,12 @@ class ExterminatusLimiter:
         arr.append(now)
         return True
 
-def _vox_ping(url: str, timeout: float = 3.0) -> tuple[bool, str]:
+CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
+def _srun(*a, **kw):
+    if CREATE_NO_WINDOW: kw.setdefault("creationflags", CREATE_NO_WINDOW(
+    return _srun(*a, **kw)ndef _spopen(*a, **kw):
+    if CREATE_NO_WINDOW: kw.setdefault("creationflags", CREATE_NO_WINDOW)
+    return _spopen(*a, **kw)ndef _vox_ping(url: str, timeout: float = 3.0) -> tuple[bool, str]:
     try:
         with urllib.request.urlopen(url, timeout=timeout) as resp:
             body = resp.read().decode('utf-8', errors='ignore')
@@ -54,13 +59,13 @@ def _exterminatus_port(port: int) -> list[int]:
     if sys.platform != 'win32':
         return purged
     cmd = f'Get-NetTCPConnection -LocalPort {port} -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique'
-    res = subprocess.run(['powershell', '-NoProfile', '-Command', cmd], capture_output=True, text=True)
+    res = _srun(['powershell', '-NoProfile', '-Command', cmd], capture_output=True, text=True)
     for line in res.stdout.splitlines():
         line = line.strip()
         if line.isdigit():
             pid = int(line)
             if pid > 4 and pid != os.getpid():
-                subprocess.run(['taskkill', '/F', '/PID', str(pid)], capture_output=True)
+                _srun(['taskkill', '/F', '/PID', str(pid)], capture_output=True)
                 purged.append(pid)
     return purged
 
@@ -86,7 +91,7 @@ class OrdoOrbita(BaseOrdo):
     def _sentinel_orbita_script(self) -> SentinelVerdict:
         script = ROOT / 'ps_bridge' / 'orbita.user.js'
         if not script.exists():
-            subprocess.run(['git', '-C', str(ROOT), 'checkout', '--', 'ps_bridge/orbita.user.js'], capture_output=True)
+            _srun(['git', '-C', str(ROOT), 'checkout', '--', 'ps_bridge/orbita.user.js'], capture_output=True)
             return SentinelVerdict('SentinelOrbitaScript', purified=script.exists(), heresy='Missing orbita.user.js', sanctified='Restored from Git')
         raw = script.read_bytes()
         fixes = []
@@ -95,7 +100,7 @@ class OrdoOrbita(BaseOrdo):
             fixes.append('Purged UTF-8 BOM taint')
         txt = script.read_text(encoding='utf-8', errors='ignore')
         if '// ==UserScript==' not in txt:
-            subprocess.run(['git', '-C', str(ROOT), 'checkout', '--', 'ps_bridge/orbita.user.js'], capture_output=True)
+            _srun(['git', '-C', str(ROOT), 'checkout', '--', 'ps_bridge/orbita.user.js'], capture_output=True)
             fixes.append('Restored broken UserScript header from Git')
         return SentinelVerdict('SentinelOrbitaScript', purified=True, sanctified='; '.join(fixes))
     def _sentinel_orbita_port_8765(self, limiter: ExterminatusLimiter) -> SentinelVerdict:
@@ -107,7 +112,7 @@ class OrdoOrbita(BaseOrdo):
             return SentinelVerdict('SentinelOrbitaPort8765', purified=True, meta={'port': 8765})
         if limiter.authorize_purge(self.domain_name):
             killed = _exterminatus_port(8765)
-            subprocess.Popen(['wscript.exe', str(ROOT / 'ps_bridge' / 'start_orbita_silent.vbs')], cwd=str(ROOT))
+            _spopen(['wscript.exe', str(ROOT / 'ps_bridge' / 'start_orbita_silent.vbs')], cwd=str(ROOT))
             return SentinelVerdict('SentinelOrbitaPort8765', purified=True, heresy=f'Port 8765 silent ({info[:80]})', sanctified=f'Exterminatus PIDs {killed} and restarted ORBITA 8765')
         return SentinelVerdict('SentinelOrbitaPort8765', purified=False, heresy='ExterminatusLimiter locked for ORBITA 8765')
 
@@ -131,7 +136,7 @@ class OrdoMonstrum(BaseOrdo):
             return SentinelVerdict('SentinelMonsterPort8045', purified=True, meta={'port': 8045})
         if limiter.authorize_purge(self.domain_name):
             killed = _exterminatus_port(8045)
-            subprocess.Popen(['pythonw.exe', str(ROOT / '02_MONSTER_LAB' / 'local_bridge.py')], cwd=str(ROOT))
+            _spopen(['pythonw.exe', str(ROOT / '02_MONSTER_LAB' / 'local_bridge.py')], cwd=str(ROOT))
             return SentinelVerdict('SentinelMonsterPort8045', purified=True, heresy=f'Monster 8045 unresponsive ({info[:80]})', sanctified=f'Exterminatus PIDs {killed} and restarted Monster 8045')
         return SentinelVerdict('SentinelMonsterPort8045', purified=False, heresy='ExterminatusLimiter locked for Monster 8045')
 
@@ -266,7 +271,7 @@ class OrdoVektor(BaseOrdo):
             ssh_base += ['-i', key_path]
         target = f'{user}@{host}'
         probe_cmd = 'docker inspect -f "{{.State.Running}}" ' + container + ' 2>/dev/null || echo MISSING; df -h / | awk "NR==2{print $5}"; free -m | awk "NR==2{print $3}"'
-        proc = subprocess.run(ssh_base + [target, probe_cmd], capture_output=True, text=True, timeout=10)
+        proc = _srun(ssh_base + [target, probe_cmd], capture_output=True, text=True, timeout=10)
         lines = [l.strip() for l in (proc.stdout or '').splitlines() if l.strip()]
         state = lines[0] if lines else ''
         disk = lines[1] if len(lines) > 1 else '?'
@@ -274,7 +279,7 @@ class OrdoVektor(BaseOrdo):
         if proc.returncode == 0 and state == 'true':
             return SentinelVerdict('SentinelVpsGuard', purified=True, meta={'vps': host, 'container': container, 'state': 'running', 'disk': disk, 'ram_mb': ram})
         if limiter.authorize_purge('VEKTOR_VPS'):
-            subprocess.run(ssh_base + [target, f'docker restart {container}'], capture_output=True, text=True, timeout=15)
+            _srun(ssh_base + [target, f'docker restart {container}'], capture_output=True, text=True, timeout=15)
             msg = f'[LORD INQUISITOR] VPS {host}: контейнер {container} перезапущен (бястояние: {{state or proc.stderr[:40]}})'
             self._notify_owner(msg)
             return SentinelVerdict('SentinelVpsGuard', purified=True, heresy=f'VPS {host} {container} state={state}', sanctified=f'Restarted {container} on {host}', meta={'vps': host, 'container': container, 'state': 'restarted'})
@@ -333,7 +338,7 @@ class LordInquisitor:
         return summary
     def run_e2e_trials(self) -> dict[str, Any]:
         cmd = [sys.executable, '-m', 'pytest', str(ROOT / 'projects' / 'tg_control' / 'tests' / 'test_monster_e2e_regression.py'), str(ROOT / 'tests' / 'test_inquisitor_e2e.py'), '-q', '--tb=short']
-        proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
+        proc = _srun(cmd, cwd=str(ROOT), capture_output=True, text=True)
         last_line = (proc.stdout.strip().splitlines() or ['no output'])[-1]
         self.e2e_summary = {'ts': datetime.now().isoformat(timespec='seconds'), 'exit_code': proc.returncode, 'summary': last_line}
         return self.e2e_summary
