@@ -352,72 +352,61 @@ class LordInquisitor:
 
 LORD_INQUISITOR = LordInquisitor()
 
-async def handle_health(request: web.Request) -> web.Response:
-    if not LORD_INQUISITOR.last_cycle:
-        LORD_INQUISITOR.convene_conclave()
-    return web.json_response({'status': 'ok', 'port': INQUISITOR_PORT, 'conclave': LORD_INQUISITOR.last_cycle})
+import threading
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
-async def handle_audit_now(request: web.Request) -> web.Response:
-    return web.json_response(LORD_INQUISITOR.convene_conclave())
-
-async def handle_report(request: web.Request) -> web.Response:
-    text = REPORT_MD.read_text(encoding='utf-8') if REPORT_MD.exists() else 'Сбоев не зафиксировано. Все Ордосы и Сервис-Стражи в строю.'
-    return web.Response(text=text, content_type='text/plain')
-
-async def _background_crusade(app: web.Application) -> None:
-    tick = 0
+def _bg_loop():
     while True:
         try:
             LORD_INQUISITOR.convene_conclave()
-            pass
         except Exception:
             pass
-        tick += 1
-        await asyncio.sleep(15)
+        time.sleep(15.0)
 
-async def _on_startup(app: web.Application) -> None:
-    app['crusade_task'] = asyncio.create_task(_background_crusade(app))
+class _InqHandler(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
 
-async def _on_cleanup(app: web.Application) -> None:
-    task = app.get('crusade_task')
-    if task:
-        task.cancel()
+    def _send_json(self, data, code=200):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
-async def handle_dashboard(request: web.Request) -> web.Response:
-    html_p = INQ_DIR / 'dashboard.html'
-    txt = html_p.read_text('utf-8') if html_p.exists() else '<h1>Dashboard loading...</h1>'
-    return web.Response(text=txt, content_type='text/html')
+    def do_GET(self):
+        p = self.path.split("?", 1)[0]
+        if p == "/health":
+            self._send_json({"status": "ok", "port": INQUISITOR_PORT, "conclave": LORD_INQUISITOR.last_cycle})
+        elif p == "/audit":
+            self._send_json(LORD_INQUISITOR.convene_conclave())
+        elif p == "/e2e":
+            self._send_json(LORD_INQUISITOR.run_e2e_trials())
+        elif p == "/monster-stats":
+            try:
+                with urllib.request.urlopen("http://127.0.0.1:8045/api/stats", timeout=2.5) as r:
+                    self._send_json(json.loads(r.read().decode("utf-8")))
+            except Exception as exc:
+                self._send_json({"offline": True, "error": str(exc)})
+        elif p == "/report":
+            txt = REPORT_MD.read_text(encoding="utf-8") if REPORT_MD.exists() else "OK"
+            b = txt.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(b)))
+            self.end_headers()
+            self.wfile.write(b)
+        else:
+            dash = INQ_DIR / "dashboard.html"
+            html = dash.read_text(encoding="utf-8") if dash.exists() else "<h1>LORD INQUISITOR</h1>"
+            b = html.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(b)))
+            self.end_headers()
+            self.wfile.write(b)
 
-async def handle_e2e_now(request: web.Request) -> web.Response:
-    res = await asyncio.to_thread(LORD_INQUISITOR.run_e2e_trials)
-    return web.json_response(res)
-
-async def handle_monster_proxy(request: web.Request) -> web.Response:
-    try:
-        url = 'http://127.0.0.1' + ':8045/api/stats'
-        with urllib.request.urlopen(url, timeout=2.5) as r:
-            return web.json_response(json.loads(r.read().decode('utf-8')))
-    except Exception as exc:
-        return web.json_response(dict(offline=True, error=str(exc)))
-
-def create_app() -> web.Application:
-    app = web.Application()
-    app.router.add_get('/health', handle_health)
-    app.router.add_get('/audit', handle_audit_now)
-    app.router.add_get('/e2e', handle_e2e_now)
-    app.router.add_get('/monster-stats', handle_monster_proxy)
-    app.router.add_get('/report', handle_report)
-    app.router.add_get('/dashboard', handle_dashboard)
-    app.router.add_get('/', handle_dashboard)
-    app.on_startup.append(_on_startup)
-    app.on_cleanup.append(_on_cleanup)
-    return app
-
-async def _serve_forever():
-    r=web.AppRunner(create_app())
-    await r.setup()
-    await web.TCPSite(r, chr(49)+chr(50)+chr(55)+chr(46)+chr(48)+chr(46)+chr(48)+chr(46)+chr(49), INQUISITOR_PORT).start()
-    await asyncio.Event().wait()
-
-if __name__ == chr(95)+chr(95)+chr(109)+chr(97)+chr(105)+chr(110)+chr(95)+chr(95):
-    asyncio.run(_serve_forever())
+if __name__ == "__main__":
+    threading.Thread(target=_bg_loop, daemon=True).start()
+    ThreadingHTTPServer(("127.0.0.1", INQUISITOR_PORT), _InqHandler).serve_forever()
