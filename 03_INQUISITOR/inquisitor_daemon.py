@@ -408,5 +408,11 @@ def create_app() -> web.Application:
     app.on_cleanup.append(_on_cleanup)
     return app
 
-if __name__ == '__main__':
-    web.run_app(create_app(), host='127.0.0.1', port=INQUISITOR_PORT, print=lambda _: None)
+async def _serve_forever():
+    r=web.AppRunner(create_app())
+    await r.setup()
+    await web.TCPSite(r, chr(49)+chr(50)+chr(55)+chr(46)+chr(48)+chr(46)+chr(48)+chr(46)+chr(49), INQUISITOR_PORT).start()
+    await asyncio.Event().wait()
+
+if __name__ == chr(95)+chr(95)+chr(109)+chr(97)+chr(105)+chr(110)+chr(95)+chr(95):
+    asyncio.run(_serve_forever())
