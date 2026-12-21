@@ -1,3 +1,8 @@
+import sys, os
+if sys.stdout is None or sys.stderr is None:
+    _lf = open(os.path.join(os.path.dirname(__file__), 'daemon.log'), 'a', encoding='utf-8', buffering=1)
+    if sys.stdout is None: sys.stdout = _lf
+    if sys.stderr is None: sys.stderr = _lf
 from __future__ import annotations
 import asyncio, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request
 from dataclasses import dataclass, field
