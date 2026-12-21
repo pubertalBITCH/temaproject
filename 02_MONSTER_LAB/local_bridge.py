@@ -1249,7 +1249,7 @@ async def proxy_chat_completion(
                     )
                     return data, None
             
-            if resp.status == 429 or resp.status == 503:
+            if resp.status in (400, 404, 429, 502, 503):
                 save_request_to_db(model=model, status="error", latency_ms=latency_ms, error_type="rate_limit")
                 return None, "RATE_LIMIT"
             
@@ -1270,7 +1270,7 @@ async def proxy_chat_completion(
     
     except ClientResponseError as e:
         latency_ms = int((time.time() - start_time) * 1000)
-        if e.status in (429, 503):
+        if e.status in (400, 404, 429, 502, 503):
             save_request_to_db(model=model, status="error", latency_ms=latency_ms, error_type="rate_limit")
             return None, "RATE_LIMIT"
         if e.status == 413:
