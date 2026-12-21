@@ -88,7 +88,7 @@
             ed.textContent = ''; document.execCommand('insertText', false, txt); ed.dispatchEvent(new Event('input', { bubbles: true }));
             ed.focus();
         }
-        if (sub) setTimeout(async () => { ed.focus(); await api('/submit', 'GET'); log('Шаг ' + step + '/10: готово', '#8ab4f8'); }, 600);
+        if (sub) setTimeout(async () => { ed.focus(); const b=document.querySelector('button[aria-label*=Send i],button[aria-label*=Отправить i]');if(b)b.click();else await api('/submit','GET'); log('Шаг ' + step + '/10: готово', '#8ab4f8'); }, 600);
     }
     function api(path, m = 'GET', body = null) {
         return new Promise(res => {
