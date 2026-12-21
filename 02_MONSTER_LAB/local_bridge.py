@@ -851,6 +851,13 @@ async def stream_openai_sse(
     upstream_resp: Any,
     model: str,
 ) -> None:
+    if isinstance(upstream_resp, bytes):
+        for line in upstream_resp.decode('utf-8', errors='replace').splitlines():
+            if line.startswith('data: '):
+                await response.write((line + chr(10) + chr(10)).encode('utf-8'))
+        if b'[DONE]' not in upstream_resp:
+            await response.write(('data: [DONE]' + chr(10) + chr(10)).encode('utf-8'))
+        return
     """Транслирует SSE поток в формате OpenAI."""
     chunk_id = generate_chunk_id()
     if isinstance(upstream_resp, dict):
@@ -1236,7 +1243,9 @@ async def proxy_chat_completion(
             
             if resp.status == 200:
                 if stream:
-                    return resp, None
+                    raw = await resp.read()
+                    save_request_to_db(model=model, status='success', latency_ms=latency_ms)
+                    return raw, None
                 else:
                     data = await resp.json()
                     usage = data.get("usage", {})
