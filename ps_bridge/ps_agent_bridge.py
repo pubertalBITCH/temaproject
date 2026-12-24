@@ -157,7 +157,7 @@ def api_exec(req: ExecRequest, x_bridge_token: Optional[str] = Header(None)):
             capture_output=True,
             text=True,
             encoding="utf-8",
-            errors="replace",
+            errors="replace", creationflags=0x08000000,
             timeout=policy.get("command_timeout_sec", 30),
         )
         limit = policy.get("max_stdout_chars", 3500)
@@ -175,7 +175,7 @@ def api_exec(req: ExecRequest, x_bridge_token: Optional[str] = Header(None)):
         }
     except subprocess.TimeoutExpired as e:
         if e.pid:
-            subprocess.run(["taskkill", "/T", "/F", "/PID", str(e.pid)], capture_output=True)
+            subprocess.run(["taskkill", "/T", "/F", "/PID", str(e.pid)], capture_output=True, creationflags=0x08000000)
         msg = f"Таймаут выполнения ({policy.get('command_timeout_sec', 30)} сек)."
         log_event("ORBITA_WEB", prof, req.command, "TIMEOUT", msg)
         return {"ok": False, "exit_code": -3, "stdout": "", "stderr": msg}

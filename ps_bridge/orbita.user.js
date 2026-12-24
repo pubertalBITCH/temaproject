@@ -105,7 +105,7 @@
         auto = true; aborted = false; step = 0; errStreak = 0; watchdogRetries = 0; lastActivity = Date.now();
         captureInitialTask();
         const all = Array.from(document.querySelectorAll('pre, code'));
-        all.slice(0, -1).forEach(el => {
+        all.slice(0, -3).forEach(el => {
             el.dataset.orbitaSeen = '1';
             const t = (el.innerText || '').trim();
             const m = t.match(/(?:^|\n)\s*#PS_EXEC\s*\n([\s\S]+)/i); if (m) { const c = m[1].trim(); if (c) done.add(c); }
