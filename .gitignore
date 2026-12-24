@@ -30,3 +30,7 @@ projects/*/.env
 projects/*/.env.*
 02_MONSTER_LAB/*.db
 03_INQUISITOR/inquisitor_state.json
+
+ps_bridge/orbita_e2e.log
+ps_bridge/audit.log
+
