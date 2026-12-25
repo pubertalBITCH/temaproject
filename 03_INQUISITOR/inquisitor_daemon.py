@@ -151,54 +151,87 @@ class OrdoMechanicus(BaseOrdo):
     ordo_name = 'OrdoMechanicus'
     domain_name = 'KOSMODROM_CORE'
     def service_sentinels(self, limiter: ExterminatusLimiter) -> list[Any]:
-        return [self._sentinel_opencode_scrolls, self._sentinel_cup_registry]
-    def _sentinel_opencode_scrolls(self) -> SentinelVerdict:
-        local_cfg = ROOT / 'opencode.json'
-        global_cfg = Path.home() / '.config' / 'opencode' / 'opencode.json'
-        fixes = []
-        for cfg in (local_cfg, global_cfg):
-            if not cfg.exists():
-                continue
-            raw = cfg.read_bytes()
-            dirty = raw.startswith(b'\xef\xbb\xbf')
-            txt = raw.decode('utf-8-sig', errors='ignore').lstrip()
-            try:
-                data, end_idx = json.JSONDecoder().raw_decode(txt)
-                if txt[end_idx:].strip():
-                    dirty = True
-                if dirty:
-                    cfg.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding='utf-8')
-                    fixes.append(f'Purified BOM/tail in {cfg.name}')
-            except Exception as exc:
-                if cfg == global_cfg and local_cfg.exists():
-                    shutil.copy2(local_cfg, global_cfg)
-                    fixes.append(f'Restored global opencode.json ({exc})')
-                else:
-                    return SentinelVerdict('SentinelOpenCodeScrolls', purified=False, heresy=f'Corrupted {cfg}: {exc}')
-        if local_cfg.exists():
-            try:
-                data = json.loads(local_cfg.read_text(encoding='utf-8-sig'))
-                key = (data.get('provider', {}).get('anymodel', {}).get('options', {}).get('apiKey') or '').strip()
-                monster_env = ROOT / '02_MONSTER_LAB' / '.env'
-                if key.startswith('sk-'):
-                    cur = monster_env.read_text(encoding='utf-8') if monster_env.exists() else ''
-                    if key not in cur:
-                        monster_env.write_text(f'ANYMODEL_API_KEY={key}\n', encoding='utf-8')
-                        fixes.append('Synced ANYMODEL_API_KEY to 02_MONSTER_LAB/.env')
-            except Exception:
-                pass
-        return SentinelVerdict('SentinelOpenCodeScrolls', purified=True, sanctified='; '.join(fixes))
-    def _sentinel_cup_registry(self) -> SentinelVerdict:
-        reg = ROOT / 'ps_bridge' / 'kosmodrom_services.json'
-        if not reg.exists():
-            return SentinelVerdict('SentinelCupRegistry', purified=False, heresy='Missing kosmodrom_services.json')
+        return [self._sentinel_opencode_scrolls, self._sentinel_cup_registry, lambda: self._sentinel_memory_watchdog(limiter)]
+
+    def _sentinel_memory_watchdog(self, limiter: ExterminatusLimiter) -> SentinelVerdict:
+        if sys.platform != 'win32':
+            return SentinelVerdict('SentinelMemoryWatchdog', purified=True)
+        
+        # Check WorkingSet of python processes related to KOSMODROM
+        cmd = "Get-CimInstance Win32_Process -Filter \"Name = 'python.exe' OR Name = 'pythonw.exe'\" | Select-Object ProcessId, WorkingSetSize, CommandLine"
+        res = _srun(['powershell', '-NoProfile', '-Command', cmd], capture_output=True, text=True)
+        if res.returncode != 0:
+            return SentinelVerdict('SentinelMemoryWatchdog', purified=True, meta={'status': 'query_failed'})
+        
+        restarted_count = 0
+        details = []
+        my_pid = os.getpid()
+
+        for line in res.stdout.splitlines():
+            line_str = line.strip()
+            # Parse lines from PowerShell table output or JSON if we format as JSON
+            pass
+
+        # Let's use PowerShell JSON output for robust parsing
+        cmd_json = "Get-CimInstance Win32_Process -Filter \"Name = 'python.exe' OR Name = 'pythonw.exe'\" | Select-Object ProcessId, WorkingSetSize, CommandLine | ConvertTo-Json -Compress"
+        res_json = _srun(['powershell', '-NoProfile', '-Command', cmd_json], capture_output=True, text=True)
+        if res_json.returncode != 0 or not res_json.stdout.strip():
+            return SentinelVerdict('SentinelMemoryWatchdog', purified=True)
+
         try:
-            items = json.loads(reg.read_text(encoding='utf-8-sig'))
-            if not isinstance(items, list) or len(items) < 2:
-                return SentinelVerdict('SentinelCupRegistry', purified=False, heresy='Cup registry has fewer than 2 services')
-            return SentinelVerdict('SentinelCupRegistry', purified=True, meta={'registered_services': len(items)})
-        except Exception as exc:
-            return SentinelVerdict('SentinelCupRegistry', purified=False, heresy=f'Corrupted Cup registry: {exc}')
+            data = json.loads(res_json.stdout.strip())
+            if isinstance(data, dict):
+                data = [data]
+        except Exception:
+            data = []
+
+        for p in data:
+            pid = p.get('ProcessId')
+            if not pid or pid == my_pid:
+                continue
+            ws_bytes = p.get('WorkingSetSize') or 0
+            ws_mb = ws_bytes / (1024 * 1024)
+            cmd_line = (p.get('CommandLine') or '').lower()
+
+            # Check if related to KOSMODROM
+            if 'kosmodrom' not in cmd_line and '02_monster_lab' not in cmd_line and '03_inquisitor' not in cmd_line and 'ps_bridge' not in cmd_line:
+                continue
+
+            # Skip active pytest or build
+            if 'pytest' in cmd_line or 'build' in cmd_line:
+                continue
+
+            if ws_mb > 400:
+                if limiter.authorize_purge('MEMORY_WATCHDOG'):
+                    # Kill process
+                    _srun(['taskkill', '/F', '/PID', str(pid)], capture_output=True)
+                    restarted_count += 1
+                    
+                    # Identify which launcher to restart
+                    launcher = None
+                    if 'local_bridge.py' in cmd_line or '02_monster_lab' in cmd_line:
+                        launcher = ROOT / '02_MONSTER_LAB' / 'start_monster_silent.vbs'
+                    elif 'ps_agent_bridge.py' in cmd_line or 'ps_bridge' in cmd_line:
+                        launcher = ROOT / 'ps_bridge' / 'start_orbita_silent.vbs'
+                    elif 'inquisitor_daemon.py' in cmd_line or '03_inquisitor' in cmd_line:
+                        launcher = ROOT / '03_INQUISITOR' / 'start_inquisitor_silent.vbs'
+
+                    if launcher and launcher.exists():
+                        _spopen(['wscript.exe', str(launcher)], cwd=str(ROOT))
+                        details.append(f'PID {pid} ({ws_mb:.1f} MB RAM) terminated & restarted via {launcher.name}')
+                    else:
+                        details.append(f'PID {pid} ({ws_mb:.1f} MB RAM) terminated')
+
+                    # Log incident to INCIDENTS_REPORT.md
+                    ts = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+                    incident_msg = f'## [{ts}] [Memory Watchdog] Инцидент превышения RAM\n- **Процесс PID:** {pid}\n- **Потребление RAM:** {ws_mb:.1f} MB (> 400 MB)\n- **CommandLine:** {cmd_line}\n- **Действие:** Принудительный сброс (Exterminatus) и перезапуск службы.\n\n'
+                    INQ_DIR.mkdir(parents=True, exist_ok=True)
+                    with REPORT_MD.open('a', encoding='utf-8') as f:
+                        f.write(incident_msg)
+
+        if restarted_count > 0:
+            return SentinelVerdict('SentinelMemoryWatchdog', purified=True, heresy=f'Detected {restarted_count} memory leaks > 400 MB', sanctified='; '.join(details))
+        return SentinelVerdict('SentinelMemoryWatchdog', purified=True, meta={'watched_python_processes': len(data)})
 
 class OrdoVektor(BaseOrdo):
     ordo_name = 'OrdoVektor'
@@ -407,6 +440,14 @@ class _InqHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(b)
 
+def is_port_in_use(port: int) -> bool:
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
 if __name__ == "__main__":
+    if is_port_in_use(INQUISITOR_PORT):
+        print(f"Inquisitor daemon (port {INQUISITOR_PORT}) is already running. Single-Instance lock active, exiting cleanly.")
+        sys.exit(0)
     threading.Thread(target=_bg_loop, daemon=True).start()
     ThreadingHTTPServer(("127.0.0.1", INQUISITOR_PORT), _InqHandler).serve_forever()

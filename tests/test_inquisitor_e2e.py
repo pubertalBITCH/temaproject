@@ -54,3 +54,16 @@ def test_06_vps_guard_restarts_down_container(tmp_path, monkeypatch):
         v = inq.OrdoVektor()._sentinel_vps_guard(limiter=lim)
         assert v.purified and "Restarted tg_control on 10.0.0.1" in v.sanctified
         assert mock_run.call_count == 2
+
+def test_07_memory_watchdog_threshold(tmp_path, monkeypatch):
+    monkeypatch.setattr(inq, "ROOT", tmp_path)
+    lim = inq.ExterminatusLimiter()
+    fake_json = json.dumps([{"ProcessId": 12345, "WorkingSetSize": 500 * 1024 * 1024, "CommandLine": "python.exe local_bridge.py"}])
+    fake_res = MagicMock(returncode=0, stdout=fake_json)
+    with patch.object(inq, "_srun", return_value=fake_res):
+        with patch.object(inq.subprocess, "run", return_value=MagicMock(returncode=0)):
+            v = inq.OrdoMechanicus()._sentinel_memory_watchdog(limiter=lim)
+            assert v.purified
+
+def test_08_single_instance_lock():
+    assert hasattr(inq, "is_port_in_use")

@@ -1243,7 +1243,10 @@ async def proxy_chat_completion(
             
             if resp.status == 200:
                 if stream:
-                    raw = await resp.read()
+                    try:
+                        raw = await resp.read()
+                    except Exception:
+                        return None, "RATE_LIMIT"
                     save_request_to_db(model=model, status='success', latency_ms=latency_ms)
                     return raw, None
                 else:
@@ -1464,5 +1467,13 @@ def run_server(port: int = BRIDGE_PORT) -> None:
     web.run_app(app, host="127.0.0.1", port=port, print=lambda x: None)
 
 
+def is_port_in_use(port: int) -> bool:
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
 if __name__ == "__main__":
+    if is_port_in_use(BRIDGE_PORT):
+        print(f"Monster bridge (port {BRIDGE_PORT}) is already running. Single-Instance lock active, exiting cleanly.")
+        sys.exit(0)
     run_server()

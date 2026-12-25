@@ -48,7 +48,19 @@ def get_allowed_root(policy: dict) -> Path:
 
 def log_event(source: str, profile: str, cmd: str, status: str, output: str):
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    with open(LOG_PATH, "a", encoding="utf-8") as f:
+    log_file = LOG_PATH
+    if log_file.exists() and log_file.stat().st_size > 5 * 1024 * 1024:
+        try:
+            content = log_file.read_text(encoding="utf-8", errors="ignore")
+            if len(content) > 2 * 1024 * 1024:
+                content = content[-2 * 1024 * 1024:]
+                idx = content.find("\n")
+                if idx != -1:
+                    content = content[idx+1:]
+            log_file.write_text(content, encoding="utf-8")
+        except Exception:
+            pass
+    with open(log_file, "a", encoding="utf-8") as f:
         f.write(f"[{ts}] [{source}] [{profile}] [{status}]\nCMD: {cmd}\nOUT: {output[:3000]}\n{'-'*60}\n")
 
 def validate_command(cmd: str, policy: dict, allowed_root: Path) -> tuple[bool, str]:
@@ -180,5 +192,13 @@ def api_exec(req: ExecRequest, x_bridge_token: Optional[str] = Header(None)):
         log_event("ORBITA_WEB", prof, req.command, "TIMEOUT", msg)
         return {"ok": False, "exit_code": -3, "stdout": "", "stderr": msg}
 
+def is_port_in_use(port: int) -> bool:
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        return s.connect_ex(("127.0.0.1", port)) == 0
+
 if __name__ == "__main__":
+    if is_port_in_use(8765):
+        print("Orbita bridge (port 8765) is already running. Single-Instance lock active, exiting cleanly.")
+        sys.exit(0)
     uvicorn.run(app, host="127.0.0.1", port=8765, access_log=False)
