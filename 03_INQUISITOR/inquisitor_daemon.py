@@ -184,7 +184,16 @@ class OrdoMechanicus(BaseOrdo):
         return SentinelVerdict('SentinelOpencodeScrolls', purified=True, sanctified='; '.join(fixes))
 
     def _sentinel_cup_registry(self) -> SentinelVerdict:
-        return SentinelVerdict('SentinelCupRegistry', purified=True)
+        fixes: list[str] = []
+        sym_file = ROOT / 'handoff' / 'SYMBOLS.md'
+        sync_script = ROOT / 'core' / 'sync_symbols.py'
+        if sync_script.exists() and not sym_file.exists():
+            _srun([sys.executable, str(sync_script)], cwd=str(ROOT), capture_output=True, text=True)
+            fixes.append('Rebuilt missing SYMBOLS.md')
+        dir_file = ROOT / 'handoff' / 'DIRECTIVE.md'
+        if dir_file.exists() and 'СЭР ВИЖН' not in dir_file.read_text('utf-8', errors='ignore'):
+            return SentinelVerdict('SentinelCupRegistry', purified=False, heresy='DIRECTIVE.md drifted from СЭР ВИЖН v2.0')
+        return SentinelVerdict('SentinelCupRegistry', purified=True, sanctified='; '.join(fixes))
 
     def _sentinel_memory_watchdog(self, limiter: ExterminatusLimiter) -> SentinelVerdict:
         if sys.platform != 'win32':
@@ -380,6 +389,32 @@ class LordInquisitor:
         lines.append('')
         with REPORT_MD.open('a', encoding='utf-8') as f:
             f.write('\n'.join(lines) + '\n')
+        self._dispatch_auto_incidents(events)
+
+    def _dispatch_auto_incidents(self, events: list[tuple[str, SentinelVerdict]]) -> None:
+        unresolved = [(o, v) for o, v in events if v.heresy and not v.purified]
+        if not unresolved:
+            return
+        backlog = ROOT / 'BACKLOG.md'
+        existing = backlog.read_text('utf-8', errors='ignore') if backlog.exists() else '# BACKLOG\n'
+        new_cards: list[str] = []
+        for ordo_name, v in unresolved:
+            tag = f"[AUTO-INCIDENT :: {v.sentinel}]"
+            if tag in existing:
+                continue
+            ts = datetime.now().strftime('%Y-%m-%d %H:%M')
+            new_cards.append(
+                f"\n### {tag} ({ts})\n"
+                f"- **Узел:** {ordo_name}\n"
+                f"- **Сбой:** {v.heresy}\n"
+                f"- **Теги:** #auto-incident #inquisitor #health #recovery #{ordo_name.lower()}\n"
+            )
+        if new_cards:
+            if not backlog.exists():
+                backlog.write_text('# BACKLOG\n' + ''.join(new_cards), encoding='utf-8')
+            else:
+                with backlog.open('a', encoding='utf-8') as bf:
+                    bf.write(''.join(new_cards))
     def convene_conclave(self) -> dict[str, Any]:
         reports = [ordo.crusade(self.limiter) for ordo in self.ordos]
         self._inscribe_chronicle(reports)

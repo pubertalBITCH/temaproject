@@ -267,6 +267,28 @@ def _git_output(args: list[str], cwd: Path) -> str:
     return (proc.stdout or "").strip()
 
 
+def _extract_semantic_diff(root: Path) -> str:
+    stat = _git_output(["show", "--shortstat", "--format=", "HEAD"], root)
+    diff_raw = _git_output(["show", "-U0", "--format=", "HEAD", "--", "*.py", "*.ps1", "*.js"], root)
+    syms: list[str] = []
+    for line in diff_raw.splitlines():
+        if line.startswith("+") and not line.startswith("+++"):
+            m = re.match(r"^\+\s*(?:async\s+)?(def|class|function)\s+([A-Za-z0-9_]+)", line)
+            if m:
+                tag = f"{m.group(1)} {m.group(2)}"
+                if tag not in syms:
+                    syms.append(tag)
+    parts: list[str] = []
+    if syms:
+        shown = ", ".join(syms[:5])
+        if len(syms) > 5:
+            shown += f" (+{len(syms) - 5})"
+        parts.append(f"символы: {shown}")
+    if stat:
+        parts.append(stat.strip())
+    return " | ".join(parts)
+
+
 def _detect_project(files: list[str]) -> str:
     proj = set()
     for f in files:
@@ -274,10 +296,12 @@ def _detect_project(files: list[str]) -> str:
         m = re.match(r"^projects/([^/]+)/", f)
         if m:
             proj.add(m.group(1))
-        elif f.startswith("projects/downloads_cleaner/"):
-            proj.add("downloads_cleaner")
-        elif f.startswith("core/") or f.startswith("handoff/") or f.startswith("tests/"):
-            proj.add("core")
+        elif f.startswith("02_MONSTER_LAB/"):
+            proj.add("monster_lab")
+        elif f.startswith("03_INQUISITOR/"):
+            proj.add("inquisitor")
+        elif f.startswith("ps_bridge/"):
+            proj.add("orbita_bridge")
         elif f:
             proj.add("core")
     if not proj:
@@ -288,7 +312,6 @@ def _detect_project(files: list[str]) -> str:
 
 
 def log_push_event(*, root: Path = ROOT, message: str = "", status: str = "pushed", path: Path = DEFAULT_LOG) -> Entry | None:
-    """Записать шаг пуша по git-метаданным (коммит, изменённые файлы)."""
     root = Path(root)
     short = _git_output(["rev-parse", "--short", "HEAD"], root) or "-"
     subject = _git_output(["log", "-1", "--pretty=%s"], root) or message or "push"
@@ -300,8 +323,14 @@ def log_push_event(*, root: Path = ROOT, message: str = "", status: str = "pushe
         files_text += f" (+{len(files) - 6})"
     if not files_text:
         files_text = "-"
+    sem = _extract_semantic_diff(root)
+    is_generic = subject.lower() in {"quick update", "msg", "update", "wip", "push"}
+    base_title = f"{project}: {files[0]}" if (is_generic and files) else subject
+    result_body = f"{base_title} ({short})"
+    if sem:
+        result_body += f" — {sem}"
     prompt = _clean_field(f"push: {message or subject}", 180)
-    result = _clean_field(f"{subject} ({short})", 220)
+    result = _clean_field(result_body, 220)
     return append_entry(
         project=project,
         prompt=prompt,
@@ -311,7 +340,6 @@ def log_push_event(*, root: Path = ROOT, message: str = "", status: str = "pushe
         path=path,
         sanitize=True,
     )
-
 
 def sanitize_file(src: Path, dst: Path | None = None) -> str:
     src = Path(src)

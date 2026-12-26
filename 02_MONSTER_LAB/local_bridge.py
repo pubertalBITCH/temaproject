@@ -98,6 +98,22 @@ MODEL_CASCADE = [
     "openai/gpt-4o",
 ]
 
+# Профили моделей по сложности задачи (СЭР ВИЖН v2.0: Светофор 80/20)
+FAST_GREEN_MODELS = {
+    "am/free",
+    "deepseek/deepseek-chat",
+    "google/gemini-2.5-flash",
+    "ag/gemini-3-flash",
+    "glm/glm-4.7",
+}
+
+HEAVY_RED_MODELS = {
+    "anthropic/claude-sonnet-4",
+    "google/gemini-2.5-pro",
+    "openai/gpt-4o",
+    "glm/glm-5",
+}
+
 # Надёжные модели AnyModel (высокий приоритет при отсутствии статистики)
 RELIABLE_MODELS = {
     "anthropic/claude-sonnet-4",
@@ -105,6 +121,44 @@ RELIABLE_MODELS = {
     "openai/gpt-4o",
     "ag/gemini-3-flash",
 }
+
+
+def detect_task_tier(messages: list[dict[str, Any]], headers: Any = None) -> str:
+    """Определяет уровень сложности запроса: 'red' ([HEAVY]/🔴), 'green' (🟢) или 'auto'."""
+    if headers:
+        tier_hdr = str(headers.get("X-Task-Tier", "") or headers.get("X-Traffic-Light", "")).strip().lower()
+        if tier_hdr in {"red", "heavy"}:
+            return "red"
+        if tier_hdr in {"green", "fast", "eco"}:
+            return "green"
+    text_chunks: list[str] = []
+    for msg in messages[-3:]:
+        content = msg.get("content", "")
+        if isinstance(content, str):
+            text_chunks.append(content)
+        elif isinstance(content, list):
+            for part in content:
+                if isinstance(part, dict) and part.get("type") == "text":
+                    text_chunks.append(str(part.get("text", "")))
+    joined = "\n".join(text_chunks)
+    if "[HEAVY]" in joined or "🔴" in joined:
+        return "red"
+    if "🟢" in joined or "[GREEN]" in joined:
+        return "green"
+    return "auto"
+
+
+def apply_tier_priority(ranked_models: list[str], tier: str) -> list[str]:
+    """Перестраивает каскад моделей под Светофор 80/20 (green -> эконом/быстрые, red -> флагманы)."""
+    if tier == "green":
+        preferred = [m for m in ranked_models if m in FAST_GREEN_MODELS]
+        rest = [m for m in ranked_models if m not in FAST_GREEN_MODELS]
+        return preferred + rest
+    if tier == "red":
+        preferred = [m for m in ranked_models if m in HEAVY_RED_MODELS]
+        rest = [m for m in ranked_models if m not in HEAVY_RED_MODELS]
+        return preferred + rest
+    return ranked_models
 
 # Таймаут на попытку запроса (секунды)
 REQUEST_TIMEOUT = 25
@@ -1344,9 +1398,12 @@ async def handle_chat_completions(request: web.Request) -> web.Response:
     
     state.stats["total_requests"] += 1
     
-    # Динамическая сортировка моделей по рейтингу (без auto-алиасов)
+    # Динамическая сортировка моделей по рейтингу + Светофор 80/20 (СЭР ВИЖН v2.0)
     cascade = [m for m in get_model_cascade_list() if not _is_auto_alias(m)]
     ranked_models = rank_models_by_monster_rating(cascade)
+    task_tier = detect_task_tier(messages, request.headers)
+    if _is_auto_alias(requested_model):
+        ranked_models = apply_tier_priority(ranked_models, task_tier)
     
     if requested_model not in ranked_models and not _is_auto_alias(requested_model):
         ranked_models = [requested_model] + ranked_models
