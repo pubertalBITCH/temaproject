@@ -10,6 +10,27 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-26 23:43 | core
+- Время: 2026-12-26 23:43
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-26 23:43 | core
+- Время: 2026-12-26 23:43
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-26 23:42 | core
+- Время: 2026-12-26 23:42
+- Проект: core
+- Запрос: push: Quick update
+- Итог: Quick update (bbe9ff4)
+- Файлы: 02_MONSTER_LAB/ai_router_stats.db, core/deploy.py, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-26 23:41 | core
 - Время: 2026-12-26 23:41
 - Проект: core
@@ -59,25 +80,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed
-### 2026-12-26 23:38 | core
-- Время: 2026-12-26 23:38
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-19 20:22 | core
-- Время: 2026-12-19 20:22
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-19 20:22 | core
-- Время: 2026-12-19 20:22
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->
