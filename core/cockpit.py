@@ -83,7 +83,10 @@ def render_cockpit_report(root: Path = ROOT) -> str:
     prog = get_todo_progress(root / "MASTER_TODO.md")
     models = get_router_top_models(root / "02_MONSTER_LAB" / "ai_router_stats.db")
     try:
-        from core.release_doctor import run_diagnostics
+        try:
+            from core.release_doctor import run_diagnostics
+        except ImportError:
+            from release_doctor import run_diagnostics
         doc = run_diagnostics(root)
         db_flag = "OK" if doc["sqlite_ok"] else "ERR"
         health_str = f"{doc['health_score']}/100 (DB={db_flag}, Cache={doc['hot_cache_lines']}/32)"
