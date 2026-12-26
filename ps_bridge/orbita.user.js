@@ -236,18 +236,28 @@
         if (sub) {
             setTimeout(async () => {
                 if (aborted) return;
-                const btns = Array.from(document.querySelectorAll('button[aria-label*="Send" i], button[aria-label*="Отправить" i], button[type="submit"]')).filter(b => b.offsetParent !== null && !b.disabled && !b.closest('#k-ps'));
-                if (btns.length) btns.pop().click();
-                else if (document.hasFocus()) { ed.focus(); await api('/submit', 'GET'); }
+                const fireSubmit = async () => {
+                    const btns = Array.from(document.querySelectorAll('button[aria-label*="Send" i], button[aria-label*="Отправить" i], button[type="submit"], button[data-testid*="send" i]')).filter(b => b.offsetParent !== null && !b.disabled && !b.closest('#k-ps'));
+                    if (btns.length) {
+                        const btn = btns.pop();
+                        btn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+                        btn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+                        btn.click();
+                    } else {
+                        ed.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+                        if (document.hasFocus()) { ed.focus(); await api('/submit', 'GET'); }
+                    }
+                };
+                await fireSubmit();
                 setTimeout(async () => {
                     if (aborted) return;
                     const rem = (ed.value !== undefined ? ed.value : ed.textContent || '').trim();
                     if (rem.length > 10) {
                         pushTrace('E2E', 'Дожим отправки сообщения', true);
-                        const b2 = Array.from(document.querySelectorAll('button[aria-label*="Send" i], button[aria-label*="Отправить" i], button[type="submit"]')).filter(b => b.offsetParent !== null && !b.disabled && !b.closest('#k-ps'));
-                        if (b2.length) b2.pop().click();
+                        await fireSubmit();
                     }
                     lastActivity = Date.now();
+                    watchdogRetries = 0;
                     setStatus(step + '/' + maxSteps + ' · Отправлено', '#8ab4f8');
                 }, 1100);
             }, 400);
@@ -327,10 +337,10 @@
         if (!auto || busy || aborted) return;
         const stopBtn = Array.from(document.querySelectorAll('button[aria-label*="Stop generating" i], button[aria-label*="Остановить генерацию" i]')).find(b => b.offsetParent !== null);
         if (stopBtn) { setStatus(step + '/' + maxSteps + ' · ИИ пишет…', '#fdd663'); return; }
-        if (Date.now() - lastActivity > 45000 && !document.getElementById('orbita-confirm-ov')) {
+        if (Date.now() - lastActivity > 90000 && !document.getElementById('orbita-confirm-ov')) {
             if (watchdogRetries < 2) {
                 watchdogRetries++; lastActivity = Date.now();
-                pushTrace('WATCHDOG', 'Затуп >45с — импульс (' + watchdogRetries + '/2)', true);
+                pushTrace('WATCHDOG', 'Затуп >90с — импульс (' + watchdogRetries + '/2)', true);
                 setStatus(step + '/' + maxSteps + ' · Watchdog (' + watchdogRetries + '/2)', '#fdd663');
                 send('[ORBITA 5.5 | Watchdog]' + String.fromCharCode(10) + 'Продолжай выполнение ТЗ с текущего шага.', true);
                 return;
