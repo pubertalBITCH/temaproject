@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 00:28:52 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 00:29:05 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -273,7 +273,7 @@
     - `def _sentinel_opencode_scrolls()` [L162-L184]
     - `def _sentinel_cup_registry()` [L186-L196]
     - `def _sentinel_memory_watchdog(limiter)` [L198-L268]
-  - `class OrdoVektor` [L270-L360]
+  - `class Ordoprivate-project` [L270-L360]
     - `def service_sentinels(limiter)` [L273-L274]
     - `def _sentinel_latin1_headers()` [L276-L297]
     - `def _sentinel_remote_beacon()` [L299-L306]

@@ -52,7 +52,7 @@ def main():
                 out.extend(syms)
                 out.append("")
                 count += 1
-    from core.session_log import sanitize_text; OUT_FILE.write_text(sanitize_text("\n".join(out)), encoding="utf-8")
+    import sys; sys.path.insert(0, str(ROOT)); from core.session_log import sanitize_text; OUT_FILE.write_text(sanitize_text("\n".join(out)), encoding="utf-8")
     print(f"SYMBOLS.md updated: {count} files indexed.")
 
 if __name__ == "__main__":
