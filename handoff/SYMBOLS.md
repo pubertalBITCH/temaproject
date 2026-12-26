@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 01:19:01 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 01:21:18 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -233,7 +233,7 @@
     - `def _send_json(payload, status)` [L247-L255]
     - `def do_GET()` [L257-L293]
     - `def log_message(fmt)` [L295-L296]
-  - `def run_server(host, port)` [L425-L431]
+  - `def run_server(host, port)` [L426-L432]
 
 ### `02_MONSTER_LAB/local_bridge.py`
   - `def load_env_files()` [L33-L71]
@@ -313,16 +313,17 @@
     - `def _read_deploy_cfg()` [L308-L319]
     - `def _notify_owner(text)` [L321-L332]
     - `def _sentinel_vps_guard(limiter)` [L334-L360]
-  - `class LordInquisitor` [L362-L444]
+  - `class LordInquisitor` [L362-L454]
     - `def __init__()` [L363-L367]
     - `def register_ordo(ordo)` [L368-L370]
-    - `def _inscribe_chronicle(reports)` [L371-L392]
-    - `def _dispatch_auto_incidents(events)` [L394-L417]
-    - `def convene_conclave()` [L418-L438]
-    - `def run_e2e_trials()` [L439-L444]
-  - `def _bg_loop()` [L451-L457]
-  - `class _InqHandler` [L459-L507]
-    - `def log_message()` [L460-L461]
-    - `def _send_json(data, code)` [L463-L469]
-    - `def do_GET()` [L471-L507]
-  - `def is_port_in_use(port)` [L509-L512]
+    - `def should_emit_alert(key, cooldown_sec)` [L371-L379]
+    - `def _inscribe_chronicle(reports)` [L381-L402]
+    - `def _dispatch_auto_incidents(events)` [L404-L427]
+    - `def convene_conclave()` [L428-L448]
+    - `def run_e2e_trials()` [L449-L454]
+  - `def _bg_loop()` [L461-L467]
+  - `class _InqHandler` [L469-L517]
+    - `def log_message()` [L470-L471]
+    - `def _send_json(data, code)` [L473-L479]
+    - `def do_GET()` [L481-L517]
+  - `def is_port_in_use(port)` [L519-L522]

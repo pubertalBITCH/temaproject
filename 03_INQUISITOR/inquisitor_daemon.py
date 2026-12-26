@@ -368,6 +368,16 @@ class LordInquisitor:
     def register_ordo(self, ordo: BaseOrdo) -> None:
         self.ordos = [o for o in self.ordos if o.ordo_name != ordo.ordo_name]
         self.ordos.append(ordo)
+    def should_emit_alert(self, key: str, cooldown_sec: float = 1800.0) -> bool:
+        if not hasattr(self, "_alert_cooldowns"):
+            self._alert_cooldowns = {}
+        now = time.time()
+        last = self._alert_cooldowns.get(key, 0.0)
+        if (now - last) < cooldown_sec:
+            return False
+        self._alert_cooldowns[key] = now
+        return True
+
     def _inscribe_chronicle(self, reports: list[OrdoReport]) -> None:
         events: list[tuple[str, SentinelVerdict]] = []
         for rep in reports:

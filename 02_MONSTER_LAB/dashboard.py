@@ -394,12 +394,13 @@ function renderModels(models) {
 function renderRequests(reqs) {
   const el = document.getElementById('requests');
   if (!reqs.length) { el.innerHTML = '<i>Нет запросов</i>'; return; }
-  let html = '<table><tr><th>Время</th><th>Модель</th><th>Статус</th><th>Задержка</th><th>★</th></tr>';
+  let html = '<table><tr><th>Время</th><th>Модель</th><th>Канал</th><th>Статус</th><th>Задержка</th><th>★</th></tr>';
   for (const r of reqs.slice().reverse()) {
     const statusClass = r.status === 'success' ? 'online' : 'offline';
     html += `<tr>
       <td><small>${r.ts || ''}</small></td>
       <td><code>${r.model || ''}</code></td>
+      <td>${(r.model||'').includes('pro')||(r.model||'').includes('sonnet')||(r.model||'').includes('glm-5')?'🔴 HEAVY':'🟢 ECO'}</td>
       <td><span class="status ${statusClass}">${r.status || ''}</span></td>
       <td>${r.latency_ms ? r.latency_ms + 'ms' : '—'}</td>
       <td>${r.rating ? r.rating + '★' : '—'}</td>
