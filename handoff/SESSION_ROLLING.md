@@ -10,6 +10,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-27 01:55 | core
+- Время: 2026-12-27 01:55
+- Проект: core
+- Запрос: push: TASK-27 to TASK-36: complete 37/37 MASTER_TODO pipeline and sync maps
+- Итог: TASK-27 to TASK-36: complete 37/37 MASTER_TODO pipeline and sync maps (a951540) — 4 files changed, 55 insertions(+), 55 deletions(-)
+- Файлы: MASTER_TODO.md, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md, opencode.json
+- Статус: committed
 ### 2026-12-27 01:44 | core
 - Время: 2026-12-27 01:44
 - Проект: core
@@ -72,12 +79,5 @@
 - Запрос: push: TASK-21: add parallel ThreadPoolExecutor runner and unit tests to orchestrator
 - Итог: TASK-21: add parallel ThreadPoolExecutor runner and unit tests to orchestrator (be0c17c) — символы: def run_parallel_batch, def _exec_one, class OrchestratorParallelTestCase, def test_file_locks_and_card_limits | 4 fi...
 - Файлы: MASTER_TODO.md, core/orchestrator.py, handoff/SYMBOLS.md, tests/test_orchestrator_parallel.py
-- Статус: committed
-### 2026-12-27 01:16 | core+monster_lab
-- Время: 2026-12-27 01:16
-- Проект: core+monster_lab
-- Запрос: push: TASK-20: add auto-quarantine penalty for failing models in local_bridge
-- Итог: TASK-20: add auto-quarantine penalty for failing models in local_bridge (2df02af) — 3 files changed, 41 insertions(+), 18 deletions(-)
-- Файлы: 02_MONSTER_LAB/local_bridge.py, MASTER_TODO.md, handoff/SYMBOLS.md
 - Статус: committed
 <!-- session-log:end -->
