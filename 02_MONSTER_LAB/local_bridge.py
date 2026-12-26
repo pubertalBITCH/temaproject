@@ -855,7 +855,9 @@ def _compute_model_score(model: str, models_stats: dict[str, Any]) -> float:
     total = stats.get("total", len(ratings) if ratings else 1)
     success_rate = (successes / total * 100) if total > 0 else 0.0
     
-    if success_rate < 50:
+    if total >= 10 and success_rate < 25:
+        base_score -= 55
+    elif success_rate < 50:
         base_score -= 30
     elif success_rate > 90:
         base_score += 10

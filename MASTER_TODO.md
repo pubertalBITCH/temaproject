@@ -32,3 +32,24 @@
 - [x] **[TASK-17] 🟢 Команда `python core/autopilot.py --run` (живой диспетчер очереди)** — добавить CLI-флаги `--run`, `--refill`, `--status` в `core/autopilot.py`, чтобы одной командой прогонять проверки пачки задач и обновлять `MASTER_TODO.md` + юнит-тест (`#core #autopilot #cli #runner #green`)
 - [x] **[TASK-18] 🟢 Авто-анализатор неэффективных моделей в `core/cockpit.py`** — добавить в пульт подсветку моделей с низким success-rate (`< 40%` при `>= 5` запросах) с рекомендацией понизить их приоритет в `opencode.json` + юнит-тест (`#core #cockpit #analytics #router #green`)
 - [x] **[TASK-19] 🔴 Финальная синхронизация витка 4: прогон всех тестов ядра (`90+`), обновление карт и `git push`** — верификация 100% зелёных тестов и отправка в репозиторий (`#core #release #push #heavy`)
+
+## Виток 5 — Блок А: Предельное усиление Ядра KOSMODROM
+- [x] **[TASK-20] 🟢 Авто-карантин хронически падающих моделей в `02_MONSTER_LAB/local_bridge.py`** — штраф `-55` при `total >= 10` и `success_rate < 25%` + юнит-тест (`#monster_lab #router #quarantine #green`)
+- [ ] **[TASK-21] 🟢 Параллельный раннер воркеров в `core/orchestrator.py`** — `run_parallel_batch` на `ThreadPoolExecutor` с прогоном команд и авто-очисткой worktree + юнит-тест (`#core #orchestrator #parallel #worktree #green`)
+- [ ] **[TASK-22] 🟢 Авто-тюнинг `opencode.json` (`core/cockpit.py --tune-router`)** — пересортировка моделей по живому КПД из `ai_router_stats.db` с бэкапом + юнит-тест (`#core #cockpit #opencode #auto-tune #green`)
+- [ ] **[TASK-23] 🟢 GitHub Actions CI-страж (`.github/workflows/ci.yml`)** — авто-запуск `unittest` тестов ядра и стража приватности при пуше (`#core #ci #github-actions #guard #green`)
+- [ ] **[TASK-24] 🟢 Дедупликация алертов Инквизитора (`03_INQUISITOR/inquisitor_daemon.py`)** — защита от спама одинаковыми алертами в рамках окна времени (`#inquisitor #alerts #dedup #green`)
+- [ ] **[TASK-25] 🟢 Веб-виджет Светофора на дашборде Монстра (`02_MONSTER_LAB/dashboard.py`)** — отображение статистики запросов по каналам и задержек (`#monster_lab #dashboard #ui #green`)
+- [ ] **[TASK-26] 🔴 Верификация Блока А (все тесты ядра зелёные + синхронизация карт)** (`#core #verify #heavy`)
+
+## Виток 6 — Блок Б: Продуктовые и монетизационные модули
+- [ ] **[TASK-27] 🟢 Аудит и доработка счётчика сэкономленного времени (`services/funnel_stats.py`)** (`#product #funnel #stats #green`)
+- [ ] **[TASK-28] 🟢 Аудит и усиление контроля квот/даунгрейда (`services/billing.py` + `services/gemini_ai.py`)** (`#product #billing #quota #green`)
+- [ ] **[TASK-29] 🟢 Аудит и усиление реферальной программы (`services/billing.py` + `handlers/billing_handler.py`)** (`#product #referral #growth #green`)
+- [ ] **[TASK-30] 🟢 Аудит оплаты Telegram Stars (`handlers/billing_handler.py`)** (`#product #stars #payments #green`)
+- [ ] **[TASK-31] 🟢 Аудит автоочистки сервисного шума (`src/ui/cleaner.py`)** (`#product #ui #cleaner #green`)
+- [ ] **[TASK-32] 🟢 Аудит утреннего/вечернего брифинга (`services/briefing.py`)** (`#product #briefing #schedule #green`)
+- [ ] **[TASK-33] 🟢 Аудит «Второго мозга» Vault Q&A (`services/rag_index.py` + `handlers/notes_handler.py`)** (`#product #vault #rag #green`)
+- [ ] **[TASK-34] 🟢 Аудит веб-админки (`src/admin_dashboard.py`)** (`#product #admin #dashboard #green`)
+- [ ] **[TASK-35] 🔴 Полный прогон всех тестов ядра и подпроекта (`unittest` + `pytest`)** (`#all #tests #verify #heavy`)
+- [ ] **[TASK-36] 🔴 Финальная синхронизация карт, живой статус `:8045`/`:8090` и `git push`** (`#release #push #heavy`)

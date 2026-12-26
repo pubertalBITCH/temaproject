@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 01:10:52 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 01:16:55 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -262,21 +262,21 @@
   - `def get_next_model_in_cascade(current_model, excluded)` [L799-L814]
   - `def generate_chunk_id()` [L817-L819]
   - `def _safe_load_telemetry(path)` [L822-L835]
-  - `def _compute_model_score(model, models_stats)` [L838-L885]
-  - `def rank_models_by_monster_rating(candidates, telemetry_path)` [L888-L909]
-  - `async def stream_openai_sse(response, upstream_resp, model)` [L913-L975]
-  - `async def handle_ui(request)` [L1191-L1198]
-  - `def _offline_ids_catalog()` [L1202-L1210]
-  - `async def handle_stats(request)` [L1212-L1268]
-  - `async def handle_telemetry(request)` [L1271-L1273]
-  - `async def handle_health(request)` [L1276-L1278]
-  - `async def proxy_chat_completion(session, messages, model, api_key, stream)` [L1281-L1363]
-  - `def _get_next_ranked_model(ranked_models, tried)` [L1366-L1373]
-  - `def _read_opencode_key()` [L1377-L1385]
-  - `async def handle_chat_completions(request)` [L1386-L1513]
-  - `def create_app()` [L1516-L1528]
-  - `def run_server(port)` [L1531-L1534]
-  - `def is_port_in_use(port)` [L1537-L1540]
+  - `def _compute_model_score(model, models_stats)` [L838-L887]
+  - `def rank_models_by_monster_rating(candidates, telemetry_path)` [L890-L911]
+  - `async def stream_openai_sse(response, upstream_resp, model)` [L915-L977]
+  - `async def handle_ui(request)` [L1193-L1200]
+  - `def _offline_ids_catalog()` [L1204-L1212]
+  - `async def handle_stats(request)` [L1214-L1270]
+  - `async def handle_telemetry(request)` [L1273-L1275]
+  - `async def handle_health(request)` [L1278-L1280]
+  - `async def proxy_chat_completion(session, messages, model, api_key, stream)` [L1283-L1365]
+  - `def _get_next_ranked_model(ranked_models, tried)` [L1368-L1375]
+  - `def _read_opencode_key()` [L1379-L1387]
+  - `async def handle_chat_completions(request)` [L1388-L1515]
+  - `def create_app()` [L1518-L1530]
+  - `def run_server(port)` [L1533-L1536]
+  - `def is_port_in_use(port)` [L1539-L1542]
 
 ### `03_INQUISITOR/inquisitor_daemon.py`
   - `class SentinelVerdict` [L21-L26]
