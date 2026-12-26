@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 01:18:52 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 01:19:01 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -48,7 +48,8 @@
   - `def get_router_top_models(db_path, limit)` [L42-L67]
   - `def find_weak_models(models, min_requests, min_rate)` [L69-L77]
   - `def render_cockpit_report(root)` [L79-L99]
-  - `def main()` [L101-L103]
+  - `def tune_opencode_router(root)` [L105-L136]
+  - `def main(argv)` [L138-L144]
 
 ### `core/config.py`
   - `def get(name, default)` [L15-L17]

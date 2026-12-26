@@ -98,7 +98,48 @@ def render_cockpit_report(root: Path = ROOT) -> str:
         lines.append("Weak models alert: " + ", ".join(weak))
     return "\n".join(lines)
 
-def main() -> int:
+import json
+import shutil
+from datetime import datetime
+
+def tune_opencode_router(root: Path = ROOT) -> dict[str, Any]:
+    """Пересортировывает модели в opencode.json по реальному КПД из ai_router_stats.db (с бэкапом)."""
+    cfg_path = root / "opencode.json"
+    db_path = root / "02_MONSTER_LAB" / "ai_router_stats.db"
+    if not cfg_path.exists():
+        return {"ok": False, "reason": "opencode.json not found"}
+    raw_cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    models_dict = raw_cfg.get("provider", {}).get("anymodel", {}).get("models", {})
+    if not models_dict:
+        return {"ok": False, "reason": "no anymodel models"}
+
+    stats_list = get_router_top_models(db_path, limit=50)
+    score_map: dict[str, float] = {}
+    for m in stats_list:
+        tot = max(1, int(m["total"]))
+        rate = int(m["successes"]) / tot
+        lat_penalty = min(0.3, int(m["avg_ms"]) / 20000.0)
+        score_map[m["model"]] = round(rate - lat_penalty, 4)
+
+    ordered_keys = sorted(models_dict.keys(), key=lambda k: score_map.get(k, 0.5), reverse=True)
+    new_models = {k: models_dict[k] for k in ordered_keys}
+    if list(new_models.keys()) == list(models_dict.keys()):
+        return {"ok": True, "changed": False, "order": ordered_keys}
+
+    bak_dir = root / "backup"
+    bak_dir.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    shutil.copy2(cfg_path, bak_dir / f"opencode_{ts}.json")
+
+    raw_cfg["provider"]["anymodel"]["models"] = new_models
+    cfg_path.write_text(json.dumps(raw_cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"ok": True, "changed": True, "order": ordered_keys}
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    if "--tune-router" in args:
+        res = tune_opencode_router()
+        print("TUNE_ROUTER:", json.dumps(res, ensure_ascii=False))
     print(render_cockpit_report())
     return 0
 
