@@ -66,6 +66,16 @@ def get_router_top_models(db_path: Path = DB_PATH, limit: int = 5) -> list[dict[
     except Exception:
         return []
 
+def find_weak_models(models: list[dict[str, Any]], min_requests: int = 5, min_rate: float = 0.4) -> list[str]:
+    """Возвращает список моделей с низким процентом успеха (< min_rate при >= min_requests)."""
+    weak: list[str] = []
+    for m in models:
+        total = int(m.get("total") or 0)
+        succ = int(m.get("successes") or 0)
+        if total >= min_requests and (succ / total) < min_rate:
+            weak.append(f"{m['model']} ({succ}/{total} ok)")
+    return weak
+
 def render_cockpit_report(root: Path = ROOT) -> str:
     """Формирует текстовый дашборд состояния KOSMODROM."""
     mon_up = check_local_port(8045)
@@ -83,6 +93,9 @@ def render_cockpit_report(root: Path = ROOT) -> str:
     else:
         for m in models:
             lines.append(f"  - {m['model']}: {m['successes']}/{m['total']} ok | avg {m['avg_ms']}ms | ${m['cost_usd']}")
+    weak = find_weak_models(models)
+    if weak:
+        lines.append("Weak models alert: " + ", ".join(weak))
     return "\n".join(lines)
 
 def main() -> int:

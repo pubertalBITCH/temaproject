@@ -2,7 +2,7 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
-from core.cockpit import get_router_top_models, get_todo_progress
+from core.cockpit import find_weak_models, get_router_top_models, get_todo_progress
 
 class CockpitTestCase(unittest.TestCase):
     def test_todo_progress_and_db_stats(self):
@@ -17,12 +17,14 @@ class CockpitTestCase(unittest.TestCase):
             conn = sqlite3.connect(db)
             conn.execute("CREATE TABLE model_stats (model TEXT, total_requests INT, successes INT, total_latency_ms INT, total_cost_usd REAL)")
             conn.execute("INSERT INTO model_stats VALUES ('deepseek/deepseek-chat', 10, 9, 12000, 0.02)")
+            conn.execute("INSERT INTO model_stats VALUES ('bad/model', 10, 1, 50000, 0.05)")
             conn.commit()
             conn.close()
 
             top = get_router_top_models(db)
-            self.assertEqual(len(top), 1)
-            self.assertEqual(top[0]["avg_ms"], 1200)
+            self.assertEqual(len(top), 2)
+            weak = find_weak_models(top)
+            self.assertEqual(weak, ["bad/model (1/10 ok)"])
 
 if __name__ == "__main__":
     unittest.main()
