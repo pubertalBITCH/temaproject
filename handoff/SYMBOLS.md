@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 01:59:03 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 02:12:56 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -47,9 +47,9 @@
   - `def get_todo_progress(todo_path)` [L28-L40]
   - `def get_router_top_models(db_path, limit)` [L42-L67]
   - `def find_weak_models(models, min_requests, min_rate)` [L69-L77]
-  - `def render_cockpit_report(root)` [L79-L99]
-  - `def tune_opencode_router(root)` [L105-L136]
-  - `def main(argv)` [L138-L144]
+  - `def render_cockpit_report(root)` [L79-L107]
+  - `def tune_opencode_router(root)` [L113-L144]
+  - `def main(argv)` [L146-L152]
 
 ### `core/config.py`
   - `def get(name, default)` [L15-L17]
@@ -111,6 +111,13 @@
   - `def sync_all_repo_about()` [L249-L259]
   - `def _last_commit_files()` [L262-L274]
   - `def main(argv)` [L277-L380]
+
+### `core/release_doctor.py`
+  - `def check_port(port, host, timeout)` [L18-L23]
+  - `def check_sqlite_integrity(db_path)` [L25-L34]
+  - `def check_hot_cache_health(cache_path)` [L36-L41]
+  - `def run_diagnostics(root)` [L43-L59]
+  - `def main()` [L61-L64]
 
 ### `core/repo_index.py`
   - `def _scan_targets()` [L19-L21]

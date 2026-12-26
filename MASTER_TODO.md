@@ -64,3 +64,9 @@
 - [x] **[TASK-41] 🟢 Шаг 11/12 🔴 Поднятие OAuth-коллбэка с доменом/SSL и привязка аккаунтов в меню (`notify_server.py`, `config.py`, `handlers/start_handler.py`, `ui/keyboards.py`, `tests/...`)**
 - [x] **[TASK-42] 🟢 Шаг 12/12 🔴 Tool Calling ИИ для управления встречами + инъекция расписания в утренний брифинг (`services/gemini_ai.py`, `services/calendar_sync.py`, `services/briefing.py`, `handlers/ai_handler.py`, `tests/...`)**
 - [x] **[TASK-43] 🟢 Шаг 4/4 🟢 Контроль ночного бэкапа 03:00 МСК 14.12.2026: бэкап 13.12 в 00:00 UTC отработал ещё на старом образе — WARNING `Яндекс.Диск API PUT: HTTP 403` + `GET: HTTP 403`; папка `app:/private_project_backups` на Диске создана (read-only проба), но пуста — после деплоя ожидается новый `tg_backup_*.zip` без 403.**
+
+## Виток 9 — Усиление сильных сторон: самоочистка БД, Release Doctor и сквозной аудит
+- [x] **[TASK-44] 🟢 Очистка статистики роутера от служебного алиаса `auto` (`02_MONSTER_LAB/local_bridge.py` + `ai_router_stats.db`)** — удалить накопленные фантомные записи `model='auto'` (0/274) из `model_stats` и гарантировать их фильтрацию при записи + юнит-тест (`#monster_lab #db #cleanup #green`)
+- [x] **[TASK-45] 🟢 Единый диагност релиза (`core/release_doctor.py`)** — автоматическая проверка здоровья всех 3 портов (`8765`, `8045`, `8090`), целостности SQLite БД (`PRAGMA integrity_check`), лимита горячего кэша и чистоты `git status` + юнит-тест (`#core #doctor #health #integrity #green`)
+- [x] **[TASK-46] 🟢 Интеграция `release_doctor` в `core/cockpit.py` и `core/nightly_sweeper.py`** — вывод индекса здоровья империи прямо в CLI-пульт и в ночной автопатруль (`#core #cockpit #nightly #integration #green`)
+- [x] **[TASK-47] 🔴 Финальный прогон всех тестов ядра и продукта, синхронизация карт и пуш Витка 9** (`#core #release #push #heavy`)

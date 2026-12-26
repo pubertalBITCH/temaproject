@@ -10,6 +10,55 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-27 02:12 | core
+- Время: 2026-12-27 02:12
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
+- Файлы: -
+- Статус: pushed
+### 2026-12-27 02:12 | core
+- Время: 2026-12-27 02:12
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py
+- Файлы: -
+- Статус: pushed
+### 2026-12-27 02:12 | core
+- Время: 2026-12-27 02:12
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-27 02:08 | core
+- Время: 2026-12-27 02:08
+- Проект: core
+- Запрос: push: TASK-41 to TASK-43: add OAuth callback, calendar briefing injection, complete 44/44 MASTER_TODO
+- Итог: TASK-41 to TASK-43: add OAuth callback, calendar briefing injection, complete 44/44 MASTER_TODO (1de4f13) — 2 files changed, 6 insertions(+), 6 deletions(-)
+- Файлы: BACKLOG.md, MASTER_TODO.md
+- Статус: committed
+### 2026-12-27 02:07 | core
+- Время: 2026-12-27 02:07
+- Проект: core
+- Запрос: push: TASK-40: implement encrypted ENCv1 calendar OAuth storage and unit tests
+- Итог: TASK-40: implement encrypted ENCv1 calendar OAuth storage and unit tests (33ef7a0) — 2 files changed, 7 insertions(+), 1 deletion(-)
+- Файлы: BACKLOG.md, MASTER_TODO.md
+- Статус: committed
+### 2026-12-27 01:59 | core
+- Время: 2026-12-27 01:59
+- Проект: core
+- Запрос: push: TASK-37 to TASK-39: verify Security Scanner & Video Pro Vision, complete 40/40 MASTER_TODO
+- Итог: TASK-37 to TASK-39: verify Security Scanner & Video Pro Vision, complete 40/40 MASTER_TODO (26a479d) — 3 files changed, 7 insertions(+), 7 deletions(-)
+- Файлы: BACKLOG.md, MASTER_TODO.md, handoff/SYMBOLS.md
+- Статус: committed
+### 2026-12-27 01:58 | core+inquisitor+monster_lab
+- Время: 2026-12-27 01:58
+- Проект: core+inquisitor+monster_lab
+- Запрос: push: Auto-backup: 2026-12-27 01:58
+- Итог: Auto-backup: 2026-12-27 01:58 (e27d00a) — 4 files changed, 17 insertions(+), 8 deletions(-)
+- Файлы: 02_MONSTER_LAB/ai_router_stats.db, 03_INQUISITOR/INCIDENTS_REPORT.md, MASTER_TODO.md, handoff/SESSION_ROLLING.md
+- Статус: committed
 ### 2026-12-27 01:55 | core
 - Время: 2026-12-27 01:55
 - Проект: core
@@ -31,53 +80,4 @@
 - Итог: msg (-) — core/push.py
 - Файлы: -
 - Статус: pushed
-### 2026-12-27 01:44 | core
-- Время: 2026-12-27 01:44
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-27 01:21 | core+inquisitor+monster_lab
-- Время: 2026-12-27 01:21
-- Проект: core+inquisitor+monster_lab
-- Запрос: push: TASK-24 to TASK-26: complete Block A core upgrades (alert dedup, dashboard channel tag, 90/90 tests)
-- Итог: TASK-24 to TASK-26: complete Block A core upgrades (alert dedup, dashboard channel tag, 90/90 tests) (d24fa19) — символы: def should_emit_alert | 4 files changed, 29 insertions(+), 17 deletions(-)
-- Файлы: 02_MONSTER_LAB/dashboard.py, 03_INQUISITOR/inquisitor_daemon.py, MASTER_TODO.md, handoff/SYMBOLS.md
-- Статус: committed
-### 2026-12-27 01:21 | core
-- Время: 2026-12-27 01:21
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
-- Файлы: -
-- Статус: pushed
-### 2026-12-27 01:21 | core
-- Время: 2026-12-27 01:21
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py
-- Файлы: -
-- Статус: pushed
-### 2026-12-27 01:21 | core
-- Время: 2026-12-27 01:21
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-27 01:19 | core
-- Время: 2026-12-27 01:19
-- Проект: core
-- Запрос: push: TASK-22 & TASK-23: add auto-tuning for opencode.json and GitHub Actions CI guard
-- Итог: TASK-22 & TASK-23: add auto-tuning for opencode.json and GitHub Actions CI guard (9100bbf) — символы: def tune_opencode_router, def main | 4 files changed, 72 insertions(+), 5 deletions(-)
-- Файлы: .github/workflows/ci.yml, MASTER_TODO.md, core/cockpit.py, handoff/SYMBOLS.md
-- Статус: committed
-### 2026-12-27 01:18 | core
-- Время: 2026-12-27 01:18
-- Проект: core
-- Запрос: push: TASK-21: add parallel ThreadPoolExecutor runner and unit tests to orchestrator
-- Итог: TASK-21: add parallel ThreadPoolExecutor runner and unit tests to orchestrator (be0c17c) — символы: def run_parallel_batch, def _exec_one, class OrchestratorParallelTestCase, def test_file_locks_and_card_limits | 4 fi...
-- Файлы: MASTER_TODO.md, core/orchestrator.py, handoff/SYMBOLS.md, tests/test_orchestrator_parallel.py
-- Статус: committed
 <!-- session-log:end -->

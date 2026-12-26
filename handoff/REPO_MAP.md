@@ -16,6 +16,7 @@
 - `core/nightly_sweeper.py` — Ночной автономный патруль KOSMODROM (Nightly Sweeper).
 - `core/orchestrator.py` — Автономный диспетчер параллельных потоков KOSMODROM (СЭР ВИЖН v2.0).
 - `core/push.py` — Кроссплатформенный пуш ВЕКТОРА: тесты → бейджи → карта → индекс → commit → push.
+- `core/release_doctor.py` — Единый диагност здоровья и целостности империи KOSMODROM (СЭР ВИЖН v2.0).
 - `core/repo_index.py` — Сверхбыстрый AST-индексатор символов ВЕКТОРА: одна строка на модуль.
 - `core/run_tests.py` — Единый быстрый раннер всех тестов ВЕКТОРА.
 - `core/session_log.py` — Кольцевой журнал сессий для эстафеты чатов (FIFO, 10 шагов).

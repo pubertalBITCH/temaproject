@@ -82,10 +82,18 @@ def render_cockpit_report(root: Path = ROOT) -> str:
     inq_up = check_local_port(8090)
     prog = get_todo_progress(root / "MASTER_TODO.md")
     models = get_router_top_models(root / "02_MONSTER_LAB" / "ai_router_stats.db")
+    try:
+        from core.release_doctor import run_diagnostics
+        doc = run_diagnostics(root)
+        db_flag = "OK" if doc["sqlite_ok"] else "ERR"
+        health_str = f"{doc['health_score']}/100 (DB={db_flag}, Cache={doc['hot_cache_lines']}/32)"
+    except Exception:
+        health_str = "N/A"
     lines = [
         "=== KOSMODROM COCKPIT (СЭР ВИЖН v2.0) ===",
         f"Services : Monster(:8045)={'ONLINE' if mon_up else 'OFFLINE'} | Inquisitor(:8090)={'ONLINE' if inq_up else 'OFFLINE'}",
         f"Pipeline : {prog['done']}/{prog['total']} tasks done (open: {prog['open']})",
+        f"Health   : {health_str}",
         "Top AI Models (ai_router_stats.db):",
     ]
     if not models:
