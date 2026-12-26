@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 02:13:07 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 02:36:36 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -117,7 +117,8 @@
   - `def check_sqlite_integrity(db_path)` [L25-L34]
   - `def check_hot_cache_health(cache_path)` [L36-L41]
   - `def run_diagnostics(root)` [L43-L59]
-  - `def main()` [L61-L64]
+  - `def copy_orbita_userscript(root)` [L61-L69]
+  - `def main(argv)` [L71-L79]
 
 ### `core/repo_index.py`
   - `def _scan_targets()` [L19-L21]

@@ -58,7 +58,22 @@ def run_diagnostics(root: Path = ROOT) -> dict[str, Any]:
         "hot_cache_lines": cache_lines,
     }
 
-def main() -> int:
+def copy_orbita_userscript(root: Path = ROOT) -> bool:
+    """Копирует актуальный ps_bridge/orbita.user.js в буфер обмена Windows (clip.exe)."""
+    import subprocess
+    js_path = root / "ps_bridge" / "orbita.user.js"
+    if not js_path.exists():
+        return False
+    data = js_path.read_bytes()
+    proc = subprocess.run(["clip"], input=data, capture_output=True)
+    return proc.returncode == 0
+
+def main(argv: list[str] | None = None) -> int:
+    import sys
+    args = argv if argv is not None else sys.argv[1:]
+    if "--copy-orbita" in args:
+        ok = copy_orbita_userscript()
+        print(f"COPY_ORBITA_CLIPBOARD: {'OK' if ok else 'FAILED'}")
     res = run_diagnostics()
     print(f"RELEASE_DOCTOR_SCORE: {res['health_score']}/100 | ports={res['ports']} | db={res['sqlite_ok']} | cache={res['hot_cache_ok']} ({res['hot_cache_lines']} lines)")
     return 0 if res["health_score"] >= 80 else 1

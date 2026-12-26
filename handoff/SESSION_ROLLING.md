@@ -10,6 +10,27 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-27 02:24 | orbita_bridge
+- Время: 2026-12-27 02:24
+- Проект: orbita_bridge
+- Запрос: push: fix(orbita): upgrade message submit trigger (PointerEvent+Enter) and raise watchdog threshold to 90s
+- Итог: fix(orbita): upgrade message submit trigger (PointerEvent+Enter) and raise watchdog threshold to 90s (296ae54) — 1 file changed, 17 insertions(+), 7 deletions(-)
+- Файлы: ps_bridge/orbita.user.js
+- Статус: committed
+### 2026-12-27 02:13 | core
+- Время: 2026-12-27 02:13
+- Проект: core
+- Запрос: push: fix(cockpit): support direct script import for release_doctor health score
+- Итог: fix(cockpit): support direct script import for release_doctor health score (88a17f6) — 2 files changed, 8 insertions(+), 5 deletions(-)
+- Файлы: core/cockpit.py, handoff/SYMBOLS.md
+- Статус: committed
+### 2026-12-27 02:12 | core
+- Время: 2026-12-27 02:12
+- Проект: core
+- Запрос: push: TASK-44 to TASK-47: add release_doctor (100/100 health), clean router DB, 91/91 tests green
+- Итог: TASK-44 to TASK-47: add release_doctor (100/100 health), clean router DB, 91/91 tests green (a3807f6) — символы: def check_port, def check_sqlite_integrity, def check_hot_cache_health, def run_diagnostics, def main (+...
+- Файлы: MASTER_TODO.md, core/cockpit.py, core/release_doctor.py, handoff/REPO_MAP.md, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md (+1)
+- Статус: committed
 ### 2026-12-27 02:12 | core
 - Время: 2026-12-27 02:12
 - Проект: core
@@ -59,25 +80,4 @@
 - Итог: Auto-backup: 2026-12-27 01:58 (e27d00a) — 4 files changed, 17 insertions(+), 8 deletions(-)
 - Файлы: 02_MONSTER_LAB/ai_router_stats.db, 03_INQUISITOR/INCIDENTS_REPORT.md, MASTER_TODO.md, handoff/SESSION_ROLLING.md
 - Статус: committed
-### 2026-12-27 01:55 | core
-- Время: 2026-12-27 01:55
-- Проект: core
-- Запрос: push: TASK-27 to TASK-36: complete 37/37 MASTER_TODO pipeline and sync maps
-- Итог: TASK-27 to TASK-36: complete 37/37 MASTER_TODO pipeline and sync maps (a951540) — 4 files changed, 55 insertions(+), 55 deletions(-)
-- Файлы: MASTER_TODO.md, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md, opencode.json
-- Статус: committed
-### 2026-12-27 01:44 | core
-- Время: 2026-12-27 01:44
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
-- Файлы: -
-- Статус: pushed
-### 2026-12-27 01:44 | core
-- Время: 2026-12-27 01:44
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py
-- Файлы: -
-- Статус: pushed
 <!-- session-log:end -->

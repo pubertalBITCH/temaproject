@@ -335,8 +335,12 @@
     setInterval(async () => {
         buildUI();
         if (!auto || busy || aborted) return;
-        const stopBtn = Array.from(document.querySelectorAll('button[aria-label*="Stop generating" i], button[aria-label*="Остановить генерацию" i]')).find(b => b.offsetParent !== null);
-        if (stopBtn) { setStatus(step + '/' + maxSteps + ' · ИИ пишет…', '#fdd663'); return; }
+        const stopBtn = Array.from(document.querySelectorAll('button[aria-label*="Stop generating" i], button[aria-label*="Остановить генерацию" i]')).find(b => {
+            const r = b.getBoundingClientRect();
+            return b.offsetParent !== null && r.width > 4 && r.height > 4 && !b.disabled;
+        });
+        const elapsedSec = Math.floor((Date.now() - lastActivity) / 1000);
+        if (stopBtn && elapsedSec < 180) { setStatus(step + '/' + maxSteps + ' · ИИ пишет… ' + elapsedSec + 'с', '#fdd663'); return; }
         if (Date.now() - lastActivity > 90000 && !document.getElementById('orbita-confirm-ov')) {
             if (watchdogRetries < 2) {
                 watchdogRetries++; lastActivity = Date.now();
