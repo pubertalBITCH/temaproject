@@ -869,6 +869,16 @@ def _compute_model_score(model: str, models_stats: dict[str, Any]) -> float:
     if "timeout" in error_types:
         base_score -= 25
     
+    latencies = [float(x) for x in stats.get("latencies_ms", []) if isinstance(x, (int, float)) and x > 0]
+    if latencies:
+        avg_lat = (sum(latencies) / max(1, total)) if (len(latencies) == 1 and total > 1) else (sum(latencies) / len(latencies))
+        if avg_lat < 1500:
+            base_score += 8
+        elif avg_lat > 8000:
+            base_score -= 15
+        elif avg_lat > 5000:
+            base_score -= 8
+
     if model in RELIABLE_MODELS:
         base_score += 5
     
