@@ -128,7 +128,7 @@ def deploy(dry_run: bool = False) -> bool:
     docker compose up -d --force-recreate
     """
     ssh_deploy = ["ssh", "-o", "StrictHostKeyChecking=no", target, remote_deploy_script]
-    res = run_cmd(ssh_deploy, env, timeout=120)
+    res = run_cmd(ssh_deploy, env, timeout=300)
     if res.returncode != 0:
         print(f"❌ Ошибка деплоя/сборки на сервере: {res.stderr}")
         # Авто-откат
