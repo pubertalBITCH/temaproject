@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 00:33:18 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 00:33:54 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -81,9 +81,10 @@
 
 ### `core/new_project.py`
   - `def _write(path, text)` [L24-L27]
-  - `def create_project(name, root)` [L30-L53]
-  - `def _scaffold_files(name, project_dir, skill_dir)` [L56-L222]
-  - `def main(argv)` [L225-L237]
+  - `def run_zero_phase_radar(query)` [L30-L37]
+  - `def create_project(name, root)` [L39-L62]
+  - `def _scaffold_files(name, project_dir, skill_dir)` [L65-L231]
+  - `def main(argv)` [L234-L246]
 
 ### `core/nightly_sweeper.py`
   - `def run_nightly()` [L19-L61]

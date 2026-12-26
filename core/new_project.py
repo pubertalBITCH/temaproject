@@ -27,6 +27,15 @@ def _write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def run_zero_phase_radar(query: str) -> str:
+    """Нулевая фаза СЭР ВИЖН v2.0: поиск готовых open-source решений перед созданием проекта."""
+    try:
+        from core.github_radar import format_radar_markdown, search_github_solutions
+        hits = search_github_solutions(query, limit=3)
+        return format_radar_markdown(query, hits)
+    except Exception:
+        return ""
+
 def create_project(name: str, root: Path = BASE_DIR) -> Path:
     """Создать projects/<name>/ и ленивый скилл; существующие не перезаписывать."""
     if not isinstance(name, str) or not name.strip() or not NAME_RE.fullmatch(name):
