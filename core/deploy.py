@@ -59,9 +59,9 @@ def deploy(dry_run: bool = False) -> bool:
     env = _load_env()
     host = env.get("DEPLOY_HOST")
     user = env.get("DEPLOY_USER", "root")
-    path_dir = env.get("DEPLOY_PATH", "/opt/app")
-    container = env.get("DEPLOY_CONTAINER", "app-bot")
-    image = env.get("DEPLOY_IMAGE", "app-bot:latest")
+    path_dir = env.get("DEPLOY_PATH", "/opt/tg_control")
+    container = env.get("DEPLOY_CONTAINER", "tg-control-bot")
+    image = env.get("DEPLOY_IMAGE", "tg-control-bot:latest")
 
     if not host:
         print("❌ Ошибка: DEPLOY_HOST не задан в .env")

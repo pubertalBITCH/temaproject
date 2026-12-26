@@ -10,6 +10,27 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-26 23:41 | core
+- Время: 2026-12-26 23:41
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-26 23:41 | core
+- Время: 2026-12-26 23:41
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-26 23:40 | core
+- Время: 2026-12-26 23:40
+- Проект: core
+- Запрос: push: Quick update
+- Итог: Quick update (dbfe2aa)
+- Файлы: 02_MONSTER_LAB/ai_router_stats.db, handoff/SESSION_ROLLING.md
+- Статус: pushed
 ### 2026-12-26 23:40 | core
 - Время: 2026-12-26 23:40
 - Проект: core
@@ -54,27 +75,6 @@
 - Статус: pushed
 ### 2026-12-19 20:22 | core
 - Время: 2026-12-19 20:22
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-19 17:05 | KOSMODROM
-- Время: 2026-12-19 17:05
-- Проект: KOSMODROM
-- Запрос: Спринт по Директиве Оркестр: /week, Vault Q&A, ephemeral cleanup и value funnel
-- Итог: Коммит cd23c6e (11 файлов, 22 теста зелёные), запущен общий push
-- Файлы: projects/private-project/src/bot.py,projects/private-project/src/handlers/notes_handler.py,projects/private-project/src/handlers/stats_handler.py,projects/private-project/src/services/billing.py
-- Статус: ok
-### 2026-12-19 17:05 | core
-- Время: 2026-12-19 17:05
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-19 17:05 | core
-- Время: 2026-12-19 17:05
 - Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
