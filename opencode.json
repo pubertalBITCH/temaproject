@@ -2,20 +2,20 @@
   "provider": {
     "anymodel": {
       "models": {
+        "am/free": {
+          "name": "0. Free Auto (0$)"
+        },
+        "glm/glm-5": {
+          "name": "4. GLM-5 (Про)"
+        },
         "deepseek/deepseek-chat": {
           "name": "1. DeepSeek V3 (Супер-эконом)"
         },
         "glm/glm-4.7": {
           "name": "3. GLM-4.7 (Эконом)"
         },
-        "am/free": {
-          "name": "0. Free Auto (0$)"
-        },
         "google/gemini-2.5-flash": {
           "name": "2. Gemini 2.5 Flash (Быстро и дёшево)"
-        },
-        "glm/glm-5": {
-          "name": "4. GLM-5 (Про)"
         }
       },
       "name": "AnyModel",
