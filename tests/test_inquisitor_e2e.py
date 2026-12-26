@@ -8,7 +8,7 @@ import inquisitor_daemon as inq
 
 def test_01_hierarchy_and_extensibility():
     lord = inq.LordInquisitor()
-    assert [o.ordo_name for o in lord.ordos] == ["OrdoOrbita", "OrdoMonstrum", "OrdoMechanicus", "Ordoprivate-bot"]
+    assert [o.ordo_name for o in lord.ordos] == ["OrdoOrbita", "OrdoMonstrum", "OrdoMechanicus", "OrdoRemoteBot"]
     class OrdoFutureNode(inq.BaseOrdo):
         ordo_name = "OrdoFutureNode"
         domain_name = "NEW_SERVICE"
@@ -33,12 +33,12 @@ def test_03_monstrum_syncs_mirrors(tmp_path, monkeypatch):
     assert inq.OrdoMonstrum()._sentinel_monster_mirrors().sanctified
     assert p2.read_text(encoding="utf-8") == "# V2"
 
-def test_04_private-bot_purges_non_latin1_ua(tmp_path, monkeypatch):
+def test_04_private_bot_purges_non_latin1_ua(tmp_path, monkeypatch):
     monkeypatch.setattr(inq, "ROOT", tmp_path)
     s = os.path.join(str(tmp_path), "projects", "private_project", "src")
     os.makedirs(s)
     f = Path(os.path.join(s, "a.py")); f.write_text('{"User-Agent": "Mozilla/5.0 (ВЕКТОР)"}', encoding="utf-8")
-    assert inq.Ordoprivate-bot()._sentinel_latin1_headers().sanctified
+    assert inq.OrdoRemoteBot()._sentinel_latin1_headers().sanctified
     assert "ВЕКТОР" not in f.read_text(encoding="utf-8")
 
 def test_05_exterminatus_limiter():
@@ -51,7 +51,7 @@ def test_06_vps_guard_restarts_down_container(tmp_path, monkeypatch):
     lim = inq.ExterminatusLimiter()
     fake_resp = MagicMock(returncode=1, stdout="false", stderr="")
     with patch.object(inq.subprocess, "run", return_value=fake_resp) as mock_run:
-        v = inq.Ordoprivate-bot()._sentinel_vps_guard(limiter=lim)
+        v = inq.OrdoRemoteBot()._sentinel_vps_guard(limiter=lim)
         assert v.purified and "Restarted private_project on 10.0.0.1" in v.sanctified
         assert mock_run.call_count == 2
 

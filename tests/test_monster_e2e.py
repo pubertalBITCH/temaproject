@@ -1,4 +1,12 @@
-﻿import os, sys, pytest
+import os, sys
+try:
+    import pytest
+except ImportError:
+    class _PytestShim:
+        class mark:
+            @staticmethod
+            def anyio(fn): return fn
+    pytest = _PytestShim()
 from pathlib import Path
 from unittest.mock import MagicMock, AsyncMock
 from aiohttp.test_utils import TestClient, TestServer

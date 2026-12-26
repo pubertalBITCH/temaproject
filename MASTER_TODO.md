@@ -11,3 +11,8 @@
 - [x] **[TASK-04] 🟢 Автопилот-конвейер «Змейка» (`core/autopilot.py`)** — цикл чтения незакрытых задач из `MASTER_TODO.md`, блокировка файлов (`orchestrator.py`), запуск `unittest` с авто-откатом при провале и отчёт в `SESSION_ROLLING.md` (`#core #autopilot #snake #automation #green`)
 - [x] **[TASK-05] 🔴 Пульт управления на дашборде Инквизитора (`03_INQUISITOR/inquisitor_daemon.py` + `dashboard.html`)** — добавить POST-эндпоинты `/api/action/conclave`, `/api/action/nightly`, `/api/action/sync-symbols` и интерактивные кнопки запуска на дашборде `:8090` (`#inquisitor #dashboard #ui #heavy`)
 - [x] **[TASK-06] 🔴 Финальный прогон всех тестов ядра и синхронизация релиза** — прогон `unittest` + `sync_symbols.py` + `sync_directives.py` + коммит и отчёт (`#core #release #verify #heavy`)
+
+## Следующий виток (авто-продление конвейера)
+- [x] **[TASK-07] 🟢 Починить `test_03_monster_local_placeholder_key_replaced_with_real_sk` и импорт `test_monster_e2e`** — привести `tests/test_kosmodrom_monster_bridge_e2e.py` и `tests/test_monster_e2e.py` к актуальным путям без приватных маркеров (`#core #tests #monster_lab #green`)
+- [x] **[TASK-08] 🟢 Починить `test_create_project_generates_required_files` в `tests/test_core_tooling.py`** — синхронизировать шаблон генератора новых проектов с обновлёнными директивами СЭР ВИЖН v2.0 (`#core #tests #tooling #green`)
+- [x] **[TASK-09] 🔴 Telegram-алерты и живой контроль Инквизитора (`03_INQUISITOR/inquisitor_daemon.py` :8090)** — убедиться, что фоновый HTTP-сервер `:8090` стабильно поднимается в отдельном процессе и шлёт алерты при деградации узлов (`#inquisitor #alerts #telegram #heavy`)

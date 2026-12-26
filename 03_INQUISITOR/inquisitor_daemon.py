@@ -267,8 +267,8 @@ class OrdoMechanicus(BaseOrdo):
             return SentinelVerdict('SentinelMemoryWatchdog', purified=True, heresy=f'Detected {restarted_count} memory leaks > 400 MB', sanctified='; '.join(details))
         return SentinelVerdict('SentinelMemoryWatchdog', purified=True, meta={'watched_python_processes': len(data)})
 
-class Ordoprivate-bot(BaseOrdo):
-    ordo_name = 'Ordoprivate-bot'
+class OrdoRemoteBot(BaseOrdo):
+    ordo_name = 'OrdoRemoteBot'
     domain_name = 'private-bot_private_project'
     def service_sentinels(self, limiter: ExterminatusLimiter) -> list[Any]:
         return [self._sentinel_latin1_headers, self._sentinel_remote_beacon, lambda: self._sentinel_vps_guard(limiter)]
@@ -362,7 +362,7 @@ class Ordoprivate-bot(BaseOrdo):
 class LordInquisitor:
     def __init__(self) -> None:
         self.limiter = ExterminatusLimiter(max_purges=3, window_sec=300)
-        self.ordos: list[BaseOrdo] = [OrdoOrbita(), OrdoMonstrum(), OrdoMechanicus(), Ordoprivate-bot()]
+        self.ordos: list[BaseOrdo] = [OrdoOrbita(), OrdoMonstrum(), OrdoMechanicus(), OrdoRemoteBot()]
         self.last_cycle: dict[str, Any] = {}
         self.e2e_summary: dict[str, Any] = {'status': 'pending'}
     def register_ordo(self, ordo: BaseOrdo) -> None:

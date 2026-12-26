@@ -40,7 +40,7 @@ class TestMonsterE2ERegression(AioHTTPTestCase):
                 captured_keys.append(kwargs["api_key"])
             return {"id": "chatcmpl-test", "choices": [{"message": {"role": "assistant", "content": "OK"}, "finish_reason": "stop"}]}, None
 
-        with patch.object(local_bridge, "_read_opencode_key", return_value="sk-test-valid-key"), patch.object(
+        with patch.dict("os.environ", {"ANYMODEL_API_KEY": ""}, clear=False), patch.object(local_bridge, "_read_opencode_key", return_value="sk-test-valid-key"), patch.object(
             local_bridge, "proxy_chat_completion", side_effect=fake_proxy
         ):
             resp = await self.client.post(
@@ -55,7 +55,7 @@ class TestMonsterE2ERegression(AioHTTPTestCase):
         async def fake_proxy(*args, **kwargs):
             return {"id": "chatcmpl-sse", "choices": [{"message": {"role": "assistant", "content": "SSE_OK"}, "finish_reason": "stop"}]}, None
 
-        with patch.object(local_bridge, "_read_opencode_key", return_value="sk-test-valid-key"), patch.object(
+        with patch.dict("os.environ", {"ANYMODEL_API_KEY": ""}, clear=False), patch.object(local_bridge, "_read_opencode_key", return_value="sk-test-valid-key"), patch.object(
             local_bridge, "proxy_chat_completion", side_effect=fake_proxy
         ):
             resp = await self.client.post(

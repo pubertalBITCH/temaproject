@@ -11,7 +11,7 @@
 - `core/deploy.py` — Универсальный безопасный скрипт деплоя core/deploy.py.
 - `core/github_radar.py` — GitHub R&D-радар и поисковик скиллов KOSMODROM (СЭР ВИЖН v2.0).
 - `core/healthcheck.py` — Лёгкая самодиагностика экосистемы ВЕКТОРА: env, ffmpeg, диск, Git, порт, ядро.
-- `core/new_project.py` — не разобрано
+- `core/new_project.py` — Генератор новых проектов ВЕКТОРА: код, тесты и ленивый скилл.
 - `core/nightly_sweeper.py` — Ночной автономный патруль KOSMODROM (Nightly Sweeper).
 - `core/orchestrator.py` — Автономный диспетчер параллельных потоков KOSMODROM (СЭР ВИЖН v2.0).
 - `core/push.py` — Кроссплатформенный пуш ВЕКТОРА: тесты → бейджи → карта → индекс → commit → push.
