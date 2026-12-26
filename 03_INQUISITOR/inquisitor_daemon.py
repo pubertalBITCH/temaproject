@@ -476,6 +476,12 @@ class _InqHandler(BaseHTTPRequestHandler):
             self._send_json(LORD_INQUISITOR.convene_conclave())
         elif p == "/e2e":
             self._send_json(LORD_INQUISITOR.run_e2e_trials())
+        elif p == "/api/action/sync-symbols":
+            proc = _srun([sys.executable, str(ROOT / "core" / "sync_symbols.py")], cwd=str(ROOT), capture_output=True, text=True)
+            self._send_json({"ok": proc.returncode == 0, "output": (proc.stdout or proc.stderr or "").strip()})
+        elif p == "/api/action/nightly":
+            proc = _srun([sys.executable, str(ROOT / "core" / "nightly_sweeper.py")], cwd=str(ROOT), capture_output=True, text=True)
+            self._send_json({"ok": proc.returncode == 0, "output": (proc.stdout or proc.stderr or "").strip()})
         elif p == "/monster-stats":
             try:
                 with urllib.request.urlopen("http://127.0.0.1:8045/api/stats", timeout=2.5) as r:

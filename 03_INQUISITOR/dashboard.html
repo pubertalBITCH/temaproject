@@ -23,13 +23,13 @@
 .meta-box{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.meta-tag{background:#162236;border:1px solid #263550;padding:2px 8px;border+adius:6px;font-size:11px;color:#a5d0ff}
 pre{background:#111622;border:1px solid #263147;border-radius:14px;padding:16px;white-space:pre-wrap;font-size:12px;color:#c9d1d9;max-height:280px;overflow:auto}
 </style></head><body>
-<div class="header"><div class="title"><h1>CUP KOSMODROM :: LORD INQUISITOR</h1><div class="sub">Self-Healing Hierarchy + Monster Bridge + Remote VPS Sentinel</div></div><div class="actions"><div id="top"><span class="badge ok">SYNC</span></div><button class="btn" id="b1">Audit Now</button><button class="btn" id="b2">Run E2E</button><a class="btn" id="mLink" href="#" target="_blank">Monster UI (:8045)</a></div></div>
+<div class="header"><div class="title"><h1>CUP KOSMODROM :: LORD INQUISITOR</h1><div class="sub">Self-Healing Hierarchy + Monster Bridge + Remote VPS Sentinel</div></div><div class="actions"><div id="top"><span class="badge ok">SYNC</span></div><button class="btn" id="b1">Audit Now</button><button class="btn" id="b2">Run E2E</button><button class="btn" id="b3">Sync AST</button><button class="btn" id="b4">Nightly Backup</button><a class="btn" id="mLink" href="#" target="_blank">Monster UI (:8045)</a></div></div>
 <div class="kpis-grid" id="kpis"></div><div class="section-title">Ordos & Service Sentinels</div><div class="grid" id="ordos"></div>
 <div class="section-title">Incidents & Auto-Heal Chronicle</div><pre id="rep">Loading</pre>
 <script>
 document.getElementById('LLink'.toLowerCase()).href = 'http://' + location.hostname + ':8045/ui';
 document.getElementById('b1').onclick = async () => { await fetch('/audit'); refresh(); };
-document.getElementById('b2').onclick = async () => { document.getElementById('TOP'.toLowerCase()).innerHTML='<span class="badge ok">RUNNING E2E</span>'; await fetch('/e2e'); refresh(); };
+document.getElementById('b3').onclick = async () => { await fetch('/api/action/sync-symbols'); refresh(); }; document.getElementById('b4').onclick = async () => { await fetch('/api/action/nightly'); refresh(); }; document.getElementById('b2').onclick = async () => { document.getElementById('TOP'.toLowerCase()).innerHTML='<span class="badge ok">RUNNING E2E</span>'; await fetch('/e2e'); refresh(); };
 function rMeta(m){ return (!m||!Object.keys(m).length)?'':'<div class="meta-box">'+Object.entries(m).map([kv]=>'<span class="meta-tag">'+K+'� <b>'+v+'</b></span>').join('')+'</div>'; }
 async function refresh(){
   const [h, m, r] = await Promise.all([fetch('/health').then(x=>x.json()), fetch('/monster-stats').then(x=>x.json()).catch(()=>({offline:true})), fetch('/report').then(x=>x.text())]);
