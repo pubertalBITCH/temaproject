@@ -71,6 +71,42 @@ def prepare_worktrees(cards: list[WorkCard], root: Path = ROOT) -> list[dict[str
     return created
 
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+def run_parallel_batch(cards: list[WorkCard], root: Path = ROOT, max_workers: int = 4, cleanup: bool = True) -> list[dict[str, str]]:
+    """Запускает пачку 🟢 зелёных задач параллельно в изолированных git worktree с проверкой test_cmd."""
+    created = prepare_worktrees(cards, root=root)
+    card_map = {c.task_id: c for c in cards}
+    results: list[dict[str, str]] = []
+
+    def _exec_one(item: dict[str, str]) -> dict[str, str]:
+        tid = item["task_id"]
+        wt = Path(item["path"])
+        card = card_map[tid]
+        if item.get("ok") != "True":
+            return {"task_id": tid, "passed": "False", "detail": "worktree_create_failed"}
+        if not card.test_cmd:
+            return {"task_id": tid, "passed": "True", "detail": "no_test_cmd"}
+        proc = subprocess.run(card.test_cmd, shell=True, cwd=str(wt), capture_output=True, text=True)
+        return {
+            "task_id": tid,
+            "passed": str(proc.returncode == 0),
+            "detail": (proc.stdout or proc.stderr or "").strip()[-160:],
+        }
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futs = [pool.submit(_exec_one, item) for item in created]
+        for fut in as_completed(futs):
+            results.append(fut.result())
+
+    if cleanup:
+        for item in created:
+            wt = Path(item["path"])
+            if wt.exists():
+                subprocess.run(["git", "worktree", "remove", "--force", str(wt)], cwd=str(root), capture_output=True)
+            subprocess.run(["git", "branch", "-D", item["branch"]], cwd=str(root), capture_output=True)
+    return sorted(results, key=lambda r: r["task_id"])
+
 def main() -> int:
     if len(sys.argv) < 2:
         print("Usage: python core/orchestrator.py <plan.json>")

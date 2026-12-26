@@ -35,7 +35,7 @@
 
 ## Виток 5 — Блок А: Предельное усиление Ядра KOSMODROM
 - [x] **[TASK-20] 🟢 Авто-карантин хронически падающих моделей в `02_MONSTER_LAB/local_bridge.py`** — штраф `-55` при `total >= 10` и `success_rate < 25%` + юнит-тест (`#monster_lab #router #quarantine #green`)
-- [ ] **[TASK-21] 🟢 Параллельный раннер воркеров в `core/orchestrator.py`** — `run_parallel_batch` на `ThreadPoolExecutor` с прогоном команд и авто-очисткой worktree + юнит-тест (`#core #orchestrator #parallel #worktree #green`)
+- [x] **[TASK-21] 🟢 Параллельный раннер воркеров в `core/orchestrator.py`** — `run_parallel_batch` на `ThreadPoolExecutor` с прогоном команд и авто-очисткой worktree + юнит-тест (`#core #orchestrator #parallel #worktree #green`)
 - [ ] **[TASK-22] 🟢 Авто-тюнинг `opencode.json` (`core/cockpit.py --tune-router`)** — пересортировка моделей по живому КПД из `ai_router_stats.db` с бэкапом + юнит-тест (`#core #cockpit #opencode #auto-tune #green`)
 - [ ] **[TASK-23] 🟢 GitHub Actions CI-страж (`.github/workflows/ci.yml`)** — авто-запуск `unittest` тестов ядра и стража приватности при пуше (`#core #ci #github-actions #guard #green`)
 - [ ] **[TASK-24] 🟢 Дедупликация алертов Инквизитора (`03_INQUISITOR/inquisitor_daemon.py`)** — защита от спама одинаковыми алертами в рамках окна времени (`#inquisitor #alerts #dedup #green`)

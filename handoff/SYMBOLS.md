@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 01:16:55 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 01:18:52 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -94,7 +94,8 @@
   - `class WorkCard` [L20-L26]
   - `def validate_file_locks(cards)` [L29-L42]
   - `def prepare_worktrees(cards, root)` [L45-L71]
-  - `def main()` [L74-L87]
+  - `def run_parallel_batch(cards, root, max_workers, cleanup)` [L76-L108]
+  - `def main()` [L110-L123]
 
 ### `core/push.py`
   - `def _badge_targets()` [L34-L43]
