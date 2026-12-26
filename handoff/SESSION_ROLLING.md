@@ -10,74 +10,74 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
-### 2026-12-26 23:44 | core
-- Время: 2026-12-26 23:44
+### 2026-12-27 00:29 | core
+- Время: 2026-12-27 00:29
 - Проект: core
-- Запрос: push: Quick update
-- Итог: Quick update (9bd5188)
-- Файлы: 02_MONSTER_LAB/ai_router_stats.db, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-26 23:43 | core
-- Время: 2026-12-26 23:43
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed
-### 2026-12-26 23:43 | core
-- Время: 2026-12-26 23:43
+- Запрос: nightly_sweeper
+- Итог: Nightly Sweeper: tests=FAIL, backup=nightly_20261227_002858
+- Файлы: handoff/SYMBOLS.md, handoff/REPO_MAP.md
+- Статус: warn
+### 2026-12-27 00:28 | core
+- Время: 2026-12-27 00:28
 - Проект: core
 - Запрос: push: msg
-- Итог: msg (-)
+- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
 - Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-26 23:42 | core
-- Время: 2026-12-26 23:42
-- Проект: core
-- Запрос: push: Quick update
-- Итог: Quick update (bbe9ff4)
-- Файлы: 02_MONSTER_LAB/ai_router_stats.db, core/deploy.py, handoff/SESSION_ROLLING.md
 - Статус: pushed
-### 2026-12-26 23:41 | core
-- Время: 2026-12-26 23:41
+### 2026-12-27 00:28 | core
+- Время: 2026-12-27 00:28
 - Проект: core
 - Запрос: push: msg
-- Итог: msg (-)
+- Итог: msg (-) — core/push.py
 - Файлы: -
 - Статус: pushed
-### 2026-12-26 23:41 | core
-- Время: 2026-12-26 23:41
+### 2026-12-27 00:28 | core
+- Время: 2026-12-27 00:28
 - Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-26 23:40 | core
-- Время: 2026-12-26 23:40
-- Проект: core
-- Запрос: push: Quick update
-- Итог: Quick update (dbfe2aa)
-- Файлы: 02_MONSTER_LAB/ai_router_stats.db, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-26 23:40 | core
-- Время: 2026-12-26 23:40
+### 2026-12-27 00:28 | core
+- Время: 2026-12-27 00:28
 - Проект: core
 - Запрос: push: msg
-- Итог: msg (-)
+- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
 - Файлы: -
 - Статус: pushed
-### 2026-12-26 23:40 | core
-- Время: 2026-12-26 23:40
+### 2026-12-27 00:28 | core
+- Время: 2026-12-27 00:28
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py
+- Файлы: -
+- Статус: pushed
+### 2026-12-27 00:28 | core
+- Время: 2026-12-27 00:28
 - Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-26 23:39 | core
-- Время: 2026-12-26 23:39
+### 2026-12-27 00:28 | core
+- Время: 2026-12-27 00:28
 - Проект: core
-- Запрос: push: Quick update
-- Итог: Quick update (4655b20)
-- Файлы: 02_MONSTER_LAB/ai_router_stats.db, 03_INQUISITOR/INCIDENTS_REPORT.md, 03_INQUISITOR/inquisitor_daemon.py, EasyAntiCheat/Certificates/base.bin, EasyAntiCheat/Certificates/base.cer, EasyAntiCheat/Certificates/runtime.conf (+67)
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
+- Файлы: -
 - Статус: pushed
+### 2026-12-27 00:28 | core
+- Время: 2026-12-27 00:28
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py
+- Файлы: -
+- Статус: pushed
+### 2026-12-27 00:28 | core
+- Время: 2026-12-27 00:28
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
 <!-- session-log:end -->

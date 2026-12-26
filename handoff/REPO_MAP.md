@@ -17,7 +17,7 @@
 - `core/run_tests.py` — Единый быстрый раннер всех тестов ВЕКТОРА.
 - `core/session_log.py` — Кольцевой журнал сессий для эстафеты чатов (FIFO, 10 шагов).
 - `core/setup.py` — Первичная настройка ВЕКТОРА: .env из .env.example и режим обновлений.
-- `core/sync_directives.py` — не разобрано
+- `core/sync_directives.py` — без docstring
 - `core/sync_symbols.py` — без docstring
 - `core/telemetry.py` — Анонимный учёт установок и обновлений ВЕКТОРА.
 - `core/tests/test_deploy.py` — Тесты для core/deploy.py и охранник безопасности репозитория.

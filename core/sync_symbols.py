@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime
 
 ROOT = Path(r"C:\WORK\01_PROJECTS\KOSMODROM")
-TARGET_DIRS = ["core", "02_MONSTER_LAB", "03_INQUISITOR", "projects"]
+TARGET_DIRS = ["core", "02_MONSTER_LAB", "03_INQUISITOR"]
 SKIP_PARTS = {".venv", "__pycache__", ".git", ".pytest_cache", "node_modules", "backup", "archive"}
 OUT_FILE = ROOT / "handoff" / "SYMBOLS.md"
 
@@ -52,7 +52,7 @@ def main():
                 out.extend(syms)
                 out.append("")
                 count += 1
-    OUT_FILE.write_text("\n".join(out), encoding="utf-8")
+    from core.session_log import sanitize_text; OUT_FILE.write_text(sanitize_text("\n".join(out)), encoding="utf-8")
     print(f"SYMBOLS.md updated: {count} files indexed.")
 
 if __name__ == "__main__":
