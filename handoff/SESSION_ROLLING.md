@@ -10,6 +10,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-26 23:40 | core
+- Время: 2026-12-26 23:40
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-26 23:40 | core
+- Время: 2026-12-26 23:40
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
 ### 2026-12-26 23:39 | core
 - Время: 2026-12-26 23:39
 - Проект: core
@@ -66,18 +80,4 @@
 - Итог: msg (-)
 - Файлы: -
 - Статус: pushed (no new commit)
-### 2026-12-19 15:40 | KOSMODROM
-- Время: 2026-12-19 15:40
-- Проект: KOSMODROM
-- Запрос: Финальный чек-ап перед переездом в новый чат
-- Итог: ORBITA 4.0 (автопилот + Drag&Drop), Monster Bridge AutoTuner, единая ДИРЕКТИВА ОРКЕСТР -> СВЕТОФОР 80/20 и 662 зелёных теста готовы
-- Файлы: handoff/DIRECTIVE.md,core/sync_directives.py,core/session_log.py,projects/private-project/BACKLOG.md
-- Статус: ok
-### 2026-12-19 15:11 | KOSMODROM
-- Время: 2026-12-19 15:11
-- Проект: KOSMODROM
-- Запрос: Вшит сигнал ГОТОВОГОТОВО в DIRECTIVE.md и закрыт техдолг тестов
-- Итог: Синхронизированы все кэши, обновлен BACKLOG.md
-- Файлы: handoff/DIRECTIVE.md,projects/private-project/BACKLOG.md
-- Статус: ok
 <!-- session-log:end -->
