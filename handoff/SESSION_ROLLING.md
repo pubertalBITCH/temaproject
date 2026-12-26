@@ -10,6 +10,27 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-26 23:39 | core
+- Время: 2026-12-26 23:39
+- Проект: core
+- Запрос: push: Quick update
+- Итог: Quick update (4655b20)
+- Файлы: 02_MONSTER_LAB/ai_router_stats.db, 03_INQUISITOR/INCIDENTS_REPORT.md, 03_INQUISITOR/inquisitor_daemon.py, EasyAntiCheat/Certificates/base.bin, EasyAntiCheat/Certificates/base.cer, EasyAntiCheat/Certificates/runtime.conf (+67)
+- Статус: pushed
+### 2026-12-26 23:38 | core
+- Время: 2026-12-26 23:38
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed
+### 2026-12-26 23:38 | core
+- Время: 2026-12-26 23:38
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
 ### 2026-12-19 20:22 | core
 - Время: 2026-12-19 20:22
 - Проект: core
@@ -59,25 +80,4 @@
 - Итог: Синхронизированы все кэши, обновлен BACKLOG.md
 - Файлы: handoff/DIRECTIVE.md,projects/private-project/BACKLOG.md
 - Статус: ok
-### 2026-12-19 14:54 | KOSMODROM
-- Время: 2026-12-19 14:54
-- Проект: KOSMODROM
-- Запрос: Синхронизация ДИРЕКТИВЫ ОРКЕСТР -> СВЕТОФОР 80/20
-- Итог: Обновлены AGENTS.md, handoff/PROJECT_CONTEXT.md, PROJECT_CONTEXT.md и шаблон new_project.py
-- Файлы: AGENTS.md,handoff/PROJECT_CONTEXT.md,projects/private-project/PROJECT_CONTEXT.md,core/new_project.py
-- Статус: ok
-### 2026-12-19 14:51 | KOSMODROM
-- Время: 2026-12-19 14:51
-- Проект: KOSMODROM
-- Запрос: Синхронизация ДИРЕКТИВЫ ОРКЕСТР -> СВЕТОФОР 80/20
-- Итог: Обновлены AGENTS.md, PROJECT_CONTEXT.md и PROJECT_CONTEXT.md
-- Файлы: AGENTS.md,handoff/PROJECT_CONTEXT.md,projects/private-project/PROJECT_CONTEXT.md
-- Статус: ok
-### 2026-12-15 15:49 | core
-- Время: 2026-12-15 15:49
-- Проект: core
-- Запрос: push: Quick update
-- Итог: Quick update (d8af787)
-- Файлы: handoff/SESSION_ROLLING.md
-- Статус: pushed
 <!-- session-log:end -->

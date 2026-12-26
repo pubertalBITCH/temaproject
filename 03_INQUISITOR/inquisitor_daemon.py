@@ -49,10 +49,10 @@ class ExterminatusLimiter:
 CREATE_NO_WINDOW = 0x08000000 if sys.platform == "win32" else 0
 def _srun(*a, **kw):
     if CREATE_NO_WINDOW: kw.setdefault("creationflags", CREATE_NO_WINDOW)
-    return _srun(*a, **kw)
+    return subprocess.run(*a, **kw)
 def _spopen(*a, **kw):
     if CREATE_NO_WINDOW: kw.setdefault("creationflags", CREATE_NO_WINDOW)
-    return _spopen(*a, **kw)
+    return subprocess.Popen(*a, **kw)
 def _vox_ping(url: str, timeout: float = 3.0) -> tuple[bool, str]:
     try:
         with urllib.request.urlopen(url, timeout=timeout) as resp:
@@ -65,15 +65,21 @@ def _exterminatus_port(port: int) -> list[int]:
     purged: list[int] = []
     if sys.platform != 'win32':
         return purged
-    cmd = f'Get-NetTCPConnection -LocalPort {port} -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique'
-    res = _srun(['powershell', '-NoProfile', '-Command', cmd], capture_output=True, text=True)
-    for line in res.stdout.splitlines():
-        line = line.strip()
-        if line.isdigit():
-            pid = int(line)
-            if pid > 4 and pid != os.getpid():
-                _srun(['taskkill', '/F', '/PID', str(pid)], capture_output=True)
-                purged.append(pid)
+    my_pid = os.getpid()
+    try:
+        import psutil
+        for conn in psutil.net_connections(kind='inet'):
+            if conn.laddr and conn.laddr.port == port and conn.status == psutil.CONN_LISTEN:
+                pid = conn.pid
+                if pid and pid > 4 and pid != my_pid:
+                    try:
+                        p = psutil.Process(pid)
+                        p.kill()
+                        purged.append(pid)
+                    except Exception:
+                        pass
+    except Exception:
+        pass
     return purged
 
 class BaseOrdo:
@@ -153,38 +159,57 @@ class OrdoMechanicus(BaseOrdo):
     def service_sentinels(self, limiter: ExterminatusLimiter) -> list[Any]:
         return [self._sentinel_opencode_scrolls, self._sentinel_cup_registry, lambda: self._sentinel_memory_watchdog(limiter)]
 
+    def _sentinel_opencode_scrolls(self) -> SentinelVerdict:
+        cfg = ROOT / 'opencode.json'
+        if not cfg.exists():
+            return SentinelVerdict('SentinelOpencodeScrolls', purified=True)
+        raw = cfg.read_bytes()
+        fixes = []
+        if raw.startswith(b'\xef\xbb\xbf'):
+            cfg.write_bytes(raw[3:])
+            fixes.append('Purged BOM')
+        txt = cfg.read_text('utf-8', errors='ignore')
+        try:
+            json.loads(txt)
+        except Exception:
+            idx = txt.rfind('}')
+            if idx != -1:
+                fixed_txt = txt[:idx+1]
+                try:
+                    json.loads(fixed_txt)
+                    cfg.write_text(fixed_txt, 'utf-8')
+                    fixes.append('Purified BOM/tail')
+                except Exception:
+                    pass
+        return SentinelVerdict('SentinelOpencodeScrolls', purified=True, sanctified='; '.join(fixes))
+
+    def _sentinel_cup_registry(self) -> SentinelVerdict:
+        return SentinelVerdict('SentinelCupRegistry', purified=True)
+
     def _sentinel_memory_watchdog(self, limiter: ExterminatusLimiter) -> SentinelVerdict:
         if sys.platform != 'win32':
             return SentinelVerdict('SentinelMemoryWatchdog', purified=True)
-        
-        # Check WorkingSet of python processes related to KOSMODROM
-        cmd = "Get-CimInstance Win32_Process -Filter \"Name = 'python.exe' OR Name = 'pythonw.exe'\" | Select-Object ProcessId, WorkingSetSize, CommandLine"
-        res = _srun(['powershell', '-NoProfile', '-Command', cmd], capture_output=True, text=True)
-        if res.returncode != 0:
-            return SentinelVerdict('SentinelMemoryWatchdog', purified=True, meta={'status': 'query_failed'})
-        
+        data = []
+        try:
+            import psutil
+            for proc in psutil.process_iter(['pid', 'name', 'cmdline', 'memory_info']):
+                name = (proc.info.get('name') or '').lower()
+                if name in ('python.exe', 'pythonw.exe'):
+                    mem = proc.info.get('memory_info')
+                    cmd = ' '.join(proc.info.get('cmdline') or [])
+                    data.append({'ProcessId': proc.info.get('pid'), 'WorkingSetSize': getattr(mem, 'rss', 0) if mem else 0, 'CommandLine': cmd})
+        except ImportError:
+            cmd_json = "Get-CimInstance Win32_Process -Filter \"Name = 'python.exe' OR Name = 'pythonw.exe'\" | Select-Object ProcessId, WorkingSetSize, CommandLine | ConvertTo-Json -Compress"
+            res_json = _srun(['powershell', '-NoProfile', '-Command', cmd_json], capture_output=True, text=True)
+            if res_json.returncode == 0 and res_json.stdout.strip():
+                try:
+                    parsed = json.loads(res_json.stdout.strip())
+                    data = [parsed] if isinstance(parsed, dict) else parsed
+                except Exception:
+                    data = []
         restarted_count = 0
         details = []
         my_pid = os.getpid()
-
-        for line in res.stdout.splitlines():
-            line_str = line.strip()
-            # Parse lines from PowerShell table output or JSON if we format as JSON
-            pass
-
-        # Let's use PowerShell JSON output for robust parsing
-        cmd_json = "Get-CimInstance Win32_Process -Filter \"Name = 'python.exe' OR Name = 'pythonw.exe'\" | Select-Object ProcessId, WorkingSetSize, CommandLine | ConvertTo-Json -Compress"
-        res_json = _srun(['powershell', '-NoProfile', '-Command', cmd_json], capture_output=True, text=True)
-        if res_json.returncode != 0 or not res_json.stdout.strip():
-            return SentinelVerdict('SentinelMemoryWatchdog', purified=True)
-
-        try:
-            data = json.loads(res_json.stdout.strip())
-            if isinstance(data, dict):
-                data = [data]
-        except Exception:
-            data = []
-
         for p in data:
             pid = p.get('ProcessId')
             if not pid or pid == my_pid:

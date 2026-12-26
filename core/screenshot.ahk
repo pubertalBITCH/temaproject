@@ -447,3 +447,4 @@ A_TrayMenu.Add("Справка по клавишам", ShowHelp)
 A_TrayMenu.Add("Скопировать контекст для ИИ (Ctrl+Alt+C)", ShowContextMenu)
 A_TrayMenu.Add("Скопировать живой журнал сессии (Ctrl+Alt+J)", CopySessionLog)
 A_TrayMenu.Add("Разобрать Загрузки", SortDownloads)
+

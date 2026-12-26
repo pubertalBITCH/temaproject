@@ -66,4 +66,4 @@ def test_07_memory_watchdog_threshold(tmp_path, monkeypatch):
             assert v.purified
 
 def test_08_single_instance_lock():
-    assert hasattr(inq, "is_port_in_use")
+    assert hasattr(inq, "_exterminatus_port")

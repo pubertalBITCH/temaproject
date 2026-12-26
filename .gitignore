@@ -34,3 +34,6 @@ projects/*/.env.*
 ps_bridge/orbita_e2e.log
 ps_bridge/audit.log
 
+
+stalzone_rust/
+EasyAntiCheat/
