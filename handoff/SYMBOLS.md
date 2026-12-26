@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 00:32:54 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 00:33:04 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -40,6 +40,13 @@
   - `def mark_task_done(task_id, todo_path)` [L69-L78]
   - `def rollback_files(files, root)` [L81-L85]
   - `def main()` [L88-L96]
+
+### `core/cockpit.py`
+  - `def check_local_port(port, host, timeout)` [L20-L26]
+  - `def get_todo_progress(todo_path)` [L28-L40]
+  - `def get_router_top_models(db_path, limit)` [L42-L67]
+  - `def render_cockpit_report(root)` [L69-L86]
+  - `def main()` [L88-L90]
 
 ### `core/config.py`
   - `def get(name, default)` [L15-L17]

@@ -16,3 +16,8 @@
 - [x] **[TASK-07] 🟢 Починить `test_03_monster_local_placeholder_key_replaced_with_real_sk` и импорт `test_monster_e2e`** — привести `tests/test_kosmodrom_monster_bridge_e2e.py` и `tests/test_monster_e2e.py` к актуальным путям без приватных маркеров (`#core #tests #monster_lab #green`)
 - [x] **[TASK-08] 🟢 Починить `test_create_project_generates_required_files` в `tests/test_core_tooling.py`** — синхронизировать шаблон генератора новых проектов с обновлёнными директивами СЭР ВИЖН v2.0 (`#core #tests #tooling #green`)
 - [x] **[TASK-09] 🔴 Telegram-алерты и живой контроль Инквизитора (`03_INQUISITOR/inquisitor_daemon.py` :8090)** — убедиться, что фоновый HTTP-сервер `:8090` стабильно поднимается в отдельном процессе и шлёт алерты при деградации узлов (`#inquisitor #alerts #telegram #heavy`)
+
+## Виток 3 — Стратегическая автоматизация и телеметрия (авто-продление)
+- [x] **[TASK-10] 🟢 Единый CLI-пульт KOSMODROM (`core/cockpit.py`)** — сводный статус всех служб (`:8045` Monster, `:8090` Inquisitor, Планировщик задач, прогресс `MASTER_TODO.md`, статистика `ai_router_stats.db` по моделям/задержкам/стоимости) в одном выводе + юнит-тест (`#core #cockpit #telemetry #cli #green`)
+- [ ] **[TASK-11] 🟢 Авто-синхронизатор `MASTER_TODO.md` с `BACKLOG.md` (`core/autopilot.py`)** — функция авто-подпитки очереди из `BACKLOG.md`, когда все текущие задачи закрыты, чтобы конвейер никогда не простаивал + юнит-тест (`#core #autopilot #backlog #feed #green`)
+- [ ] **[TASK-12] 🔴 Полный прогон всех тестов ядра (`89/89`), синхронизация карт и пуш в удалённый репозиторий** — проверка 100% зелёного прогона + `git push` (`#core #release #push #heavy`)
