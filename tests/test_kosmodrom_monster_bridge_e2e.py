@@ -5,7 +5,7 @@ from unittest.mock import patch
 from aiohttp.test_utils import AioHTTPTestCase
 
 ROOT = Path(__file__).resolve().parent
-for cand in [ROOT.parent / "02_MONSTER_LAB", ROOT.parent / "projects" / "tg_control" / "02_MONSTER_LAB", ROOT]:
+for cand in [ROOT.parent / "02_MONSTER_LAB", ROOT.parent / "projects" / "private_project" / "02_MONSTER_LAB", ROOT]:
     if (cand / "local_bridge.py").exists():
         sys.path.insert(0, str(cand))
         break

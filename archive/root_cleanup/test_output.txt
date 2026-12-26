@@ -1,5 +1,5 @@
-﻿[OK] core: Ran 59 tests in 1.741s | OK
-[FAIL] tg_control: Ran 340 tests in 13.094s | FAILED (failures=5)
+[OK] core: Ran 59 tests in 1.741s | OK
+[FAIL] private_project: Ran 340 tests in 13.094s | FAILED (failures=5)
 ..............FFF...F....................╨Р╨▓╤В╨╛╨▒╤Н╨║╨░╨┐: disk full
 ..C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py:637: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\user\\AppData\\Local\\Temp\\tmpu3513kve\\tmp\\notes_20261201_213350.zip'>
   result = method()
@@ -61,9 +61,9 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 5438, in test_orphan_sweep_keeps_fresh_protected_and_user_files
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 5438, in test_orphan_sweep_keeps_fresh_protected_and_user_files
     removed = housekeeping.cleanup_orphans(now=time.time(), protected=[active])
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\housekeeping.py", line 86, in cleanup_orphans
+  File "C:\WORK\01_PROJECTS\private-bot\src\housekeeping.py", line 86, in cleanup_orphans
     log.info("╨Р╨▓╤В╨╛╤Г╨▒╨╛╤А╨║╨░: ╤Г╨┤╨░╨╗╨╡╨╜╨╛ ╨╛╤Б╨╕╤А╨╛╤В╨╡╨▓╤И╨╕╤Е ╨▓╤А╨╡╨╝╨╡╨╜╨╜╤Л╤Е ╤Д╨░╨╣╨╗╨╛╨▓: %d", len(removed))
 Message: '╨Р╨▓╤В╨╛╤Г╨▒╨╛╤А╨║╨░: ╤Г╨┤╨░╨╗╨╡╨╜╨╛ ╨╛╤Б╨╕╤А╨╛╤В╨╡╨▓╤И╨╕╤Е ╨▓╤А╨╡╨╝╨╡╨╜╨╜╤Л╤Е ╤Д╨░╨╣╨╗╨╛╨▓: %d'
 Arguments: ('3',)
@@ -110,13 +110,13 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 5438, in test_orphan_sweep_keeps_fresh_protected_and_user_files
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 5438, in test_orphan_sweep_keeps_fresh_protected_and_user_files
     removed = housekeeping.cleanup_orphans(now=time.time(), protected=[active])
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\housekeeping.py", line 86, in cleanup_orphans
+  File "C:\WORK\01_PROJECTS\private-bot\src\housekeeping.py", line 86, in cleanup_orphans
     log.info("╨Р╨▓╤В╨╛╤Г╨▒╨╛╤А╨║╨░: ╤Г╨┤╨░╨╗╨╡╨╜╨╛ ╨╛╤Б╨╕╤А╨╛╤В╨╡╨▓╤И╨╕╤Е ╨▓╤А╨╡╨╝╨╡╨╜╨╜╤Л╤Е ╤Д╨░╨╣╨╗╨╛╨▓: %d", len(removed))
 Message: '╨Р╨▓╤В╨╛╤Г╨▒╨╛╤А╨║╨░: ╤Г╨┤╨░╨╗╨╡╨╜╨╛ ╨╛╤Б╨╕╤А╨╛╤В╨╡╨▓╤И╨╕╤Е ╨▓╤А╨╡╨╝╨╡╨╜╨╜╤Л╤Е ╤Д╨░╨╣╨╗╨╛╨▓: %d'
 Arguments: ('3',)
-..[2026-12-01 21:33:57,055] WARNING tg_control.utils: ╨Я╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜╨╜╤Л╨╣ JSON notes.json ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜, ╤Б╤В╨░╤А╨░╤П ╨▓╨╡╤А╤Б╨╕╤П ╨▓ .bak
+..[2026-12-01 21:33:57,055] WARNING private_project.utils: ╨Я╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜╨╜╤Л╨╣ JSON notes.json ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜, ╤Б╤В╨░╤А╨░╤П ╨▓╨╡╤А╤Б╨╕╤П ╨▓ .bak
 --- Logging error ---
 Traceback (most recent call last):
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\logging\handlers.py", line 79, in emit
@@ -164,9 +164,9 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 5410, in test_wrong_json_type_is_repaired_on_startup_scan
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 5410, in test_wrong_json_type_is_repaired_on_startup_scan
     repaired = housekeeping.repair_user_json()
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\housekeeping.py", line 113, in repair_user_json
+  File "C:\WORK\01_PROJECTS\private-bot\src\housekeeping.py", line 113, in repair_user_json
     log.info("╨Р╨▓╤В╨╛╤Г╨▒╨╛╤А╨║╨░: ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╛ ╨┐╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜╨╜╤Л╤Е JSON: %d", len(repaired))
 Message: '╨Р╨▓╤В╨╛╤Г╨▒╨╛╤А╨║╨░: ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╛ ╨┐╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜╨╜╤Л╤Е JSON: %d'
 Arguments: ('1',)
@@ -213,25 +213,25 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 5410, in test_wrong_json_type_is_repaired_on_startup_scan
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 5410, in test_wrong_json_type_is_repaired_on_startup_scan
     repaired = housekeeping.repair_user_json()
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\housekeeping.py", line 113, in repair_user_json
+  File "C:\WORK\01_PROJECTS\private-bot\src\housekeeping.py", line 113, in repair_user_json
     log.info("╨Р╨▓╤В╨╛╤Г╨▒╨╛╤А╨║╨░: ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╛ ╨┐╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜╨╜╤Л╤Е JSON: %d", len(repaired))
 Message: '╨Р╨▓╤В╨╛╤Г╨▒╨╛╤А╨║╨░: ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╛ ╨┐╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜╨╜╤Л╤Е JSON: %d'
 Arguments: ('1',)
-.[2026-12-01 21:33:57,065] WARNING tg_control.utils: ╨Я╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜╨╜╤Л╨╣ JSON ui_state.json ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜, ╤Б╤В╨░╤А╨░╤П ╨▓╨╡╤А╤Б╨╕╤П ╨▓ .bak
-[2026-12-01 21:33:57,068] WARNING tg_control.utils: ╨Я╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜╨╜╤Л╨╣ JSON notes.json ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜, ╤Б╤В╨░╤А╨░╤П ╨▓╨╡╤А╤Б╨╕╤П ╨▓ .bak
-..[2026-12-01 21:33:57,083] WARNING tg_control.media: FFmpeg-╨╕╨╖╨▓╨╗╨╡╤З╨╡╨╜╨╕╨╡ MP3 ╨╜╨╡ ╤Г╨┤╨░╨╗╨╛╤Б╤М (ffmpeg missing) тАФ ╨▒╨╡╤А╤Г ╨╕╤Б╤Е╨╛╨┤╨╜╤Г╤О ╨┤╨╛╤А╨╛╨╢╨║╤Г
-[2026-12-01 21:33:57,149] WARNING tg_control.media: ╨Я╨╡╤А╨╡╨║╨╛╨┤╨╕╤А╨╛╨▓╨░╨╜╨╕╨╡ ╨▓ MP3 ╨╜╨╡ ╤Г╨┤╨░╨╗╨╛╤Б╤М: Command ['C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe', '-y', '-loglevel', 'error', '-i', 'C:\\Users\\user\\AppData\\Local\\Temp\\tmphpc9p8e0\\media\\555\\audio_idle.m4a', '-vn', '-codec:a', 'libmp3lame', '-b:a', '192k', 'C:\\Users\\user\\AppData\\Local\\Temp\\tmphpc9p8e0\\media\\555\\audio_idle.mp3'] returned non-zero exit status 3199971767.
-...[2026-12-01 21:33:57,171] WARNING tg_control.media: yt-dlp ╤Д╨╛╤А╨╝╨░╤В bestvideo[ext=mp4][filesize<49M]+bestaudio[ext=m4a]/best[ext=mp4][filesize<49M]/best[ext=mp4]/best ╨╜╨╡ ╤Б╤А╨░╨▒╨╛╤В╨░╨╗: ERROR: [youtube] abc: Private video. Sign in to confirm access
-[2026-12-01 21:33:57,171] WARNING tg_control.media: yt-dlp ╤Д╨╛╤А╨╝╨░╤В worst[ext=mp4]/worst ╨╜╨╡ ╤Б╤А╨░╨▒╨╛╤В╨░╨╗: ERROR: [youtube] abc: Private video. Sign in to confirm access
-[2026-12-01 21:33:57,172] ERROR tg_control.media: ╨Ю╤И╨╕╨▒╨║╨░ ╨╛╨▒╤А╨░╨▒╨╛╤В╨║╨╕ ╤Б╤Б╤Л╨╗╨║╨╕ https://youtu.be/private: тЪая╕П ╨Т╨╕╨┤╨╡╨╛ ╨┐╤А╨╕╨▓╨░╤В╨╜╨╛╨╡ ╨╕╨╗╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╨╛ ╤В╨╛╨╗╤М╨║╨╛ ╨▓╨╗╨░╨┤╨╡╨╗╤М╤Ж╤Г.
+.[2026-12-01 21:33:57,065] WARNING private_project.utils: ╨Я╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜╨╜╤Л╨╣ JSON ui_state.json ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜, ╤Б╤В╨░╤А╨░╤П ╨▓╨╡╤А╤Б╨╕╤П ╨▓ .bak
+[2026-12-01 21:33:57,068] WARNING private_project.utils: ╨Я╨╛╨▓╤А╨╡╨╢╨┤╤С╨╜╨╜╤Л╨╣ JSON notes.json ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜, ╤Б╤В╨░╤А╨░╤П ╨▓╨╡╤А╤Б╨╕╤П ╨▓ .bak
+..[2026-12-01 21:33:57,083] WARNING private_project.media: FFmpeg-╨╕╨╖╨▓╨╗╨╡╤З╨╡╨╜╨╕╨╡ MP3 ╨╜╨╡ ╤Г╨┤╨░╨╗╨╛╤Б╤М (ffmpeg missing) тАФ ╨▒╨╡╤А╤Г ╨╕╤Б╤Е╨╛╨┤╨╜╤Г╤О ╨┤╨╛╤А╨╛╨╢╨║╤Г
+[2026-12-01 21:33:57,149] WARNING private_project.media: ╨Я╨╡╤А╨╡╨║╨╛╨┤╨╕╤А╨╛╨▓╨░╨╜╨╕╨╡ ╨▓ MP3 ╨╜╨╡ ╤Г╨┤╨░╨╗╨╛╤Б╤М: Command ['C:\\Users\\user\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\site-packages\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe', '-y', '-loglevel', 'error', '-i', 'C:\\Users\\user\\AppData\\Local\\Temp\\tmphpc9p8e0\\media\\555\\audio_idle.m4a', '-vn', '-codec:a', 'libmp3lame', '-b:a', '192k', 'C:\\Users\\user\\AppData\\Local\\Temp\\tmphpc9p8e0\\media\\555\\audio_idle.mp3'] returned non-zero exit status 3199971767.
+...[2026-12-01 21:33:57,171] WARNING private_project.media: yt-dlp ╤Д╨╛╤А╨╝╨░╤В bestvideo[ext=mp4][filesize<49M]+bestaudio[ext=m4a]/best[ext=mp4][filesize<49M]/best[ext=mp4]/best ╨╜╨╡ ╤Б╤А╨░╨▒╨╛╤В╨░╨╗: ERROR: [youtube] abc: Private video. Sign in to confirm access
+[2026-12-01 21:33:57,171] WARNING private_project.media: yt-dlp ╤Д╨╛╤А╨╝╨░╤В worst[ext=mp4]/worst ╨╜╨╡ ╤Б╤А╨░╨▒╨╛╤В╨░╨╗: ERROR: [youtube] abc: Private video. Sign in to confirm access
+[2026-12-01 21:33:57,172] ERROR private_project.media: ╨Ю╤И╨╕╨▒╨║╨░ ╨╛╨▒╤А╨░╨▒╨╛╤В╨║╨╕ ╤Б╤Б╤Л╨╗╨║╨╕ https://youtu.be/private: тЪая╕П ╨Т╨╕╨┤╨╡╨╛ ╨┐╤А╨╕╨▓╨░╤В╨╜╨╛╨╡ ╨╕╨╗╨╕ ╨┤╨╛╤Б╤В╤Г╨┐╨╜╨╛ ╤В╨╛╨╗╤М╨║╨╛ ╨▓╨╗╨░╨┤╨╡╨╗╤М╤Ж╤Г.
 .--- Logging error ---
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 212, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 212, in _extract_with_retry
     return ydl.extract_info(url, download=True)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4702, in extract_info
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4702, in extract_info
     raise error
 TimeoutError: read timed out
 
@@ -283,20 +283,20 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4737, in test_retry_cap_stops_after_two_retries
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4737, in test_retry_cap_stops_after_two_retries
     media_dl._download_with_info(
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 463, in _download_with_info
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 463, in _download_with_info
     info = _extract_with_retry(ydl, url)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 217, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 217, in _extract_with_retry
     log.warning("╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s",
 Message: '╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s'
 Arguments: ('1', '2', '3.0', 'read timed out')
 --- Logging error ---
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 212, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 212, in _extract_with_retry
     return ydl.extract_info(url, download=True)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4702, in extract_info
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4702, in extract_info
     raise error
 TimeoutError: read timed out
 
@@ -344,25 +344,25 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4737, in test_retry_cap_stops_after_two_retries
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4737, in test_retry_cap_stops_after_two_retries
     media_dl._download_with_info(
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 463, in _download_with_info
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 463, in _download_with_info
     info = _extract_with_retry(ydl, url)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 217, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 217, in _extract_with_retry
     log.warning("╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s",
 Message: '╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s'
 Arguments: ('1', '2', '3.0', 'read timed out')
 --- Logging error ---
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 212, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 212, in _extract_with_retry
     return ydl.extract_info(url, download=True)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4702, in extract_info
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4702, in extract_info
     raise error
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 212, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 212, in _extract_with_retry
     return ydl.extract_info(url, download=True)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4702, in extract_info
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4702, in extract_info
     raise error
 TimeoutError: read timed out
 
@@ -414,25 +414,25 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4737, in test_retry_cap_stops_after_two_retries
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4737, in test_retry_cap_stops_after_two_retries
     media_dl._download_with_info(
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 463, in _download_with_info
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 463, in _download_with_info
     info = _extract_with_retry(ydl, url)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 217, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 217, in _extract_with_retry
     log.warning("╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s",
 Message: '╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s'
 Arguments: ('2', '2', '3.0', 'read timed out')
 --- Logging error ---
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 212, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 212, in _extract_with_retry
     return ydl.extract_info(url, download=True)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4702, in extract_info
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4702, in extract_info
     raise error
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 212, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 212, in _extract_with_retry
     return ydl.extract_info(url, download=True)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4702, in extract_info
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4702, in extract_info
     raise error
 TimeoutError: read timed out
 
@@ -480,20 +480,20 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4737, in test_retry_cap_stops_after_two_retries
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4737, in test_retry_cap_stops_after_two_retries
     media_dl._download_with_info(
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 463, in _download_with_info
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 463, in _download_with_info
     info = _extract_with_retry(ydl, url)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 217, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 217, in _extract_with_retry
     log.warning("╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s",
 Message: '╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s'
 Arguments: ('2', '2', '3.0', 'read timed out')
 .--- Logging error ---
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 212, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 212, in _extract_with_retry
     return ydl.extract_info(url, download=True)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4702, in extract_info
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4702, in extract_info
     raise error
 ConnectionError: connection reset by peer
 
@@ -545,20 +545,20 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4720, in test_transient_network_error_retries_twice_then_downloads
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4720, in test_transient_network_error_retries_twice_then_downloads
     path, meta = media_dl._download_with_info(
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 463, in _download_with_info
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 463, in _download_with_info
     info = _extract_with_retry(ydl, url)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 217, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 217, in _extract_with_retry
     log.warning("╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s",
 Message: '╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s'
 Arguments: ('1', '2', '3.0', 'connection reset by peer')
 --- Logging error ---
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 212, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 212, in _extract_with_retry
     return ydl.extract_info(url, download=True)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4702, in extract_info
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4702, in extract_info
     raise error
 ConnectionError: connection reset by peer
 
@@ -606,20 +606,20 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4720, in test_transient_network_error_retries_twice_then_downloads
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4720, in test_transient_network_error_retries_twice_then_downloads
     path, meta = media_dl._download_with_info(
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 463, in _download_with_info
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 463, in _download_with_info
     info = _extract_with_retry(ydl, url)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 217, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 217, in _extract_with_retry
     log.warning("╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s",
 Message: '╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s'
 Arguments: ('1', '2', '3.0', 'connection reset by peer')
 --- Logging error ---
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 212, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 212, in _extract_with_retry
     return ydl.extract_info(url, download=True)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4702, in extract_info
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4702, in extract_info
     raise error
 TimeoutError: read timed out
 
@@ -671,20 +671,20 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4720, in test_transient_network_error_retries_twice_then_downloads
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4720, in test_transient_network_error_retries_twice_then_downloads
     path, meta = media_dl._download_with_info(
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 463, in _download_with_info
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 463, in _download_with_info
     info = _extract_with_retry(ydl, url)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 217, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 217, in _extract_with_retry
     log.warning("╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s",
 Message: '╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s'
 Arguments: ('2', '2', '3.0', 'read timed out')
 --- Logging error ---
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 212, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 212, in _extract_with_retry
     return ydl.extract_info(url, download=True)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4702, in extract_info
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4702, in extract_info
     raise error
 TimeoutError: read timed out
 
@@ -732,16 +732,16 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4720, in test_transient_network_error_retries_twice_then_downloads
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4720, in test_transient_network_error_retries_twice_then_downloads
     path, meta = media_dl._download_with_info(
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 463, in _download_with_info
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 463, in _download_with_info
     info = _extract_with_retry(ydl, url)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\media_dl.py", line 217, in _extract_with_retry
+  File "C:\WORK\01_PROJECTS\private-bot\src\media_dl.py", line 217, in _extract_with_retry
     log.warning("╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s",
 Message: '╨Т╤А╨╡╨╝╨╡╨╜╨╜╤Л╨╣ ╤Б╨▒╨╛╨╣ yt-dlp (%d/%d), ╨┐╨╛╨▓╤В╨╛╤А ╤З╨╡╤А╨╡╨╖ %g ╤Б: %s'
 Arguments: ('2', '2', '3.0', 'read timed out')
-..............................[2026-12-01 21:33:58,234] WARNING tg_control.cleaner: ╨Т╨╕╨╖╨╕╤В╨║╨░ ╤Г╨┤╨░╨╗╨╡╨╜╨░ ╨▓╤А╤Г╤З╨╜╤Г╤О тАФ ╨╛╤В╨┐╤А╨░╨▓╨╗╤П╨╡╨╝ ╨╕ ╨╖╨░╨║╤А╨╡╨┐╨╗╤П╨╡╨╝ ╨╜╨╛╨▓╤Г╤О
-.......[2026-12-01 21:33:58,563] ERROR tg_control.pipeline: Pipeline convert error (C:\Users\user\AppData\Local\Temp\tmpjjjp4g8d\conv\555_x.txt тЖТ pdf): ffmpeg: C:\secret\token
+..............................[2026-12-01 21:33:58,234] WARNING private_project.cleaner: ╨Т╨╕╨╖╨╕╤В╨║╨░ ╤Г╨┤╨░╨╗╨╡╨╜╨░ ╨▓╤А╤Г╤З╨╜╤Г╤О тАФ ╨╛╤В╨┐╤А╨░╨▓╨╗╤П╨╡╨╝ ╨╕ ╨╖╨░╨║╤А╨╡╨┐╨╗╤П╨╡╨╝ ╨╜╨╛╨▓╤Г╤О
+.......[2026-12-01 21:33:58,563] ERROR private_project.pipeline: Pipeline convert error (C:\Users\user\AppData\Local\Temp\tmpjjjp4g8d\conv\555_x.txt тЖТ pdf): ffmpeg: C:\secret\token
 .[2026-12-01 21:33:58,651] INFO fontTools.subset: maxp pruned
 [2026-12-01 21:33:58,651] INFO fontTools.subset: LTSH dropped
 [2026-12-01 21:33:58,652] INFO fontTools.subset: hdmx dropped
@@ -804,15 +804,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
     pdf = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -873,15 +873,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
     pdf = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -948,15 +948,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
     pdf = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -1017,15 +1017,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
     pdf = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -1092,15 +1092,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
     pdf = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -1161,15 +1161,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 4826, in test_docx_with_spaces_to_txt_and_pdf
     pdf = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -1269,15 +1269,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
     pdf_path = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -1338,15 +1338,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
     pdf_path = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -1413,15 +1413,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
     pdf_path = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -1482,15 +1482,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
     pdf_path = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -1557,15 +1557,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
     pdf_path = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -1626,15 +1626,15 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 1935, in test_cyrillic_txt_to_docx_and_pdf
     pdf_path = pipeline.convert(source, "pdf")
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 627, in convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 627, in convert
     result = _convert(file_path, fmt)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 594, in _convert
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 594, in _convert
     return doc_to_pdf(file_path)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 327, in doc_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 327, in doc_to_pdf
     return text_to_pdf(text, out)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\pipeline.py", line 254, in text_to_pdf
+  File "C:\WORK\01_PROJECTS\private-bot\src\pipeline.py", line 254, in text_to_pdf
     pdf.output(str(out))
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\site-packages\fpdf\deprecation.py", line 59, in wrapper
     return fn(*args, **kwargs)
@@ -1672,21 +1672,21 @@ Arguments: ('31',)
 [2026-12-01 21:33:58,785] INFO fontTools.subset: OS/2 CodePage ranges pruned: [0]
 [2026-12-01 21:33:58,785] INFO fontTools.subset: glyf pruned
 [2026-12-01 21:33:58,787] INFO fontTools.subset: name pruned
-....[2026-12-01 21:33:58,928] WARNING tg_control.pipeline: ╨Р╤Г╨┤╨╕╨╛╨║╨╛╨╜╨▓╨╡╤А╤В╨░╤Ж╨╕╤П ╨┐╤А╨╡╤А╨▓╨░╨╜╨░: TimeoutExpired
-...................[2026-12-01 21:33:59,709] INFO tg_control.radar: GitHub-╤А╨░╨┤╨░╤А: ╨╗╨╛╨║╨░╨╗╤М╨╜╤Л╤Е .git ╨╜╨╡╤В тАФ ╤А╨░╨▒╨╛╤В╨░╨╡╨╝ ╨╕╨╖ notes/radar_state.json
-......................[2026-12-01 21:34:00,341] ERROR tg_control.media: ╨Ю╤И╨╕╨▒╨║╨░ ╨╛╨▒╤А╨░╨▒╨╛╤В╨║╨╕ ╤Б╤Б╤Л╨╗╨║╨╕ https://youtu.be/big: Request Entity Too Large
-........................[2026-12-01 21:34:00,994] INFO tg_control.notes: ╨г╨┤╨░╨╗╨╡╨╜╨░ ╨┐╤Г╤Б╤В╨░╤П ╨╜╨╡╨░╨║╤В╨╕╨▓╨╜╨░╤П ╨┐╨░╨┐╨║╨░ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П: C:\Users\user\AppData\Local\Temp\tmp7bczccn8\users\111
-........[2026-12-01 21:34:01,145] INFO tg_control.bot: Telegram API: ╨┐╤А╨╛╨║╤Б╨╕ ╨┐╨╛╨┤╨║╨╗╤О╤З╤С╨╜ (╨░╨┤╤А╨╡╤Б ╨╜╨╡ ╨╗╨╛╨│╨╕╤А╤Г╨╡╤В╤Б╤П).
+....[2026-12-01 21:33:58,928] WARNING private_project.pipeline: ╨Р╤Г╨┤╨╕╨╛╨║╨╛╨╜╨▓╨╡╤А╤В╨░╤Ж╨╕╤П ╨┐╤А╨╡╤А╨▓╨░╨╜╨░: TimeoutExpired
+...................[2026-12-01 21:33:59,709] INFO private_project.radar: GitHub-╤А╨░╨┤╨░╤А: ╨╗╨╛╨║╨░╨╗╤М╨╜╤Л╤Е .git ╨╜╨╡╤В тАФ ╤А╨░╨▒╨╛╤В╨░╨╡╨╝ ╨╕╨╖ notes/radar_state.json
+......................[2026-12-01 21:34:00,341] ERROR private_project.media: ╨Ю╤И╨╕╨▒╨║╨░ ╨╛╨▒╤А╨░╨▒╨╛╤В╨║╨╕ ╤Б╤Б╤Л╨╗╨║╨╕ https://youtu.be/big: Request Entity Too Large
+........................[2026-12-01 21:34:00,994] INFO private_project.notes: ╨г╨┤╨░╨╗╨╡╨╜╨░ ╨┐╤Г╤Б╤В╨░╤П ╨╜╨╡╨░╨║╤В╨╕╨▓╨╜╨░╤П ╨┐╨░╨┐╨║╨░ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П: C:\Users\user\AppData\Local\Temp\tmp7bczccn8\users\111
+........[2026-12-01 21:34:01,145] INFO private_project.bot: Telegram API: ╨┐╤А╨╛╨║╤Б╨╕ ╨┐╨╛╨┤╨║╨╗╤О╤З╤С╨╜ (╨░╨┤╤А╨╡╤Б ╨╜╨╡ ╨╗╨╛╨│╨╕╤А╤Г╨╡╤В╤Б╤П).
 .............[watchdog] main.py ╨╜╨╡ ╨╖╨░╨┐╤Г╤Й╨╡╨╜ тАФ ╨┐╨╡╤А╨╡╨╖╨░╨┐╤Г╤Б╨║...
 ...[watchdog] main.py ╨╜╨╡ ╨╖╨░╨┐╤Г╤Й╨╡╨╜ тАФ ╨┐╨╡╤А╨╡╨╖╨░╨┐╤Г╤Б╨║...
 .[watchdog] main.py ╨╜╨╡ ╨╖╨░╨┐╤Г╤Й╨╡╨╜ тАФ ╨┐╨╡╤А╨╡╨╖╨░╨┐╤Г╤Б╨║...
 ....[watchdog] ╨╛╤И╨╕╨▒╨║╨░ ╨╛╤Б╤В╨░╨╜╨╛╨▓╨║╨╕ main.py: Command 'main.py' timed out after 5 seconds
-..............[2026-12-01 21:34:01,402] WARNING tg_control.bot: ╨Ь╨╡╨╜╤О ╨║╨╛╨╝╨░╨╜╨┤ ╨┐╨╛ ╤Г╨╝╨╛╨╗╤З╨░╨╜╨╕╤О ╨╜╨╡ ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╨╛: network is down
-[2026-12-01 21:34:01,402] WARNING tg_control.bot: ╨Ы╨╕╤З╨╜╨╛╨╡ ╨╝╨╡╨╜╤О ╨║╨╛╨╝╨░╨╜╨┤ ╨▓╨╗╨░╨┤╨╡╨╗╤М╤Ж╨░ ╨╜╨╡ ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╨╛: network is down
-..[2026-12-01 21:34:01,445] INFO tg_control.bot: ╨Т╨╗╨░╨┤╨╡╨╗╨╡╤Ж ╨▓╨║╨╗╤О╤З╨╕╨╗ ╨┐╤А╨╛╤Б╨╝╨╛╤В╤А ╨│╨╗╨░╨╖╨░╨╝╨╕ ╨╜╨╛╨▓╨╛╨│╨╛ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П
-[2026-12-01 21:34:01,493] INFO tg_control.bot: ╨а╨╡╨╢╨╕╨╝ ╨▓╨╗╨░╨┤╨╡╨╗╤М╤Ж╨░ ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜
-...................[2026-12-01 21:34:02,051] INFO tg_control.bot: ╨Т╨╗╨░╨┤╨╡╨╗╨╡╤Ж ╨▓╨║╨╗╤О╤З╨╕╨╗ ╨┐╤А╨╛╤Б╨╝╨╛╤В╤А ╨│╨╗╨░╨╖╨░╨╝╨╕ ╨╜╨╛╨▓╨╛╨│╨╛ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П
-[2026-12-01 21:34:02,076] INFO tg_control.bot: ╨а╨╡╨╢╨╕╨╝ ╨▓╨╗╨░╨┤╨╡╨╗╤М╤Ж╨░ ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜
+..............[2026-12-01 21:34:01,402] WARNING private_project.bot: ╨Ь╨╡╨╜╤О ╨║╨╛╨╝╨░╨╜╨┤ ╨┐╨╛ ╤Г╨╝╨╛╨╗╤З╨░╨╜╨╕╤О ╨╜╨╡ ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╨╛: network is down
+[2026-12-01 21:34:01,402] WARNING private_project.bot: ╨Ы╨╕╤З╨╜╨╛╨╡ ╨╝╨╡╨╜╤О ╨║╨╛╨╝╨░╨╜╨┤ ╨▓╨╗╨░╨┤╨╡╨╗╤М╤Ж╨░ ╨╜╨╡ ╨╛╨▒╨╜╨╛╨▓╨╗╨╡╨╜╨╛: network is down
+..[2026-12-01 21:34:01,445] INFO private_project.bot: ╨Т╨╗╨░╨┤╨╡╨╗╨╡╤Ж ╨▓╨║╨╗╤О╤З╨╕╨╗ ╨┐╤А╨╛╤Б╨╝╨╛╤В╤А ╨│╨╗╨░╨╖╨░╨╝╨╕ ╨╜╨╛╨▓╨╛╨│╨╛ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П
+[2026-12-01 21:34:01,493] INFO private_project.bot: ╨а╨╡╨╢╨╕╨╝ ╨▓╨╗╨░╨┤╨╡╨╗╤М╤Ж╨░ ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜
+...................[2026-12-01 21:34:02,051] INFO private_project.bot: ╨Т╨╗╨░╨┤╨╡╨╗╨╡╤Ж ╨▓╨║╨╗╤О╤З╨╕╨╗ ╨┐╤А╨╛╤Б╨╝╨╛╤В╤А ╨│╨╗╨░╨╖╨░╨╝╨╕ ╨╜╨╛╨▓╨╛╨│╨╛ ╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╨╡╨╗╤П
+[2026-12-01 21:34:02,076] INFO private_project.bot: ╨а╨╡╨╢╨╕╨╝ ╨▓╨╗╨░╨┤╨╡╨╗╤М╤Ж╨░ ╨▓╨╛╤Б╤Б╤В╨░╨╜╨╛╨▓╨╗╨╡╨╜
 F.......--- Logging error ---
 Traceback (most recent call last):
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\logging\handlers.py", line 79, in emit
@@ -1734,13 +1734,13 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_recent.py", line 798, in test_selftest_cleans_sandbox_when_a_check_fails
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_tg_recent.py", line 798, in test_selftest_cleans_sandbox_when_a_check_fails
     self._run()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_recent.py", line 776, in _run
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_tg_recent.py", line 776, in _run
     self.cb.on_selftest(FakeMessage(801, "/selftest"))
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\bot.py", line 164, in on_selftest
+  File "C:\WORK\01_PROJECTS\private-bot\src\bot.py", line 164, in on_selftest
     report = selftest.run_selftest(self.bot, chat_id)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\services\selftest.py", line 268, in run_selftest
+  File "C:\WORK\01_PROJECTS\private-bot\src\services\selftest.py", line 268, in run_selftest
     log.info("╨б╨░╨╝╨╛╨┤╨╕╨░╨│╨╜╨╛╤Б╤В╨╕╨║╨░: %d/%d PASS ╨╖╨░ %.1f ╤Б", passed, total, elapsed)
 Message: '╨б╨░╨╝╨╛╨┤╨╕╨░╨│╨╜╨╛╤Б╤В╨╕╨║╨░: %d/%d PASS ╨╖╨░ %.1f ╤Б'
 Arguments: ('6', '7', '0.012488599997595884')
@@ -1787,13 +1787,13 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_recent.py", line 798, in test_selftest_cleans_sandbox_when_a_check_fails
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_tg_recent.py", line 798, in test_selftest_cleans_sandbox_when_a_check_fails
     self._run()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_recent.py", line 776, in _run
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_tg_recent.py", line 776, in _run
     self.cb.on_selftest(FakeMessage(801, "/selftest"))
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\bot.py", line 164, in on_selftest
+  File "C:\WORK\01_PROJECTS\private-bot\src\bot.py", line 164, in on_selftest
     report = selftest.run_selftest(self.bot, chat_id)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\services\selftest.py", line 268, in run_selftest
+  File "C:\WORK\01_PROJECTS\private-bot\src\services\selftest.py", line 268, in run_selftest
     log.info("╨б╨░╨╝╨╛╨┤╨╕╨░╨│╨╜╨╛╤Б╤В╨╕╨║╨░: %d/%d PASS ╨╖╨░ %.1f ╤Б", passed, total, elapsed)
 Message: '╨б╨░╨╝╨╛╨┤╨╕╨░╨│╨╜╨╛╤Б╤В╨╕╨║╨░: %d/%d PASS ╨╖╨░ %.1f ╤Б'
 Arguments: ('6', '7', '0.012488599997595884')
@@ -1844,13 +1844,13 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_recent.py", line 783, in test_selftest_reports_seven_passes_and_removes_sandbox
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_tg_recent.py", line 783, in test_selftest_reports_seven_passes_and_removes_sandbox
     timer_cls = self._run()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_recent.py", line 776, in _run
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_tg_recent.py", line 776, in _run
     self.cb.on_selftest(FakeMessage(801, "/selftest"))
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\bot.py", line 164, in on_selftest
+  File "C:\WORK\01_PROJECTS\private-bot\src\bot.py", line 164, in on_selftest
     report = selftest.run_selftest(self.bot, chat_id)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\services\selftest.py", line 268, in run_selftest
+  File "C:\WORK\01_PROJECTS\private-bot\src\services\selftest.py", line 268, in run_selftest
     log.info("╨б╨░╨╝╨╛╨┤╨╕╨░╨│╨╜╨╛╤Б╤В╨╕╨║╨░: %d/%d PASS ╨╖╨░ %.1f ╤Б", passed, total, elapsed)
 Message: '╨б╨░╨╝╨╛╨┤╨╕╨░╨│╨╜╨╛╤Б╤В╨╕╨║╨░: %d/%d PASS ╨╖╨░ %.1f ╤Б'
 Arguments: ('7', '7', '0.01284039999882225')
@@ -1897,52 +1897,52 @@ Call stack:
     self._callTestMethod(testMethod)
   File "C:\Users\user\AppData\Local\Programs\Python\Python315\Lib\unittest\case.py", line 637, in _callTestMethod
     result = method()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_recent.py", line 783, in test_selftest_reports_seven_passes_and_removes_sandbox
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_tg_recent.py", line 783, in test_selftest_reports_seven_passes_and_removes_sandbox
     timer_cls = self._run()
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_recent.py", line 776, in _run
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_tg_recent.py", line 776, in _run
     self.cb.on_selftest(FakeMessage(801, "/selftest"))
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\bot.py", line 164, in on_selftest
+  File "C:\WORK\01_PROJECTS\private-bot\src\bot.py", line 164, in on_selftest
     report = selftest.run_selftest(self.bot, chat_id)
-  File "C:\WORK\01_PROJECTS\VEKTOR\src\services\selftest.py", line 268, in run_selftest
+  File "C:\WORK\01_PROJECTS\private-bot\src\services\selftest.py", line 268, in run_selftest
     log.info("╨б╨░╨╝╨╛╨┤╨╕╨░╨│╨╜╨╛╤Б╤В╨╕╨║╨░: %d/%d PASS ╨╖╨░ %.1f ╤Б", passed, total, elapsed)
 Message: '╨б╨░╨╝╨╛╨┤╨╕╨░╨│╨╜╨╛╤Б╤В╨╕╨║╨░: %d/%d PASS ╨╖╨░ %.1f ╤Б'
 Arguments: ('7', '7', '0.01284039999882225')
-.[2026-12-01 21:34:02,232] INFO tg_control.bot: Telegram API: ╨┐╤А╨╛╨║╤Б╨╕ ╨┐╨╛╨┤╨║╨╗╤О╤З╤С╨╜ (╨░╨┤╤А╨╡╤Б ╨╜╨╡ ╨╗╨╛╨│╨╕╤А╤Г╨╡╤В╤Б╤П).
-[2026-12-01 21:34:02,233] INFO tg_control.bot: Telegram API: ╨┐╤А╨╛╨║╤Б╨╕ ╨┐╨╛╨┤╨║╨╗╤О╤З╤С╨╜ (╨░╨┤╤А╨╡╤Б ╨╜╨╡ ╨╗╨╛╨│╨╕╤А╤Г╨╡╤В╤Б╤П).
+.[2026-12-01 21:34:02,232] INFO private_project.bot: Telegram API: ╨┐╤А╨╛╨║╤Б╨╕ ╨┐╨╛╨┤╨║╨╗╤О╤З╤С╨╜ (╨░╨┤╤А╨╡╤Б ╨╜╨╡ ╨╗╨╛╨│╨╕╤А╤Г╨╡╤В╤Б╤П).
+[2026-12-01 21:34:02,233] INFO private_project.bot: Telegram API: ╨┐╤А╨╛╨║╤Б╨╕ ╨┐╨╛╨┤╨║╨╗╤О╤З╤С╨╜ (╨░╨┤╤А╨╡╤Б ╨╜╨╡ ╨╗╨╛╨│╨╕╤А╤Г╨╡╤В╤Б╤П).
 ......
 ======================================================================
-FAIL: test_card_inline_ai_button_opens_onboarding (test_tg_control.AiOnboardingTestCase.test_card_inline_ai_button_opens_onboarding)
+FAIL: test_card_inline_ai_button_opens_onboarding (test_private_project.AiOnboardingTestCase.test_card_inline_ai_button_opens_onboarding)
 Inline-╨║╨╜╨╛╨┐╨║╨░ ╨╜╨░ ╨Т╨╕╨╖╨╕╤В╨║╨╡ ╤А╨╡╨░╨╗╤М╨╜╨╛ ╨▓╤Л╨╖╤Л╨▓╨░╨╡╤В ╨╛╨╜╨▒╨╛╤А╨┤╨╕╨╜╨│ ╤З╨╡╤А╨╡╨╖ callback.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 6883, in test_card_inline_ai_button_opens_onboarding
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 6883, in test_card_inline_ai_button_opens_onboarding
     self.assertIn("ai_onboard_ready", inline_callbacks(instruction.reply_markup))
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'ai_onboard_ready' not found in [None, None, None, None, None, None, None, None]
 
 ======================================================================
-FAIL: test_card_offers_ai_button_and_instruction_has_two_actions (test_tg_control.AiOnboardingTestCase.test_card_offers_ai_button_and_instruction_has_two_actions)
+FAIL: test_card_offers_ai_button_and_instruction_has_two_actions (test_private_project.AiOnboardingTestCase.test_card_offers_ai_button_and_instruction_has_two_actions)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 6871, in test_card_offers_ai_button_and_instruction_has_two_actions
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 6871, in test_card_offers_ai_button_and_instruction_has_two_actions
     self.assertIn("ai_onboard_close", callbacks)
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'ai_onboard_close' not found in [None, None, None, None, None, None, None, None]
 
 ======================================================================
-FAIL: test_key_message_deleted_verified_and_encrypted (test_tg_control.AiOnboardingTestCase.test_key_message_deleted_verified_and_encrypted)
+FAIL: test_key_message_deleted_verified_and_encrypted (test_private_project.AiOnboardingTestCase.test_key_message_deleted_verified_and_encrypted)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 6948, in test_key_message_deleted_verified_and_encrypted
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 6948, in test_key_message_deleted_verified_and_encrypted
     self.assertIn(config.AI_ACTIVE_LABEL, keyboard_labels(card.reply_markup))
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'тЬи ╨Ш╨Ш ╨░╨║╤В╨╕╨▓╨╡╨╜ тАв ╨Э╨░╤Б╤В╤А╨╛╨╣╨║╨╕' not found in ['ЁЯФС ╨б╨╝╨╡╨╜╨╕╤В╤М ╨║╨╗╤О╤З', 'ЁЯЧС ╨г╨┤╨░╨╗╨╕╤В╤М ╨║╨╗╤О╤З', 'тмЕя╕П ╨Ч╨░╨║╤А╤Л╤В╤М']
 
 ======================================================================
-FAIL: test_disable_callback_removes_key_and_restores_panel_label (test_tg_control.AiRoutingTestCase.test_disable_callback_removes_key_and_restores_panel_label)
+FAIL: test_disable_callback_removes_key_and_restores_panel_label (test_private_project.AiRoutingTestCase.test_disable_callback_removes_key_and_restores_panel_label)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_control.py", line 7062, in test_disable_callback_removes_key_and_restores_panel_label
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_private_project.py", line 7062, in test_disable_callback_removes_key_and_restores_panel_label
     self.assertIn(config.AI_ACTIVE_LABEL, keyboard_labels(card.reply_markup))
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'тЬи ╨Ш╨Ш ╨░╨║╤В╨╕╨▓╨╡╨╜ тАв ╨Э╨░╤Б╤В╤А╨╛╨╣╨║╨╕' not found in ['тЬи ╨Я╨╛╨┤╨║╨╗╤О╤З╨╕╤В╤М ╨Ш╨Ш (Gemini)']
@@ -1951,7 +1951,7 @@ AssertionError: 'тЬи ╨Ш╨Ш ╨░╨║╤В╨╕╨▓╨╡╨╜ т�
 FAIL: test_guest_preview_replays_first_start_and_restores_owner (test_tg_recent.GuestPreviewTestCase.test_guest_preview_replays_first_start_and_restores_owner)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\WORK\01_PROJECTS\VEKTOR\tests\test_tg_recent.py", line 758, in test_guest_preview_replays_first_start_and_restores_owner
+  File "C:\WORK\01_PROJECTS\private-bot\tests\test_tg_recent.py", line 758, in test_guest_preview_replays_first_start_and_restores_owner
     self.assertIn("тД╣я╕П ╨Ю ╨┐╤А╨╛╨╡╨║╤В╨╡, ЁЯЦе ╨б╨╡╤А╨▓╨╡╤А", self._carrier_labels())
     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: 'тД╣я╕П ╨Ю ╨┐╤А╨╛╨╡╨║╤В╨╡, ЁЯЦе ╨б╨╡╤А╨▓╨╡╤А' not found in ['ЁЯУЭ ╨Ч╨░╨╝╨╡╤В╨║╨╕', 'тП░ ╨Э╨░╨┐╨╛╨╝╨╕╨╜╨░╨╜╨╕╤П', 'ЁЯЪА ╨Э╨╛╨▓╤Л╨╣ ╨┐╤А╨╛╨╡╨║╤В', 'ЁЯУВ ╨Ь╨╛╨╕ ╨┐╤А╨╛╨╡╨║╤В╤Л', 'ЁЯФД ╨Ъ╨╛╨╜╨▓╨╡╨╣╨╡╤А ╤Д╨░╨╣╨╗╨╛╨▓', 'ЁЯз╣ ╨Ю╤З╨╕╤Б╤В╨╕╤В╤М ╤З╨░╤В', 'тД╣я╕П ╨Ю ╨┐╤А╨╛╨╡╨║╤В╨╡', 'ЁЯЦе ╨б╨╡╤А╨▓╨╡╤А']

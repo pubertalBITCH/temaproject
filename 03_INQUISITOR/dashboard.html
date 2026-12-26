@@ -30,16 +30,16 @@ pre{background:#111622;border:1px solid #263147;border-radius:14px;padding:16px;
 document.getElementById('LLink'.toLowerCase()).href = 'http://' + location.hostname + ':8045/ui';
 document.getElementById('b1').onclick = async () => { await fetch('/audit'); refresh(); };
 document.getElementById('b2').onclick = async () => { document.getElementById('TOP'.toLowerCase()).innerHTML='<span class="badge ok">RUNNING E2E</span>'; await fetch('/e2e'); refresh(); };
-function rMeta(m){ return (!m||!Object.keys(m).length)?'':'<div class="meta-box">'+Object.entries(m).map([kv]=>'<span class="meta-tag">'+K+'ú <b>'+v+'</b></span>').join('')+'</div>'; }
+function rMeta(m){ return (!m||!Object.keys(m).length)?'':'<div class="meta-box">'+Object.entries(m).map([kv]=>'<span class="meta-tag">'+K+'ï¿½ <b>'+v+'</b></span>').join('')+'</div>'; }
 async function refresh(){
   const [h, m, r] = await Promise.all([fetch('/health').then(x=>x.json()), fetch('/monster-stats').then(x=>x.json()).catch(()=>({offline:true})), fetch('/report').then(x=>x.text())]);
   const c = h.conclave;
   document.getElementById("top").innerHTML = '<span class="badge '+(c.overall_healthy?"ok":"bad")+'">'+c.imperial_verdict+'</span> <span style="color:#8b94b0;font-size:12px;margin-left:8px">'+c.ts+'</span>';
-  const vps = (c.ordos.OrdoVektor.service_sentinels.find(s=>s.name==='SentinelVpsGuard')||{meta:{}}).meta||{};
+  const vps = (c.ordos.Ordoprivate-bot.service_sentinels.find(s=>s.name==='SentinelVpsGuard')||{meta:{}}).meta||{};
   const e2e = c.e2e_trials||{};
   document.getElementById("kpis").innerHTML =
     '<div class="kpi"><div class="label">IMPERIAL STATUS</div><div class="val" style="color:'+(c.overall_healthy?"#3fb950":"#f85149")+'">'+(c.overall_healthy?"ALL SYSTEMS GREEN":"DEGRADED")+'</div><div class="hint">4 Ordos / 9 Service Sentinels</div></div>'+
-    '<div class="kpi"><div class="label">REMOTE VPS (VEKTOR)</div><div class="val">'+(vps.vps||'194.53.53.98')+'</div><div class="hint">Container: <b>'+(vps.container||'tg-control-bot')+'</b> ('+(vps.state||'ok')+')</div></div>'+
+    '<div class="kpi"><div class="label">REMOTE VPS (private-bot)</div><div class="val">'+(vps.vps||'194.53.53.98')+'</div><div class="hint">Container: <b>'+(vps.container||'private-project-bot')+'</b> ('+(vps.state||'ok')+')</div></div>'+
     '<div class="kpi"><div class="label">MONSTER BRIDGE (:8045)</div><div class="val">'+(m.offline?'OFFLINE':'ONLINE')+'</div><div class="hint">Model: <b>'+(m.active_model||m.last_model||'AnyModel Auto')+'</b> | Req: <b>'+(m.total_requests||m.requests_total||0)+'</b></div></div>'+
     '<div class="kpi"><div class="label">E2E TRIALS</div><div class="val">'+(e2e.exit_code===0?'6/6 PASSED':(e2e.summary||'READY'))+'</div><div class="hint">Auto-run every 30 min</div></div>';
   const box = document.getElementById("ordos"); box.innerHTML = '';

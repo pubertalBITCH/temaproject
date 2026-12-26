@@ -46,4 +46,4 @@
 - Call‑to‑action: предложить подключить бота к другим проектам.
 
 ---
-*Prepared for internal presentation of the tg_control bot.*
+*Prepared for internal presentation of the private_project bot.*

@@ -136,7 +136,7 @@ class OrdoMonstrum(BaseOrdo):
         return [self._sentinel_monster_mirrors, lambda: self._sentinel_monster_port_8045(limiter)]
     def _sentinel_monster_mirrors(self) -> SentinelVerdict:
         primary = ROOT / '02_MONSTER_LAB' / 'local_bridge.py'
-        mirror = ROOT / 'projects' / 'tg_control' / '02_MONSTER_LAB' / 'local_bridge.py'
+        mirror = ROOT / 'projects' / 'private_project' / '02_MONSTER_LAB' / 'local_bridge.py'
         if primary.exists() and mirror.exists():
             if hashlib.sha256(primary.read_bytes()).hexdigest() != hashlib.sha256(mirror.read_bytes()).hexdigest():
                 shutil.copy2(primary, mirror)
@@ -267,14 +267,14 @@ class OrdoMechanicus(BaseOrdo):
             return SentinelVerdict('SentinelMemoryWatchdog', purified=True, heresy=f'Detected {restarted_count} memory leaks > 400 MB', sanctified='; '.join(details))
         return SentinelVerdict('SentinelMemoryWatchdog', purified=True, meta={'watched_python_processes': len(data)})
 
-class OrdoVektor(BaseOrdo):
-    ordo_name = 'OrdoVektor'
-    domain_name = 'VEKTOR_TG_CONTROL'
+class Ordoprivate-bot(BaseOrdo):
+    ordo_name = 'Ordoprivate-bot'
+    domain_name = 'private-bot_private_project'
     def service_sentinels(self, limiter: ExterminatusLimiter) -> list[Any]:
         return [self._sentinel_latin1_headers, self._sentinel_remote_beacon, lambda: self._sentinel_vps_guard(limiter)]
 
     def _sentinel_latin1_headers(self) -> SentinelVerdict:
-        src_root = ROOT / 'projects' / 'tg_control' / 'src'
+        src_root = ROOT / 'projects' / 'private_project' / 'src'
         if not src_root.exists():
             return SentinelVerdict('SentinelLatin1Headers', purified=True)
         q1, q2 = chr(34), chr(39)
@@ -288,7 +288,7 @@ class OrdoVektor(BaseOrdo):
                 try:
                     ua.encode('latin-1')
                 except UnicodeEncodeError:
-                    safe_ua = ua.encode('ascii', errors='ignore').decode('ascii') or 'Mozilla/5.0 (VEKTOR)'
+                    safe_ua = ua.encode('ascii', errors='ignore').decode('ascii') or 'Mozilla/5.0 (private-bot)'
                     txt = txt.replace(ua, safe_ua)
                     changed = True
                     fixes.append(f'Purged non-latin1 User-Agent in {py.name}')
@@ -307,7 +307,7 @@ class OrdoVektor(BaseOrdo):
 
     def _read_deploy_cfg(self) -> dict[str, str]:
         cfg = dict(os.environ)
-        for env_p in (ROOT / '.env', ROOT / 'projects' / 'tg_control' / '.env'):
+        for env_p in (ROOT / '.env', ROOT / 'projects' / 'private_project' / '.env'):
             if env_p.is_file():
                 for line in env_p.read_text('utf-8', errors='ignore').splitlines():
                     line = line.strip()
@@ -338,7 +338,7 @@ class OrdoVektor(BaseOrdo):
             return SentinelVerdict('SentinelVpsGuard', purified=True, meta={'vps': 'not_configured'})
         user = cfg.get('DEPLOY_USER', 'root').strip() or 'root'
         port = cfg.get('DEPLOY_PORT', '22').strip() or '22'
-        container = cfg.get('DEPLOY_CONTAINER', 'tg-control-bot').strip() or 'tg-control-bot'
+        container = cfg.get('DEPLOY_CONTAINER', 'private-project-bot').strip() or 'private-project-bot'
         key_path = cfg.get('DEPLOY_KEY', '').strip()
         ssh_base = ['ssh', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=no', '-o', 'ConnectTimeout=5', '-p', port]
         if key_path:
@@ -352,7 +352,7 @@ class OrdoVektor(BaseOrdo):
         ram = lines[2] if len(lines) > 2 else '?'
         if proc.returncode == 0 and state == 'true':
             return SentinelVerdict('SentinelVpsGuard', purified=True, meta={'vps': host, 'container': container, 'state': 'running', 'disk': disk, 'ram_mb': ram})
-        if limiter.authorize_purge('VEKTOR_VPS'):
+        if limiter.authorize_purge('private-bot_VPS'):
             _srun(ssh_base + [target, f'docker restart {container}'], capture_output=True, text=True, timeout=15)
             msg = f'[LORD INQUISITOR] VPS {host}: контейнер {container} перезапущен (бястояние: {{state or proc.stderr[:40]}})'
             self._notify_owner(msg)
@@ -362,7 +362,7 @@ class OrdoVektor(BaseOrdo):
 class LordInquisitor:
     def __init__(self) -> None:
         self.limiter = ExterminatusLimiter(max_purges=3, window_sec=300)
-        self.ordos: list[BaseOrdo] = [OrdoOrbita(), OrdoMonstrum(), OrdoMechanicus(), OrdoVektor()]
+        self.ordos: list[BaseOrdo] = [OrdoOrbita(), OrdoMonstrum(), OrdoMechanicus(), Ordoprivate-bot()]
         self.last_cycle: dict[str, Any] = {}
         self.e2e_summary: dict[str, Any] = {'status': 'pending'}
     def register_ordo(self, ordo: BaseOrdo) -> None:
@@ -437,7 +437,7 @@ class LordInquisitor:
         STATE_JSON.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding='utf-8')
         return summary
     def run_e2e_trials(self) -> dict[str, Any]:
-        cmd = [sys.executable, '-m', 'pytest', str(ROOT / 'projects' / 'tg_control' / 'tests' / 'test_monster_e2e_regression.py'), str(ROOT / 'tests' / 'test_inquisitor_e2e.py'), '-q', '--tb=short']
+        cmd = [sys.executable, '-m', 'pytest', str(ROOT / 'projects' / 'private_project' / 'tests' / 'test_monster_e2e_regression.py'), str(ROOT / 'tests' / 'test_inquisitor_e2e.py'), '-q', '--tb=short']
         proc = _srun(cmd, cwd=str(ROOT), capture_output=True, text=True)
         last_line = (proc.stdout.strip().splitlines() or ['no output'])[-1]
         self.e2e_summary = {'ts': datetime.now().isoformat(timespec='seconds'), 'exit_code': proc.returncode, 'summary': last_line}

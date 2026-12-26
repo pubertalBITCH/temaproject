@@ -8,7 +8,7 @@ import inquisitor_daemon as inq
 
 def test_01_hierarchy_and_extensibility():
     lord = inq.LordInquisitor()
-    assert [o.ordo_name for o in lord.ordos] == ["OrdoOrbita", "OrdoMonstrum", "OrdoMechanicus", "OrdoVektor"]
+    assert [o.ordo_name for o in lord.ordos] == ["OrdoOrbita", "OrdoMonstrum", "OrdoMechanicus", "Ordoprivate-bot"]
     class OrdoFutureNode(inq.BaseOrdo):
         ordo_name = "OrdoFutureNode"
         domain_name = "NEW_SERVICE"
@@ -26,19 +26,19 @@ def test_02_mechanicus_heals_bom_and_tail(tmp_path, monkeypatch):
 def test_03_monstrum_syncs_mirrors(tmp_path, monkeypatch):
     monkeypatch.setattr(inq, "ROOT", tmp_path)
     d1 = os.path.join(str(tmp_path), "02_MONSTER_LAB")
-    d2 = os.path.join(str(tmp_path), "projects", "tg_control", "02_MONSTER_LAB")
+    d2 = os.path.join(str(tmp_path), "projects", "private_project", "02_MONSTER_LAB")
     os.makedirs(d1); os.makedirs(d2)
     Path(os.path.join(d1, "local_bridge.py")).write_text("# V2", encoding="utf-8")
     p2 = Path(os.path.join(d2, "local_bridge.py")); p2.write_text("# V1", encoding="utf-8")
     assert inq.OrdoMonstrum()._sentinel_monster_mirrors().sanctified
     assert p2.read_text(encoding="utf-8") == "# V2"
 
-def test_04_vektor_purges_non_latin1_ua(tmp_path, monkeypatch):
+def test_04_private-bot_purges_non_latin1_ua(tmp_path, monkeypatch):
     monkeypatch.setattr(inq, "ROOT", tmp_path)
-    s = os.path.join(str(tmp_path), "projects", "tg_control", "src")
+    s = os.path.join(str(tmp_path), "projects", "private_project", "src")
     os.makedirs(s)
     f = Path(os.path.join(s, "a.py")); f.write_text('{"User-Agent": "Mozilla/5.0 (ВЕКТОР)"}', encoding="utf-8")
-    assert inq.OrdoVektor()._sentinel_latin1_headers().sanctified
+    assert inq.Ordoprivate-bot()._sentinel_latin1_headers().sanctified
     assert "ВЕКТОР" not in f.read_text(encoding="utf-8")
 
 def test_05_exterminatus_limiter():
@@ -47,12 +47,12 @@ def test_05_exterminatus_limiter():
 
 def test_06_vps_guard_restarts_down_container(tmp_path, monkeypatch):
     monkeypatch.setattr(inq, "ROOT", tmp_path)
-    Path(os.path.join(str(tmp_path), ".env")).write_text("DEPLOY_HOST=10.0.0.1\nDEPLOY_CONTAINER=tg_control\n", encoding="utf-8")
+    Path(os.path.join(str(tmp_path), ".env")).write_text("DEPLOY_HOST=10.0.0.1\nDEPLOY_CONTAINER=private_project\n", encoding="utf-8")
     lim = inq.ExterminatusLimiter()
     fake_resp = MagicMock(returncode=1, stdout="false", stderr="")
     with patch.object(inq.subprocess, "run", return_value=fake_resp) as mock_run:
-        v = inq.OrdoVektor()._sentinel_vps_guard(limiter=lim)
-        assert v.purified and "Restarted tg_control on 10.0.0.1" in v.sanctified
+        v = inq.Ordoprivate-bot()._sentinel_vps_guard(limiter=lim)
+        assert v.purified and "Restarted private_project on 10.0.0.1" in v.sanctified
         assert mock_run.call_count == 2
 
 def test_07_memory_watchdog_threshold(tmp_path, monkeypatch):

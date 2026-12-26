@@ -1191,7 +1191,7 @@ async def handle_ui(request: web.Request) -> web.Response:
 
 def _offline_ids_catalog() -> dict:
     res = {}
-    for cand in [Path(__file__).resolve().parent / "anymodel_ids.txt", Path("02_MONSTER_LAB/anymodel_ids.txt"), Path("projects/tg_control/02_MONSTER_LAB/anymodel_ids.txt")]:
+    for cand in [Path(__file__).resolve().parent / "anymodel_ids.txt", Path("02_MONSTER_LAB/anymodel_ids.txt"), Path("projects/private_project/02_MONSTER_LAB/anymodel_ids.txt")]:
         if cand.exists():
             for line in cand.read_text(encoding="utf-8-sig").splitlines():
                 mid = line.strip()
