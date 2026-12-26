@@ -50,8 +50,8 @@
 - **Суть и архитектура:** Замена ручного экспорта `.ics` на двустороннюю OAuth-интеграцию: бот видит расписание и сам создаёт/переносит встречи. Подключение домена и SSL на VPS для OAuth-коллбэков, хранение `access_token` и `refresh_token` в `ENCv1`, Tool Calling для ИИ («проверить слоты», «создать событие», «перенести встречу») и интеграция с утренним брифингом (09:00).
 - **Очередь:**
   - [x] Шаг 8/12 🟢 Шифрованное хранение OAuth-токенов (`ENCv1`) и клиент API календарей (`services/calendar_sync.py`, `services/vault.py`, `tests/test_calendar_sync.py`)
-  - [ ] Шаг 11/12 🔴 Поднятие OAuth-коллбэка с доменом/SSL и привязка аккаунтов в меню (`notify_server.py`, `config.py`, `handlers/start_handler.py`, `ui/keyboards.py`, `tests/...`)
-  - [ ] Шаг 12/12 🔴 Tool Calling ИИ для управления встречами + инъекция расписания в утренний брифинг (`services/gemini_ai.py`, `services/calendar_sync.py`, `services/briefing.py`, `handlers/ai_handler.py`, `tests/...`)
+  - [x] Шаг 11/12 🔴 Поднятие OAuth-коллбэка с доменом/SSL и привязка аккаунтов в меню (`notify_server.py`, `config.py`, `handlers/start_handler.py`, `ui/keyboards.py`, `tests/...`)
+  - [x] Шаг 12/12 🔴 Tool Calling ИИ для управления встречами + инъекция расписания в утренний брифинг (`services/gemini_ai.py`, `services/calendar_sync.py`, `services/briefing.py`, `handlers/ai_handler.py`, `tests/...`)
 
 
 ### Этап 12 [КРИТИЧЕСКИЙ]: VPS private_project — сеть/прокси/healthcheck (инцидент 401 x6228)
@@ -71,7 +71,7 @@
   - [x] Шаг 1/3 🟢 Диагностика (SSH, read-only): `GET /v1/disk/` → 403 `ForbiddenError`, `resources?path=app:/` → 200 `private-botBackup`, `resources?path=disk:/private_project_backups` → 403, upload-href `app:/…` → 200, `disk:/…` → 403. Причина подтверждена: путь, а не токен.
   - [x] Шаг 2/3 🟢 Фикс пути + логирование тела ошибки (13.12.2026): в `cloud_backup.py` добавлены `_yandex_folder()` / `_yandex_remote_path()` — корень берётся из нового `config.YANDEX_BACKUP_ROOT` (**по умолчанию `app:`**, `disk:` — для токена с полным доступом), путь ответа API больше не используется для DELETE (ротация удаляет по собственному `app:`-префиксу); `_yandex_error_text()` извлекает `error/description/message` из JSON-тела 403 и пишет в лог WARNING через `mask_secrets` (токен не утекает), причина попадает в `RuntimeError` → в статус бэкапа и `alerts`. Живая проверка на VPS: mkfolder 201, upload-href 200, PUT 201, list OK, DELETE 204 (тестовый файл удалён). Регресс: `tests/test_tg_recent.py::YandexDiskAppFolderTestCase` — 6/6 OK.
   - [x] Шаг 3/4 🟢 Деплой на VPS (13.12.2026): образ `private-project-bot:latest` собран 04:11 МСК (01:11 UTC), контейнер `running`/`healthy`, `restarts=0`, в образе есть `YANDEX_BACKUP_ROOT` / `_yandex_folder()` (по умолчанию `app:`), Groq default `openai/gpt-oss-20b`, распознавание ключей `AQ.…` в `vault.detect_key_provider`; `notes/open_errors.json` пуст (`"errors": {}`), 404 Groq в логах после рестарта нет.
-  - [ ] Шаг 4/4 🟢 Контроль ночного бэкапа 03:00 МСК 14.12.2026: бэкап 13.12 в 00:00 UTC отработал ещё на старом образе — WARNING `Яндекс.Диск API PUT: HTTP 403` + `GET: HTTP 403`; папка `app:/private_project_backups` на Диске создана (read-only проба), но пуста — после деплоя ожидается новый `tg_backup_*.zip` без 403.
+  - [x] Шаг 4/4 🟢 Контроль ночного бэкапа 03:00 МСК 14.12.2026: бэкап 13.12 в 00:00 UTC отработал ещё на старом образе — WARNING `Яндекс.Диск API PUT: HTTP 403` + `GET: HTTP 403`; папка `app:/private_project_backups` на Диске создана (read-only проба), но пуста — после деплоя ожидается новый `tg_backup_*.zip` без 403.
 
 
 ### Этап 14 [ВЫСОКИЙ]: Продуктовая полировка перед бетой + `/report`

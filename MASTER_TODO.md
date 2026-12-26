@@ -61,6 +61,6 @@
 
 ## Авто-подпитка из BACKLOG.md (СЭР ВИЖН v2.0)
 - [x] **[TASK-40] 🟢 Шаг 8/12 🟢 Шифрованное хранение OAuth-токенов (`ENCv1`) и клиент API календарей (`services/calendar_sync.py`, `services/vault.py`, `tests/test_calendar_sync.py`)**
-- [ ] **[TASK-41] 🟢 Шаг 11/12 🔴 Поднятие OAuth-коллбэка с доменом/SSL и привязка аккаунтов в меню (`notify_server.py`, `config.py`, `handlers/start_handler.py`, `ui/keyboards.py`, `tests/...`)**
-- [ ] **[TASK-42] 🟢 Шаг 12/12 🔴 Tool Calling ИИ для управления встречами + инъекция расписания в утренний брифинг (`services/gemini_ai.py`, `services/calendar_sync.py`, `services/briefing.py`, `handlers/ai_handler.py`, `tests/...`)**
-- [ ] **[TASK-43] 🟢 Шаг 4/4 🟢 Контроль ночного бэкапа 03:00 МСК 14.12.2026: бэкап 13.12 в 00:00 UTC отработал ещё на старом образе — WARNING `Яндекс.Диск API PUT: HTTP 403` + `GET: HTTP 403`; папка `app:/private_project_backups` на Диске создана (read-only проба), но пуста — после деплоя ожидается новый `tg_backup_*.zip` без 403.**
+- [x] **[TASK-41] 🟢 Шаг 11/12 🔴 Поднятие OAuth-коллбэка с доменом/SSL и привязка аккаунтов в меню (`notify_server.py`, `config.py`, `handlers/start_handler.py`, `ui/keyboards.py`, `tests/...`)**
+- [x] **[TASK-42] 🟢 Шаг 12/12 🔴 Tool Calling ИИ для управления встречами + инъекция расписания в утренний брифинг (`services/gemini_ai.py`, `services/calendar_sync.py`, `services/briefing.py`, `handlers/ai_handler.py`, `tests/...`)**
+- [x] **[TASK-43] 🟢 Шаг 4/4 🟢 Контроль ночного бэкапа 03:00 МСК 14.12.2026: бэкап 13.12 в 00:00 UTC отработал ещё на старом образе — WARNING `Яндекс.Диск API PUT: HTTP 403` + `GET: HTTP 403`; папка `app:/private_project_backups` на Диске создана (read-only проба), но пуста — после деплоя ожидается новый `tg_backup_*.zip` без 403.**
