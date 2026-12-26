@@ -10,6 +10,48 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-27 01:10 | core
+- Время: 2026-12-27 01:10
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
+- Файлы: -
+- Статус: pushed
+### 2026-12-27 01:10 | core
+- Время: 2026-12-27 01:10
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py
+- Файлы: -
+- Статус: pushed
+### 2026-12-27 01:10 | core
+- Время: 2026-12-27 01:10
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-27 01:10 | core
+- Время: 2026-12-27 01:10
+- Проект: core
+- Запрос: push: TASK-17 & TASK-18: add CLI flags to Snake autopilot and weak-model detector to cockpit
+- Итог: TASK-17 & TASK-18: add CLI flags to Snake autopilot and weak-model detector to cockpit (72bf890) — символы: def find_weak_models | 4 files changed, 24 insertions(+), 8 deletions(-)
+- Файлы: MASTER_TODO.md, core/cockpit.py, handoff/SYMBOLS.md, tests/test_cockpit.py
+- Статус: committed
+### 2026-12-27 00:34 | core
+- Время: 2026-12-27 00:34
+- Проект: core
+- Запрос: push: TASK-15 & TASK-16: verify existing RAG/templates skeletons and extend MASTER_TODO Vitok 4
+- Итог: TASK-15 & TASK-16: verify existing RAG/templates skeletons and extend MASTER_TODO Vitok 4 (6ad68b1) — 2 files changed, 9 insertions(+), 4 deletions(-)
+- Файлы: BACKLOG.md, MASTER_TODO.md
+- Статус: committed
+### 2026-12-27 00:33 | core
+- Время: 2026-12-27 00:33
+- Проект: core
+- Запрос: push: TASK-13 & TASK-14: add [БЮДЖЕТ ПРОМПТА] fuse and zero-phase GitHub R&D radar hook
+- Итог: TASK-13 & TASK-14: add [БЮДЖЕТ ПРОМПТА] fuse and zero-phase GitHub R&D radar hook (7707278) — символы: def run_zero_phase_radar | 7 files changed, 55 insertions(+), 37 deletions(-)
+- Файлы: BACKLOG.md, MASTER_TODO.md, core/new_project.py, handoff/DIRECTIVE.md, handoff/PROJECT_CONTEXT.md, handoff/SESSION_ROLLING.md (+1)
+- Статус: committed
 ### 2026-12-27 00:33 | core
 - Время: 2026-12-27 00:33
 - Проект: core
@@ -37,47 +79,5 @@
 - Запрос: push: TASK-12: complete 13/13 MASTER_TODO pipeline with 100% green test suite
 - Итог: TASK-12: complete 13/13 MASTER_TODO pipeline with 100% green test suite (8ecdbb8) — 3 files changed, 28 insertions(+), 28 deletions(-)
 - Файлы: MASTER_TODO.md, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md
-- Статус: committed
-### 2026-12-27 00:33 | core
-- Время: 2026-12-27 00:33
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
-- Файлы: -
-- Статус: pushed
-### 2026-12-27 00:33 | core
-- Время: 2026-12-27 00:33
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py
-- Файлы: -
-- Статус: pushed
-### 2026-12-27 00:33 | core
-- Время: 2026-12-27 00:33
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-27 00:33 | core
-- Время: 2026-12-27 00:33
-- Проект: core
-- Запрос: push: TASK-11: add auto-refill from BACKLOG.md in Snake autopilot
-- Итог: TASK-11: add auto-refill from BACKLOG.md in Snake autopilot (d261c27) — символы: def refill_from_backlog, def test_refill_from_backlog | 4 files changed, 48 insertions(+), 5 deletions(-)
-- Файлы: MASTER_TODO.md, core/autopilot.py, handoff/SYMBOLS.md, tests/test_autopilot_snake.py
-- Статус: committed
-### 2026-12-27 00:33 | core
-- Время: 2026-12-27 00:33
-- Проект: core
-- Запрос: push: TASK-10: add unified CLI cockpit telemetry dashboard with unit tests
-- Итог: TASK-10: add unified CLI cockpit telemetry dashboard with unit tests (8f08cec) — символы: def check_local_port, def get_todo_progress, def get_router_top_models, def render_cockpit_report, def main (+2) | 5 files chan...
-- Файлы: MASTER_TODO.md, core/cockpit.py, handoff/REPO_MAP.md, handoff/SYMBOLS.md, tests/test_cockpit.py
-- Статус: committed
-### 2026-12-27 00:32 | core+inquisitor
-- Время: 2026-12-27 00:32
-- Проект: core+inquisitor
-- Запрос: push: TASK-07 to TASK-09: 87/87 core tests green, live daemons 8045 and 8090 verified
-- Итог: TASK-07 to TASK-09: 87/87 core tests green, live daemons 8045 and 8090 verified (12f1a97) — символы: class OrdoRemoteBot, def test_04_private_bot_purges_non_latin1_ua, class _PytestShim, class mark, def anyio | 9 file...
-- Файлы: 03_INQUISITOR/inquisitor_daemon.py, MASTER_TODO.md, core/new_project.py, handoff/REPO_MAP.md, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md (+3)
 - Статус: committed
 <!-- session-log:end -->
