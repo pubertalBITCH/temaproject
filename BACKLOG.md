@@ -40,9 +40,9 @@
 - **Скелет в коде:** `handlers/security_handler.py`, `services/security_scanner.py`, `services/media_tools.py`
 - **Суть и архитектура:** Инструмент внутри раздела «Проверка» для детекции ИИ-генерации, фотошопа и дипфейков. Волна 1 (фото/документы, бесплатно в рамках лимитов): локальный разбор EXIF / C2PA / следов редакторов + оценка визуальных артефактов через Vision-модель на OpenRouter / Sightengine. Волна 2 (видео, только тариф Pro): нарезка 5 ключевых кадров через локальный `ffmpeg` + прогон через Vision-детектор.
 - **Очередь:**
-  - [ ] Шаг 6/12 🟢 Волна 1 (часть 1): локальный парсер метаданных EXIF / C2PA / следов редакторов (`services/security_scanner.py`, `services/media_tools.py`, `tests/test_security_scanner.py`)
-  - [ ] Шаг 7/12 🟢 Волна 1 (часть 2): Vision-оценка артефактов для фото и документов в разделе «Проверка» (`handlers/security_handler.py`, `services/gemini_ai.py`, `texts.py`)
-  - [ ] Шаг 10/12 🔴 Волна 2 (Pro): нарезка 5 кадров видео через `ffmpeg` + пакетная Vision-проверка и гейтинг по подписке Pro (`services/media_tools.py`, `services/security_scanner.py`, `handlers/security_handler.py`, `services/billing.py`, `tests/...`)
+  - [x] Шаг 6/12 🟢 Волна 1 (часть 1): локальный парсер метаданных EXIF / C2PA / следов редакторов (`services/security_scanner.py`, `services/media_tools.py`, `tests/test_security_scanner.py`)
+  - [x] Шаг 7/12 🟢 Волна 1 (часть 2): Vision-оценка артефактов для фото и документов в разделе «Проверка» (`handlers/security_handler.py`, `services/gemini_ai.py`, `texts.py`)
+  - [x] Шаг 10/12 🔴 Волна 2 (Pro): нарезка 5 кадров видео через `ffmpeg` + пакетная Vision-проверка и гейтинг по подписке Pro (`services/media_tools.py`, `services/security_scanner.py`, `handlers/security_handler.py`, `services/billing.py`, `tests/...`)
 
 ### Этап 5 [СРЕДНИЙ]: Живая двусторонняя синхронизация с календарями (Google / Яндекс)
 - **Теги:** `#calendar`, `#oauth`, `#sync`, `#schedule`, `#tool-calling`
