@@ -49,7 +49,7 @@
 - **Скелет в коде:** `services/calendar_ics.py`, `services/briefing.py`, `services/vault.py`
 - **Суть и архитектура:** Замена ручного экспорта `.ics` на двустороннюю OAuth-интеграцию: бот видит расписание и сам создаёт/переносит встречи. Подключение домена и SSL на VPS для OAuth-коллбэков, хранение `access_token` и `refresh_token` в `ENCv1`, Tool Calling для ИИ («проверить слоты», «создать событие», «перенести встречу») и интеграция с утренним брифингом (09:00).
 - **Очередь:**
-  - [ ] Шаг 8/12 🟢 Шифрованное хранение OAuth-токенов (`ENCv1`) и клиент API календарей (`services/calendar_sync.py`, `services/vault.py`, `tests/test_calendar_sync.py`)
+  - [x] Шаг 8/12 🟢 Шифрованное хранение OAuth-токенов (`ENCv1`) и клиент API календарей (`services/calendar_sync.py`, `services/vault.py`, `tests/test_calendar_sync.py`)
   - [ ] Шаг 11/12 🔴 Поднятие OAuth-коллбэка с доменом/SSL и привязка аккаунтов в меню (`notify_server.py`, `config.py`, `handlers/start_handler.py`, `ui/keyboards.py`, `tests/...`)
   - [ ] Шаг 12/12 🔴 Tool Calling ИИ для управления встречами + инъекция расписания в утренний брифинг (`services/gemini_ai.py`, `services/calendar_sync.py`, `services/briefing.py`, `handlers/ai_handler.py`, `tests/...`)
 

@@ -58,3 +58,9 @@
 - [x] **[TASK-37] 🟢 Шаг 6/12 🟢 Волна 1 (часть 1): локальный парсер метаданных EXIF / C2PA / следов редакторов (`services/security_scanner.py`, `services/media_tools.py`, `tests/test_security_scanner.py`)**
 - [x] **[TASK-38] 🟢 Шаг 7/12 🟢 Волна 1 (часть 2): Vision-оценка артефактов для фото и документов в разделе «Проверка» (`handlers/security_handler.py`, `services/gemini_ai.py`, `texts.py`)**
 - [x] **[TASK-39] 🟢 Шаг 10/12 🔴 Волна 2 (Pro): нарезка 5 кадров видео через `ffmpeg` + пакетная Vision-проверка и гейтинг по подписке Pro (`services/media_tools.py`, `services/security_scanner.py`, `handlers/security_handler.py`, `services/billing.py`, `tests/...`)**
+
+## Авто-подпитка из BACKLOG.md (СЭР ВИЖН v2.0)
+- [x] **[TASK-40] 🟢 Шаг 8/12 🟢 Шифрованное хранение OAuth-токенов (`ENCv1`) и клиент API календарей (`services/calendar_sync.py`, `services/vault.py`, `tests/test_calendar_sync.py`)**
+- [ ] **[TASK-41] 🟢 Шаг 11/12 🔴 Поднятие OAuth-коллбэка с доменом/SSL и привязка аккаунтов в меню (`notify_server.py`, `config.py`, `handlers/start_handler.py`, `ui/keyboards.py`, `tests/...`)**
+- [ ] **[TASK-42] 🟢 Шаг 12/12 🔴 Tool Calling ИИ для управления встречами + инъекция расписания в утренний брифинг (`services/gemini_ai.py`, `services/calendar_sync.py`, `services/briefing.py`, `handlers/ai_handler.py`, `tests/...`)**
+- [ ] **[TASK-43] 🟢 Шаг 4/4 🟢 Контроль ночного бэкапа 03:00 МСК 14.12.2026: бэкап 13.12 в 00:00 UTC отработал ещё на старом образе — WARNING `Яндекс.Диск API PUT: HTTP 403` + `GET: HTTP 403`; папка `app:/private_project_backups` на Диске создана (read-only проба), но пуста — после деплоя ожидается новый `tg_backup_*.zip` без 403.**
