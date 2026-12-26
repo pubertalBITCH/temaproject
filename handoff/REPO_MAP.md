@@ -8,6 +8,7 @@
 - `core/auto_backup.py` — Умный бэкап ВЕКТОРА: SHA-256, ротация, Git Auto-Sync и карта репозитория.
 - `core/config.py` — Загрузка конфигурации и секретов из .env.
 - `core/deploy.py` — Универсальный безопасный скрипт деплоя core/deploy.py.
+- `core/github_radar.py` — GitHub R&D-радар и поисковик скиллов KOSMODROM (СЭР ВИЖН v2.0).
 - `core/healthcheck.py` — Лёгкая самодиагностика экосистемы ВЕКТОРА: env, ffmpeg, диск, Git, порт, ядро.
 - `core/new_project.py` — не разобрано
 - `core/nightly_sweeper.py` — Ночной автономный патруль KOSMODROM (Nightly Sweeper).
