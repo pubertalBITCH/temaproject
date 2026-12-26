@@ -1,8 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from core.autopilot import mark_task_done, next_pending_batch, parse_master_todo
-
+from core.autopilot import mark_task_done, next_pending_batch, parse_master_todo, refill_from_backlog
 
 class AutopilotSnakeTestCase(unittest.TestCase):
     def test_batching_and_mark_done(self):
@@ -24,6 +23,16 @@ class AutopilotSnakeTestCase(unittest.TestCase):
             red_batch = next_pending_batch(todo)
             self.assertEqual([b.task_id for b in red_batch], ["TASK-03"])
 
+    def test_refill_from_backlog(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            todo = base / "MASTER_TODO.md"
+            backlog = base / "BACKLOG.md"
+            todo.write_text("- [x] **[TASK-05] Existing**\n", encoding="utf-8")
+            backlog.write_text("- [ ] New awesome feature (#core #auto)\n- [x] Already done\n", encoding="utf-8")
+            added = refill_from_backlog(todo, backlog, limit=2)
+            self.assertEqual(added, 1)
+            self.assertIn("[TASK-06]", todo.read_text(encoding="utf-8"))
 
 if __name__ == "__main__":
     unittest.main()

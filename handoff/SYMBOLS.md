@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 00:33:04 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 00:33:12 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -39,7 +39,8 @@
   - `def next_pending_batch(todo_path, max_green)` [L54-L66]
   - `def mark_task_done(task_id, todo_path)` [L69-L78]
   - `def rollback_files(files, root)` [L81-L85]
-  - `def main()` [L88-L96]
+  - `def refill_from_backlog(todo_path, backlog_path, limit)` [L88-L119]
+  - `def main()` [L121-L129]
 
 ### `core/cockpit.py`
   - `def check_local_port(port, host, timeout)` [L20-L26]

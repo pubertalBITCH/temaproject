@@ -85,6 +85,39 @@ def rollback_files(files: list[str], root: Path = ROOT) -> None:
     subprocess.run(["git", "checkout", "--", *files], cwd=str(root), capture_output=True)
 
 
+def refill_from_backlog(todo_path: Path = DEFAULT_TODO, backlog_path: Path | None = None, limit: int = 3) -> int:
+    """Автоматически подтягивает до limit новых идей из BACKLOG.md в MASTER_TODO.md."""
+    b_path = backlog_path or (ROOT / "BACKLOG.md")
+    if not b_path.exists():
+        return 0
+    existing_text = todo_path.read_text(encoding="utf-8") if todo_path.exists() else ""
+    existing_ids = [int(m) for m in re.findall(r"\[TASK-(\d+)\]", existing_text)]
+    next_num = (max(existing_ids) + 1) if existing_ids else 1
+
+    candidates: list[str] = []
+    for line in b_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        s = line.strip()
+        if s.startswith("- [ ] "):
+            item_text = s[6:].strip()
+            sig = item_text[:45]
+            if sig and sig not in existing_text:
+                candidates.append(item_text)
+        if len(candidates) >= limit:
+            break
+
+    if not candidates:
+        return 0
+
+    new_lines = ["\n## Авто-подпитка из BACKLOG.md (СЭР ВИЖН v2.0)"]
+    for item in candidates:
+        tid = f"TASK-{next_num:02d}"
+        next_num += 1
+        new_lines.append(f"- [ ] **[{tid}] 🟢 {item}**")
+
+    updated = existing_text.rstrip() + "\n" + "\n".join(new_lines) + "\n"
+    todo_path.write_text(updated, encoding="utf-8", newline="\n")
+    return len(candidates)
+
 def main() -> int:
     batch = next_pending_batch()
     if not batch:
