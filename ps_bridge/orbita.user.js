@@ -335,9 +335,15 @@
     setInterval(async () => {
         buildUI();
         if (!auto || busy || aborted) return;
+        const bodyTxt = (document.body.innerText || '').slice(-900);
+        if (bodyTxt.includes('ГОТОВОГОТОВО') && !getCmd(false)) {
+            stopAll('ТЗ выполнено (ГОТОВО)');
+            return;
+        }
         const stopBtn = Array.from(document.querySelectorAll('button[aria-label*="Stop generating" i], button[aria-label*="Остановить генерацию" i]')).find(b => {
             const r = b.getBoundingClientRect();
-            return b.offsetParent !== null && r.width > 4 && r.height > 4 && !b.disabled;
+            const st = window.getComputedStyle(b);
+            return b.offsetParent !== null && st.display !== 'none' && st.visibility !== 'hidden' && parseFloat(st.opacity || '1') > 0.1 && r.width > 4 && r.height > 4 && !b.disabled;
         });
         const elapsedSec = Math.floor((Date.now() - lastActivity) / 1000);
         if (stopBtn && elapsedSec < 180) { setStatus(step + '/' + maxSteps + ' · ИИ пишет… ' + elapsedSec + 'с', '#fdd663'); return; }

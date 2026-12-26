@@ -10,6 +10,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-27 02:36 | core+monster_lab+orbita_bridge
+- Время: 2026-12-27 02:36
+- Проект: core+monster_lab+orbita_bridge
+- Запрос: push: TASK-48 to TASK-50: fix ORBITA getBoundingClientRect Stop check, DOM selector and clipboard sync
+- Итог: TASK-48 to TASK-50: fix ORBITA getBoundingClientRect Stop check, DOM selector and clipboard sync (eb07511) — символы: def copy_orbita_userscript, def main | 10 files changed, 46 insertions(+), 26 deletions(-)
+- Файлы: 02_MONSTER_LAB/ai_router_stats.db, archive/root_cleanup/check_net_ports.py, archive/root_cleanup/check_ports.py, archive/root_cleanup/check_sys.py, archive/root_cleanup/do_git.py, archive/root_cleanup/test_exterm.py (+9)
+- Статус: committed
 ### 2026-12-27 02:24 | orbita_bridge
 - Время: 2026-12-27 02:24
 - Проект: orbita_bridge
@@ -72,12 +79,5 @@
 - Запрос: push: TASK-37 to TASK-39: verify Security Scanner & Video Pro Vision, complete 40/40 MASTER_TODO
 - Итог: TASK-37 to TASK-39: verify Security Scanner & Video Pro Vision, complete 40/40 MASTER_TODO (26a479d) — 3 files changed, 7 insertions(+), 7 deletions(-)
 - Файлы: BACKLOG.md, MASTER_TODO.md, handoff/SYMBOLS.md
-- Статус: committed
-### 2026-12-27 01:58 | core+inquisitor+monster_lab
-- Время: 2026-12-27 01:58
-- Проект: core+inquisitor+monster_lab
-- Запрос: push: Auto-backup: 2026-12-27 01:58
-- Итог: Auto-backup: 2026-12-27 01:58 (e27d00a) — 4 files changed, 17 insertions(+), 8 deletions(-)
-- Файлы: 02_MONSTER_LAB/ai_router_stats.db, 03_INQUISITOR/INCIDENTS_REPORT.md, MASTER_TODO.md, handoff/SESSION_ROLLING.md
 - Статус: committed
 <!-- session-log:end -->
