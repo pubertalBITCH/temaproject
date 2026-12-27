@@ -1,14 +1,36 @@
 {
   "manifest_version": 3,
-  "name": "AI Fuel Gauge — Датчик лимитов ИИ",
-  "version": "1.0.0",
-  "description": "Индикатор расхода сообщений и оставшегося топлива для ChatGPT, Claude, Gemini и DeepSeek.",
-  "permissions": ["storage"],
+  "name": "AI Fuel Gauge 2.0 — Умный датчик лимитов ИИ",
+  "version": "2.0.0",
+  "description": "Калибруемый датчик лимитов для chatgpt.com, claude.ai, google.com и deepseek.com с перехватом API и еженедельной самопроверкой.",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "*://*.chatgpt.com/*",
+    "*://*.claude.ai/*",
+    "*://*.google.com/*",
+    "*://*.deepseek.com/*",
+    "https://help.openai.com/*",
+    "https://support.anthropic.com/*",
+    "https://support.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
+      "matches": [
+        "*://*.chatgpt.com/*",
+        "*://*.claude.ai/*",
+        "*://*.google.com/*",
+        "*://*.deepseek.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
     }
   ]
 }
