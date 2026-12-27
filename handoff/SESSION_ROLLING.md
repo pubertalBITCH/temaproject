@@ -1,8 +1,11 @@
-[ДИРЕКТИВА ОРКЕСТР -> ПОДСИСТЕМА СВЕТОФОР 80/20]:
-- [СТРАТЕГИЯ ОРКЕСТРА]: Фича сохраняет полную продуктовую ценность без кастрации. Оркестр распределяет работу по каналам (ORBITA 4.0 / OpenCode / Cline) и запускает 3-5 параллельных потоков только по непересекающимся файлам.
-- [ТАКТИКА СВЕТОФОРА 80/20]: Внутри эпика Оркестр нарезает исполнение на чистые шаги: 80% 🟢 зелёные (<=3 файлов, параллельно, автопочинка тестов до 3 попыток) и 20% 🔴 красные (ядро/стыки/VPS, последовательно с полным прогоном тестов). В каждом промпте указывать: «Файлов: X/3 (список) | Канал: OpenCode/Cline/ORBITA | 💡 Запуск: в чистой вкладке (+)».
-- [РЕВИЗИЯ ИДЕЙ]: Перед новой идеей проверь реестр фич, BACKLOG.md (с синонимами) и SYMBOLS.md — если скелет есть, развивай от него. Новые записи в BACKLOG.md сохраняй с 4-5 тегами-синонимами.
-- [СИГНАЛ ЗАВЕРШЕНИЯ ОРБИТЫ]: После получения финального вывода от ORBITA 4.0 начинать ответ строго с маркера ГОТОВОГОТОВО и давать краткую сводку по результату.
+[ДИРЕКТИВА СЭР ВИЖН v2.0 -> АВТОНОМНЫЙ КОНВЕЙЕР]:
+- [СТРАТЕГИЯ ОРКЕСТРА]: Фича сохраняет 100% продуктовой ценности без обрезков. Оркестр распределяет задачи по каналам (ORBITA 5.5 / OpenCode / Cline / Monster :8045) и запускает 3–5 параллельных потоков строго по непересекающимся файлам (File-Lock).
+[ДИРЕКТИВА СВЕТОФОРА 80/20]: 80% 🟢 зелёные (<=3 файлов, параллельно, быстрые модели `monster/auto`, автопочинка до 2 попыток) и 20% 🔴 красные (ядро, БД, VPS, `[HEAVY]`, последовательно, полный `pytest`). Шапка: `Файлов: X/3 (список) | Канал: OpenCode/Cline/ORBITA | Lock: [файлы] | 💡 Запуск: в чистой вкладке (+)`.
+[РЕВИЗИЯ ИДЕЙ]: Перед правкой кода сверяйся с `handoff/SYMBOLS.md`, `BACKLOG.md` (по 4-5 тегам-синонимам) и `handoff/REPO_MAP.md`. Развивай от скелета, читай диапазонами строк.
+- [ПРАВИЛО 3-Х УДАРОВ]: 1-2 попытки фикс-теста делает 🟢 агент; на 3-й неудаче откат `git checkout -- <files>` и эскалация в 🔴 `[HEAVY]`.
+- [ГИГИЕНА И ЭСТАФЕТА]: Запрет коммита `.env` и `data/`. Каждый коммит обновляет `SYMBOLS.md`, `REPO_MAP.md` и пишет семантический diff в `SESSION_ROLLING.md`.
+- [СИГНАЛ ЗАВЕРШЕНИЯ ОРБИТЫ]: После вывода от ORBITA 5.5 начинать ответ строго с маркера `ГОТОВОГОТОВО` и краткой сводки.
+- [БЮДЖЕТ ПРОМПТА]: 1 микро-задача за шаг, максимум 3 пункта, строгое разделение написания кода и деплоя.
 
 # SESSION_ROLLING.md — живой журнал (FIFO 10)
 
@@ -10,6 +13,41 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-27 03:00 | core
+- Время: 2026-12-27 03:00
+- Проект: core
+- Запрос: nightly_sweeper
+- Итог: Nightly Sweeper: tests=PASS, backup=nightly_20261227_030000
+- Файлы: handoff/SYMBOLS.md, handoff/REPO_MAP.md
+- Статус: ok
+### 2026-12-27 03:00 | core
+- Время: 2026-12-27 03:00
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
+- Файлы: -
+- Статус: pushed
+### 2026-12-27 03:00 | core
+- Время: 2026-12-27 03:00
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py
+- Файлы: -
+- Статус: pushed
+### 2026-12-27 03:00 | core
+- Время: 2026-12-27 03:00
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-27 02:45 | core+orbita_bridge
+- Время: 2026-12-27 02:45
+- Проект: core+orbita_bridge
+- Запрос: push: fix(orbita): add instant finish detection on final report and computedStyle check for Stop button
+- Итог: fix(orbita): add instant finish detection on final report and computedStyle check for Stop button (5edb12f) — 2 files changed, 14 insertions(+), 8 deletions(-)
+- Файлы: handoff/SESSION_ROLLING.md, ps_bridge/orbita.user.js
+- Статус: committed
 ### 2026-12-27 02:36 | core+monster_lab+orbita_bridge
 - Время: 2026-12-27 02:36
 - Проект: core+monster_lab+orbita_bridge
@@ -45,39 +83,4 @@
 - Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
 - Файлы: -
 - Статус: pushed
-### 2026-12-27 02:12 | core
-- Время: 2026-12-27 02:12
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py
-- Файлы: -
-- Статус: pushed
-### 2026-12-27 02:12 | core
-- Время: 2026-12-27 02:12
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-27 02:08 | core
-- Время: 2026-12-27 02:08
-- Проект: core
-- Запрос: push: TASK-41 to TASK-43: add OAuth callback, calendar briefing injection, complete 44/44 MASTER_TODO
-- Итог: TASK-41 to TASK-43: add OAuth callback, calendar briefing injection, complete 44/44 MASTER_TODO (1de4f13) — 2 files changed, 6 insertions(+), 6 deletions(-)
-- Файлы: BACKLOG.md, MASTER_TODO.md
-- Статус: committed
-### 2026-12-27 02:07 | core
-- Время: 2026-12-27 02:07
-- Проект: core
-- Запрос: push: TASK-40: implement encrypted ENCv1 calendar OAuth storage and unit tests
-- Итог: TASK-40: implement encrypted ENCv1 calendar OAuth storage and unit tests (33ef7a0) — 2 files changed, 7 insertions(+), 1 deletion(-)
-- Файлы: BACKLOG.md, MASTER_TODO.md
-- Статус: committed
-### 2026-12-27 01:59 | core
-- Время: 2026-12-27 01:59
-- Проект: core
-- Запрос: push: TASK-37 to TASK-39: verify Security Scanner & Video Pro Vision, complete 40/40 MASTER_TODO
-- Итог: TASK-37 to TASK-39: verify Security Scanner & Video Pro Vision, complete 40/40 MASTER_TODO (26a479d) — 3 files changed, 7 insertions(+), 7 deletions(-)
-- Файлы: BACKLOG.md, MASTER_TODO.md, handoff/SYMBOLS.md
-- Статус: committed
 <!-- session-log:end -->
