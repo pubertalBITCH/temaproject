@@ -1,11 +1,8 @@
-[ДИРЕКТИВА СЭР ВИЖН v2.0 -> АВТОНОМНЫЙ КОНВЕЙЕР]:
-- [СТРАТЕГИЯ ОРКЕСТРА]: Фича сохраняет 100% продуктовой ценности без обрезков. Оркестр распределяет задачи по каналам (ORBITA 5.5 / OpenCode / Cline / Monster :8045) и запускает 3–5 параллельных потоков строго по непересекающимся файлам (File-Lock).
-[ДИРЕКТИВА СВЕТОФОРА 80/20]: 80% 🟢 зелёные (<=3 файлов, параллельно, быстрые модели `monster/auto`, автопочинка до 2 попыток) и 20% 🔴 красные (ядро, БД, VPS, `[HEAVY]`, последовательно, полный `pytest`). Шапка: `Файлов: X/3 (список) | Канал: OpenCode/Cline/ORBITA | Lock: [файлы] | 💡 Запуск: в чистой вкладке (+)`.
-[РЕВИЗИЯ ИДЕЙ]: Перед правкой кода сверяйся с `handoff/SYMBOLS.md`, `BACKLOG.md` (по 4-5 тегам-синонимам) и `handoff/REPO_MAP.md`. Развивай от скелета, читай диапазонами строк.
-- [ПРАВИЛО 3-Х УДАРОВ]: 1-2 попытки фикс-теста делает 🟢 агент; на 3-й неудаче откат `git checkout -- <files>` и эскалация в 🔴 `[HEAVY]`.
-- [ГИГИЕНА И ЭСТАФЕТА]: Запрет коммита `.env` и `data/`. Каждый коммит обновляет `SYMBOLS.md`, `REPO_MAP.md` и пишет семантический diff в `SESSION_ROLLING.md`.
-- [СИГНАЛ ЗАВЕРШЕНИЯ ОРБИТЫ]: После вывода от ORBITA 5.5 начинать ответ строго с маркера `ГОТОВОГОТОВО` и краткой сводки.
-- [БЮДЖЕТ ПРОМПТА]: 1 микро-задача за шаг, максимум 3 пункта, строгое разделение написания кода и деплоя.
+[ДИРЕКТИВА ОРКЕСТР -> ПОДСИСТЕМА СВЕТОФОР 80/20]:
+- [СТРАТЕГИЯ ОРКЕСТРА]: Фича сохраняет полную продуктовую ценность без кастрации. Оркестр распределяет работу по каналам (ORBITA 4.0 / OpenCode / Cline) и запускает 3-5 параллельных потоков только по непересекающимся файлам.
+- [ТАКТИКА СВЕТОФОРА 80/20]: Внутри эпика Оркестр нарезает исполнение на чистые шаги: 80% 🟢 зелёные (<=3 файлов, параллельно, автопочинка тестов до 3 попыток) и 20% 🔴 красные (ядро/стыки/VPS, последовательно с полным прогоном тестов). В каждом промпте указывать: «Файлов: X/3 (список) | Канал: OpenCode/Cline/ORBITA | 💡 Запуск: в чистой вкладке (+)».
+- [РЕВИЗИЯ ИДЕЙ]: Перед новой идеей проверь реестр фич, BACKLOG.md (с синонимами) и SYMBOLS.md — если скелет есть, развивай от него. Новые записи в BACKLOG.md сохраняй с 4-5 тегами-синонимами.
+- [СИГНАЛ ЗАВЕРШЕНИЯ ОРБИТЫ]: После получения финального вывода от ORBITA 4.0 начинать ответ строго с маркера ГОТОВОГОТОВО и давать краткую сводку по результату.
 
 # SESSION_ROLLING.md — живой журнал (FIFO 10)
 
@@ -13,6 +10,55 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-27 16:10 | core
+- Время: 2026-12-27 16:10
+- Проект: core
+- Запрос: push: feat(ai-fuel-gauge): upgrade to v2.2 autonomous blackbox (XHR+fetch intercept, MAPE self-critique, cross-site telemetry)
+- Итог: feat(ai-fuel-gauge): upgrade to v2.2 autonomous blackbox (XHR+fetch intercept, MAPE self-critique, cross-site telemetry) (f677ccf) — символы: function defaultState, function syncBlackbox, function saveState, function...
+- Файлы: side_projects/ai_fuel_gauge/background.js, side_projects/ai_fuel_gauge/content.js, side_projects/ai_fuel_gauge/manifest.json
+- Статус: committed
+### 2026-12-27 16:04 | core
+- Время: 2026-12-27 16:04
+- Проект: core
+- Запрос: push: fix(ai-fuel-gauge): remove false-positive DOM text scanner and auto-clear block on HTTP 200
+- Итог: fix(ai-fuel-gauge): remove false-positive DOM text scanner and auto-clear block on HTTP 200 (1758893) — 1 file changed, 2 insertions(+), 2 deletions(-)
+- Файлы: side_projects/ai_fuel_gauge/content.js
+- Статус: committed
+### 2026-12-27 16:03 | core
+- Время: 2026-12-27 16:03
+- Проект: core
+- Запрос: push: feat(ai-fuel-gauge): upgrade to v2.1 with EMA calibration history (last 5 hits), per-tier memory and hover diagnostics
+- Итог: feat(ai-fuel-gauge): upgrade to v2.1 with EMA calibration history (last 5 hits), per-tier memory and hover diagnostics (d14a3b5) — символы: function defaultState, function getTierProfile, function computeEma, function...
+- Файлы: side_projects/ai_fuel_gauge/content.js, side_projects/ai_fuel_gauge/manifest.json
+- Статус: committed
+### 2026-12-27 15:56 | core
+- Время: 2026-12-27 15:56
+- Проект: core
+- Запрос: push: fix(ai-fuel-gauge): replace innerHTML with safe textContent in content.js
+- Итог: fix(ai-fuel-gauge): replace innerHTML with safe textContent in content.js (ea537f2) — 1 file changed, 2 insertions(+), 2 deletions(-)
+- Файлы: side_projects/ai_fuel_gauge/content.js
+- Статус: committed
+### 2026-12-27 15:50 | core
+- Время: 2026-12-27 15:50
+- Проект: core
+- Запрос: push: fix(ai-fuel-gauge): use no-cors mode in weekly audit probe to avoid console CORS warnings
+- Итог: fix(ai-fuel-gauge): use no-cors mode in weekly audit probe to avoid console CORS warnings (f7d2762) — 1 file changed, 1 insertion(+), 1 deletion(-)
+- Файлы: side_projects/ai_fuel_gauge/background.js
+- Статус: committed
+### 2026-12-27 15:47 | core
+- Время: 2026-12-27 15:47
+- Проект: core
+- Запрос: push: feat: upgrade AI Fuel Gauge to v2.0 (fetch intercept, HTTP 429 self-calibration, weekly audit) and ORBITA smart heal
+- Итог: feat: upgrade AI Fuel Gauge to v2.0 (fetch intercept, HTTP 429 self-calibration, weekly audit) and ORBITA smart heal (be1880e) — символы: function runWeeklySelfAudit, function loadState, function saveState, function e...
+- Файлы: side_projects/ai_fuel_gauge/background.js, side_projects/ai_fuel_gauge/content.js, side_projects/ai_fuel_gauge/manifest.json
+- Статус: committed
+### 2026-12-27 14:33 | core
+- Время: 2026-12-27 14:33
+- Проект: core
+- Запрос: push: TASK-48 to TASK-53: complete session backlog (OpenAI voice, qwen4-max gate, MV3 fuel gauge, VPS perimeter)
+- Итог: TASK-48 to TASK-53: complete session backlog (OpenAI voice, qwen4-max gate, MV3 fuel gauge, VPS perimeter) (53d28e1) — символы: function render | 6 files changed, 60 insertions(+), 13 deletions(-)
+- Файлы: MASTER_TODO.md, core/deploy.py, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md, side_projects/ai_fuel_gauge/content.js, side_projects/ai_fuel_gauge/manifest.json
+- Статус: committed
 ### 2026-12-27 03:19 | core
 - Время: 2026-12-27 03:19
 - Проект: core
@@ -34,53 +80,4 @@
 - Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
 - Файлы: -
 - Статус: pushed
-### 2026-12-27 03:00 | core
-- Время: 2026-12-27 03:00
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py
-- Файлы: -
-- Статус: pushed
-### 2026-12-27 03:00 | core
-- Время: 2026-12-27 03:00
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-27 02:45 | core+orbita_bridge
-- Время: 2026-12-27 02:45
-- Проект: core+orbita_bridge
-- Запрос: push: fix(orbita): add instant finish detection on final report and computedStyle check for Stop button
-- Итог: fix(orbita): add instant finish detection on final report and computedStyle check for Stop button (5edb12f) — 2 files changed, 14 insertions(+), 8 deletions(-)
-- Файлы: handoff/SESSION_ROLLING.md, ps_bridge/orbita.user.js
-- Статус: committed
-### 2026-12-27 02:36 | core+monster_lab+orbita_bridge
-- Время: 2026-12-27 02:36
-- Проект: core+monster_lab+orbita_bridge
-- Запрос: push: TASK-48 to TASK-50: fix ORBITA getBoundingClientRect Stop check, DOM selector and clipboard sync
-- Итог: TASK-48 to TASK-50: fix ORBITA getBoundingClientRect Stop check, DOM selector and clipboard sync (eb07511) — символы: def copy_orbita_userscript, def main | 10 files changed, 46 insertions(+), 26 deletions(-)
-- Файлы: 02_MONSTER_LAB/ai_router_stats.db, archive/root_cleanup/check_net_ports.py, archive/root_cleanup/check_ports.py, archive/root_cleanup/check_sys.py, archive/root_cleanup/do_git.py, archive/root_cleanup/test_exterm.py (+9)
-- Статус: committed
-### 2026-12-27 02:24 | orbita_bridge
-- Время: 2026-12-27 02:24
-- Проект: orbita_bridge
-- Запрос: push: fix(orbita): upgrade message submit trigger (PointerEvent+Enter) and raise watchdog threshold to 90s
-- Итог: fix(orbita): upgrade message submit trigger (PointerEvent+Enter) and raise watchdog threshold to 90s (296ae54) — 1 file changed, 17 insertions(+), 7 deletions(-)
-- Файлы: ps_bridge/orbita.user.js
-- Статус: committed
-### 2026-12-27 02:13 | core
-- Время: 2026-12-27 02:13
-- Проект: core
-- Запрос: push: fix(cockpit): support direct script import for release_doctor health score
-- Итог: fix(cockpit): support direct script import for release_doctor health score (88a17f6) — 2 files changed, 8 insertions(+), 5 deletions(-)
-- Файлы: core/cockpit.py, handoff/SYMBOLS.md
-- Статус: committed
-### 2026-12-27 02:12 | core
-- Время: 2026-12-27 02:12
-- Проект: core
-- Запрос: push: TASK-44 to TASK-47: add release_doctor (100/100 health), clean router DB, 91/91 tests green
-- Итог: TASK-44 to TASK-47: add release_doctor (100/100 health), clean router DB, 91/91 tests green (a3807f6) — символы: def check_port, def check_sqlite_integrity, def check_hot_cache_health, def run_diagnostics, def main (+...
-- Файлы: MASTER_TODO.md, core/cockpit.py, core/release_doctor.py, handoff/REPO_MAP.md, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md (+1)
-- Статус: committed
 <!-- session-log:end -->
