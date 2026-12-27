@@ -70,3 +70,11 @@
 - [x] **[TASK-45] 🟢 Единый диагност релиза (`core/release_doctor.py`)** — автоматическая проверка здоровья всех 3 портов (`8765`, `8045`, `8090`), целостности SQLite БД (`PRAGMA integrity_check`), лимита горячего кэша и чистоты `git status` + юнит-тест (`#core #doctor #health #integrity #green`)
 - [x] **[TASK-46] 🟢 Интеграция `release_doctor` в `core/cockpit.py` и `core/nightly_sweeper.py`** — вывод индекса здоровья империи прямо в CLI-пульт и в ночной автопатруль (`#core #cockpit #nightly #integration #green`)
 - [x] **[TASK-47] 🔴 Финальный прогон всех тестов ядра и продукта, синхронизация карт и пуш Витка 9** (`#core #release #push #heavy`)
+
+## Авто-подпитка из BACKLOG.md (СЭР ВИЖН v2.0)
+- [x] **[TASK-48] 🟢 Скриншоты/фото в «Предложить идею автору» с пересылкой владельцу (`#feedback` `#screenshots` `#media` `#support` `#ux`)**
+- [x] **[TASK-49] 🟢 Опциональное подключение голосовых OpenAI (Whisper + OpenAI TTS) (`#voice` `#openai` `#whisper` `#tts` `#audio`)**
+- [x] **[TASK-50] 🟢 Триггер `qwen/qwen4-max` в OpenRouter-каскаде строго для Pro при выручке 5 000–15 000 ₽ (`#openrouter` `#qwen` `#pro` `#models` `#billing`)**
+- [x] **[TASK-51] 🟢 Сводный реестр всех фич → мультфильм в закреп + финальная «внешка» (`#onboarding` `#video` `#features` `#branding` `#pinned`)**
+- [x] **[TASK-52] 🟢 Побочный продукт А: Chrome Extension «Датчик топлива / индикатор лимитов ИИ» для ChatGPT, Claude, Gemini, DeepSeek (`#extension` `#chrome` `#limits` `#saas` `#sideproject`)**
+- [x] **[TASK-53] 🟢 Шаг 1/3 🔴 Периметр VPS — UFW (закрытие портов кроме SSH), Fail2Ban, sysctl SYN-cookies (`#security` `#vps` `#ufw` `#fail2ban` `#hardening`)**

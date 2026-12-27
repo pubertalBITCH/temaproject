@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-27 03:19:31 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-27 14:33:52 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -59,8 +59,8 @@
 ### `core/deploy.py`
   - `def _load_env()` [L27-L48]
   - `def run_cmd(cmd, env, timeout)` [L51-L55]
-  - `def deploy(dry_run)` [L58-L170]
-  - `def main(argv)` [L173-L179]
+  - `def deploy(dry_run)` [L58-L171]
+  - `def main(argv)` [L174-L180]
 
 ### `core/github_radar.py`
   - `class RepoHit` [L17-L23]

@@ -13,6 +13,13 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2026-12-27 03:19 | core
+- Время: 2026-12-27 03:19
+- Проект: core
+- Запрос: push: Auto-backup: 2026-12-27 03:19
+- Итог: Auto-backup: 2026-12-27 03:19 (d8b3673) — 2 files changed, 87 insertions(+), 84 deletions(-)
+- Файлы: handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md
+- Статус: committed
 ### 2026-12-27 03:00 | core
 - Время: 2026-12-27 03:00
 - Проект: core
@@ -76,11 +83,4 @@
 - Итог: TASK-44 to TASK-47: add release_doctor (100/100 health), clean router DB, 91/91 tests green (a3807f6) — символы: def check_port, def check_sqlite_integrity, def check_hot_cache_health, def run_diagnostics, def main (+...
 - Файлы: MASTER_TODO.md, core/cockpit.py, core/release_doctor.py, handoff/REPO_MAP.md, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md (+1)
 - Статус: committed
-### 2026-12-27 02:12 | core
-- Время: 2026-12-27 02:12
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
-- Файлы: -
-- Статус: pushed
 <!-- session-log:end -->

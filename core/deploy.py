@@ -80,7 +80,7 @@ def deploy(dry_run: bool = False) -> bool:
     deploy_project = env.get("DEPLOY_PROJECT", "")
     src_root = None
     if deploy_project:
-        candidate = ROOT / "projects" / deploy_project / "src"
+        candidate = ROOT / "projects" / deploy_project
         if candidate.is_dir():
             src_root = candidate
     if src_root is None:
@@ -97,7 +97,8 @@ def deploy(dry_run: bool = False) -> bool:
 
     temp_tgz = Path(os.environ.get("TEMP", ".")) / "deploy_src.tgz"
     # Упаковываем src в tar
-    tar_cmd = ["tar", "-czf", str(temp_tgz), "--exclude=__pycache__", "-C", str(src_root.parent), "src"]
+    proj_dir = src_root if (src_root / "docker-compose.yml").exists() or (src_root / "Dockerfile").exists() else src_root.parent
+    tar_cmd = ["tar", "-czf", str(temp_tgz), "--exclude=__pycache__", "--exclude=.git", "--exclude=.venv", "-C", str(proj_dir), "."]
     res = run_cmd(tar_cmd, env)
     if res.returncode != 0:
         print(f"❌ Ошибка упаковки архива: {res.stderr}")
