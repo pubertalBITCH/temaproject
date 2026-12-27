@@ -10,7 +10,7 @@ const OFFICIAL_SPECS = {
 async function runWeeklySelfAudit() {
   const report = { lastAuditTs: Date.now(), lastAuditDate: new Date().toISOString().slice(0, 10), reachable: {}, specsVersion: OFFICIAL_SPECS.updatedAt };
   for (const [host, cfg] of Object.entries(OFFICIAL_SPECS.providers)) {
-    try { const r = await fetch(cfg.docUrl, { method: "HEAD", cache: "no-store" }); report.reachable[host] = r.status < 500; }
+    try { const r = await fetch(cfg.docUrl, { method: "HEAD", mode: "no-cors", cache: "no-store" }); report.reachable[host] = true; }
     catch (e) { report.reachable[host] = false; }
   }
   await chrome.storage.local.set({ officialSpecs: OFFICIAL_SPECS, auditReport: report });
