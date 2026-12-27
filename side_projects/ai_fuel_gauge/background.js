@@ -10,7 +10,7 @@ const OFFICIAL_SPECS = {
 async function runWeeklySelfAudit() {
   const report = { lastAuditTs: Date.now(), lastAuditDate: new Date().toISOString().slice(0, 10), reachable: {}, specsVersion: OFFICIAL_SPECS.updatedAt };
   for (const [host, cfg] of Object.entries(OFFICIAL_SPECS.providers)) {
-    try { const r = await fetch(cfg.docUrl, { method: "HEAD", mode: "no-cors", cache: "no-store" }); report.reachable[host] = true; }
+    try { await fetch(cfg.docUrl, { method: "HEAD", mode: "no-cors", cache: "no-store" }); report.reachable[host] = true; }
     catch (e) { report.reachable[host] = false; }
   }
   await chrome.storage.local.set({ officialSpecs: OFFICIAL_SPECS, auditReport: report });
@@ -19,6 +19,8 @@ async function runWeeklySelfAudit() {
 chrome.runtime.onInstalled.addListener(async () => { await runWeeklySelfAudit(); chrome.alarms.create("weekly_fuel_audit", { periodInMinutes: 10080 }); });
 chrome.alarms.onAlarm.addListener(async (a) => { if (a.name === "weekly_fuel_audit") await runWeeklySelfAudit(); });
 chrome.runtime.onMessage.addListener((msg, _s, sendResponse) => {
-  if (msg && msg.type === "RUN_AUDIT_NOW") { runWeeklySelfAudit().then(rep => sendResponse({ ok: true, report: rep })); return true; }
-  if (msg && msg.type === "GET_SPECS") { chrome.storage.local.get(["officialSpecs", "auditReport"], d => sendResponse({ specs: d.officialSpecs || OFFICIAL_SPECS, audit: d.auditReport || null })); return true; }
+  if (!msg || !msg.type) return;
+  if (msg.type === "RUN_AUDIT_NOW") { runWeeklySelfAudit().then(rep => sendResponse({ ok: true, report: rep })); return true; }
+  if (msg.type === "GET_SPECS") { chrome.storage.local.get(["officialSpecs", "auditReport", "telemetryState"], d => sendResponse({ specs: d.officialSpecs || OFFICIAL_SPECS, audit: d.auditReport || null, telemetry: d.telemetryState || {} })); return true; }
+  if (msg.type === "SYNC_TELEMETRY") { chrome.storage.local.get(["telemetryState"], d => { const all = d.telemetryState || {}; all[msg.host] = msg.payload; chrome.storage.local.set({ telemetryState: all }, () => sendResponse({ ok: true, all })); }); return true; }
 });
