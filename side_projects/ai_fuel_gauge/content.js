@@ -10,15 +10,46 @@
   const host = Object.keys(FALLBACK_SPECS).find(h => location.hostname.includes(h));
   if (!host) return;
   const API_RX = [/conversation/i, /completion/i, /StreamGenerate/i];
-  const stateKey = "ai_fuel_v2_" + host, posKey = "ai_fuel_pos_" + host, minKey = "ai_fuel_min_" + host;
+  const stateKey = "ai_fuel_v21_" + host, legacyKey = "ai_fuel_v2_" + host, posKey = "ai_fuel_pos_" + host, minKey = "ai_fuel_min_" + host;
   let cfg = FALLBACK_SPECS[host], auditDate = "2026-12-27", minimized = localStorage.getItem(minKey) === "1";
+  function defaultState() {
+    return { tier: cfg.defaultTier, usedUnits: 0, windowStartTs: Date.now(), blockedUntilTs: 0, realApiHits: 0, tierProfiles: {} };
+  }
   function loadState() {
-    try { const r = JSON.parse(localStorage.getItem(stateKey) || "null"); if (r && typeof r === "object") return r; } catch (e) {}
-    return { tier: cfg.defaultTier, usedUnits: 0, windowStartTs: Date.now(), learnedCap: null, blockedUntilTs: 0, realApiHits: 0 };
+    try {
+      const r = JSON.parse(localStorage.getItem(stateKey) || "null");
+      if (r && typeof r === "object") { if (!r.tierProfiles || typeof r.tierProfiles !== "object") r.tierProfiles = {}; return r; }
+      const old = JSON.parse(localStorage.getItem(legacyKey) || "null");
+      if (old && typeof old === "object") {
+        const m = defaultState(); m.tier = old.tier || cfg.defaultTier; m.usedUnits = old.usedUnits || 0; m.windowStartTs = old.windowStartTs || Date.now(); m.blockedUntilTs = old.blockedUntilTs || 0; m.realApiHits = old.realApiHits || 0;
+        if (old.learnedCap) m.tierProfiles[m.tier] = { history: [Number(old.learnedCap)], emaCap: Number(old.learnedCap), updatedAt: new Date().toISOString().slice(0, 10) };
+        return m;
+      }
+    } catch (e) {}
+    return defaultState();
   }
   let st = loadState();
   function saveState() { localStorage.setItem(stateKey, JSON.stringify(st)); }
-  function effectiveCap() { const b = (cfg.tiers && cfg.tiers[st.tier]) || cfg.tiers[cfg.defaultTier] || 80; return st.learnedCap ? Math.round((b + st.learnedCap) / 2) : b; }
+  function getTierProfile(t) {
+    if (!st.tierProfiles) st.tierProfiles = {};
+    const p = st.tierProfiles[t];
+    return (p && typeof p === "object" && Array.isArray(p.history)) ? p : { history: [], emaCap: null, updatedAt: null };
+  }
+  function computeEma(hist) {
+    if (!hist || !hist.length) return null;
+    let ema = Number(hist[0]);
+    for (let i = 1; i < hist.length; i++) ema = 0.45 * Number(hist[i]) + 0.55 * ema;
+    return Math.round(ema);
+  }
+  function effectiveCap() {
+    const base = (cfg.tiers && cfg.tiers[st.tier]) || cfg.tiers[cfg.defaultTier] || 80;
+    const prof = getTierProfile(st.tier);
+    if (prof.emaCap && prof.history.length > 0) {
+      const w = Math.min(0.85, 0.5 + prof.history.length * 0.07);
+      return Math.round(base * (1 - w) + prof.emaCap * w);
+    }
+    return base;
+  }
   function checkWindowReset() {
     const winMs = (cfg.windowHours || 5) * 3600000;
     if (st.blockedUntilTs && Date.now() >= st.blockedUntilTs) { st.blockedUntilTs = 0; st.usedUnits = 0; st.windowStartTs = Date.now(); saveState(); }
@@ -32,8 +63,19 @@
   }
   function recordUsage(cost, resetTs, hard) {
     checkWindowReset(); st.realApiHits = (st.realApiHits || 0) + 1;
-    if (hard) { if (st.usedUnits >= 5) st.learnedCap = Math.round(st.usedUnits); st.usedUnits = effectiveCap(); st.blockedUntilTs = resetTs || (Date.now() + (cfg.windowHours || 5) * 3600000); }
-    else { if (st.usedUnits === 0) st.windowStartTs = Date.now(); st.usedUnits = Number((st.usedUnits + cost).toFixed(2)); }
+    if (hard) {
+      if (st.usedUnits >= 3) {
+        const prof = getTierProfile(st.tier);
+        const hist = prof.history.slice(-4);
+        hist.push(Math.round(st.usedUnits));
+        st.tierProfiles[st.tier] = { history: hist, emaCap: computeEma(hist), updatedAt: new Date().toISOString().slice(0, 10) };
+      }
+      st.usedUnits = effectiveCap();
+      st.blockedUntilTs = resetTs || (Date.now() + (cfg.windowHours || 5) * 3600000);
+    } else {
+      if (st.usedUnits === 0) st.windowStartTs = Date.now();
+      st.usedUnits = Number((st.usedUnits + cost).toFixed(2));
+    }
     saveState(); render();
   }
   const origFetch = window.fetch;
@@ -62,13 +104,30 @@
     const mins = Math.ceil(Math.max(0, t - Date.now()) / 60000);
     return mins >= 60 ? (Math.floor(mins / 60) + "ч " + (mins % 60) + "м") : (mins + "м");
   }
+  function buildHoverTooltip() {
+    const lines = [cfg.label + " (" + host + ") — Тариф: " + st.tier.toUpperCase()];
+    Object.keys(cfg.tiers).forEach(t => {
+      const base = cfg.tiers[t], prof = getTierProfile(t);
+      if (prof.emaCap && prof.history.length > 0) lines.push("• " + t.toUpperCase() + ": база " + base + " → выучено EMA " + prof.emaCap + " (замеров: " + prof.history.length + ", [" + prof.history.join(", ") + "])");
+      else lines.push("• " + t.toUpperCase() + ": база " + base + " (ожидает 1-й лимит)");
+    });
+    lines.push("API-перехватов в окне: " + (st.realApiHits || 0));
+    return lines.join("\\n");
+  }
   function render() {
     if (!pill || !labelSpan) return;
     checkWindowReset(); const cap = effectiveCap(), left = Math.max(0, cap - st.usedUnits);
     const pct = st.blockedUntilTs > Date.now() ? 0 : Math.round((left / cap) * 100);
     const col = pct > 40 ? "#81c995" : (pct > 15 ? "#fdd663" : "#f28b82");
-    if (minimized) { labelSpan.textContent = minimized ? ("⛽ " + pct + "%") : ("⛽ " + pct + "% (" + Math.round(left) + "/" + cap + (st.learnedCap ? "🎯" : "") + ") · ⏱" + fmtTime()); labelSpan.style.color = col; tierSel.style.display = "none"; resetBtn.style.display = "none"; auditBtn.style.display = "none"; toggleBtn.textContent = "+"; }
-    else { labelSpan.textContent = minimized ? ("⛽ " + pct + "%") : ("⛽ " + pct + "% (" + Math.round(left) + "/" + cap + (st.learnedCap ? "🎯" : "") + ") · ⏱" + fmtTime()); labelSpan.style.color = col; tierSel.style.display = "inline-block"; resetBtn.style.display = "inline-block"; auditBtn.style.display = "inline-block"; toggleBtn.textContent = "—"; }
+    const prof = getTierProfile(st.tier);
+    const badge = prof.history.length > 0 ? ("🎯" + prof.history.length) : "";
+    labelSpan.textContent = minimized ? ("⛽ " + pct + "%") : ("⛽ " + pct + "% (" + Math.round(left) + "/" + cap + badge + ") · ⏱" + fmtTime());
+    labelSpan.style.color = col;
+    labelSpan.title = buildHoverTooltip();
+    tierSel.style.display = minimized ? "none" : "inline-block";
+    resetBtn.style.display = minimized ? "none" : "inline-block";
+    auditBtn.style.display = minimized ? "none" : "inline-block";
+    toggleBtn.textContent = minimized ? "+" : "—";
   }
   function mountUI() {
     if (document.getElementById("ai-fuel-gauge-pill") || !document.body) return;
@@ -78,10 +137,10 @@
     labelSpan = document.createElement("span");
     tierSel = document.createElement("select"); tierSel.style.cssText = "background:#282a2d;color:#8ab4f8;border:1px solid #5f6368;border-radius:6px;padding:1px 4px;font-size:10px;cursor:pointer;";
     Object.keys(cfg.tiers).forEach(t => { const o = document.createElement("option"); o.value = t; o.textContent = t.toUpperCase(); if (t === st.tier) o.selected = true; tierSel.appendChild(o); });
-    tierSel.onchange = (e) => { e.stopPropagation(); st.tier = tierSel.value; st.learnedCap = null; saveState(); render(); };
+    tierSel.onchange = (e) => { e.stopPropagation(); st.tier = tierSel.value; saveState(); render(); };
     auditBtn = document.createElement("button"); auditBtn.textContent = "✓"; auditBtn.title = "Самопроверка спеков провайдеров"; auditBtn.style.cssText = "background:transparent;color:#81c995;border:none;padding:0 2px;font-size:11px;cursor:pointer;";
-    auditBtn.onclick = (e) => { e.stopPropagation(); if (chrome && chrome.runtime) chrome.runtime.sendMessage({ type: "RUN_AUDIT_NOW" }, r => { if (r && r.report) { auditDate = r.report.lastAuditDate; auditBtn.textContent = "✓" + auditDate.slice(5); } }); };
-    resetBtn = document.createElement("button"); resetBtn.textContent = "↺"; resetBtn.title = "Сбросить окно"; resetBtn.style.cssText = "background:transparent;color:#9aa0a6;border:none;padding:0 2px;font-size:12px;cursor:pointer;";
+    auditBtn.onclick = (e) => { e.stopPropagation(); if (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.sendMessage) chrome.runtime.sendMessage({ type: "RUN_AUDIT_NOW" }, r => { if (r && r.report) { auditDate = r.report.lastAuditDate; auditBtn.textContent = "✓" + auditDate.slice(5); } }); };
+    resetBtn = document.createElement("button"); resetBtn.textContent = "↺"; resetBtn.title = "Сбросить расход текущего окна (калибровка сохраняется)"; resetBtn.style.cssText = "background:transparent;color:#9aa0a6;border:none;padding:0 2px;font-size:12px;cursor:pointer;";
     resetBtn.onclick = (e) => { e.stopPropagation(); st.usedUnits = 0; st.blockedUntilTs = 0; st.windowStartTs = Date.now(); saveState(); render(); };
     toggleBtn = document.createElement("button"); toggleBtn.style.cssText = "background:transparent;color:#9aa0a6;border:none;padding:0 2px;font-size:12px;cursor:pointer;";
     toggleBtn.onclick = (e) => { e.stopPropagation(); minimized = !minimized; localStorage.setItem(minKey, minimized ? "1" : "0"); render(); };

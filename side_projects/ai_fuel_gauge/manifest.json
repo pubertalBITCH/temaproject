@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "AI Fuel Gauge 2.0 — Умный датчик лимитов ИИ",
-  "version": "2.0.0",
+  "name": "AI Fuel Gauge 2.1 — Умный датчик лимитов ИИ",
+  "version": "2.1.0",
   "description": "Калибруемый датчик лимитов для chatgpt.com, claude.ai, google.com и deepseek.com с перехватом API и еженедельной самопроверкой.",
   "permissions": [
     "storage",
