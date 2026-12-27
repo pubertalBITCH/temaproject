@@ -67,8 +67,8 @@
     checkWindowReset(); const cap = effectiveCap(), left = Math.max(0, cap - st.usedUnits);
     const pct = st.blockedUntilTs > Date.now() ? 0 : Math.round((left / cap) * 100);
     const col = pct > 40 ? "#81c995" : (pct > 15 ? "#fdd663" : "#f28b82");
-    if (minimized) { labelSpan.innerHTML = "⛽ <span style=\\"color:" + col + "\\">" + pct + "%</span>"; tierSel.style.display = "none"; resetBtn.style.display = "none"; auditBtn.style.display = "none"; toggleBtn.textContent = "+"; }
-    else { labelSpan.innerHTML = "⛽ <span style=\\"color:" + col + "\\">" + pct + "%</span> (" + Math.round(left) + "/" + cap + (st.learnedCap ? "🎯" : "") + ") · ⏱" + fmtTime(); tierSel.style.display = "inline-block"; resetBtn.style.display = "inline-block"; auditBtn.style.display = "inline-block"; toggleBtn.textContent = "—"; }
+    if (minimized) { labelSpan.textContent = minimized ? ("⛽ " + pct + "%") : ("⛽ " + pct + "% (" + Math.round(left) + "/" + cap + (st.learnedCap ? "🎯" : "") + ") · ⏱" + fmtTime()); labelSpan.style.color = col; tierSel.style.display = "none"; resetBtn.style.display = "none"; auditBtn.style.display = "none"; toggleBtn.textContent = "+"; }
+    else { labelSpan.textContent = minimized ? ("⛽ " + pct + "%") : ("⛽ " + pct + "% (" + Math.round(left) + "/" + cap + (st.learnedCap ? "🎯" : "") + ") · ⏱" + fmtTime()); labelSpan.style.color = col; tierSel.style.display = "inline-block"; resetBtn.style.display = "inline-block"; auditBtn.style.display = "inline-block"; toggleBtn.textContent = "—"; }
   }
   function mountUI() {
     if (document.getElementById("ai-fuel-gauge-pill") || !document.body) return;
