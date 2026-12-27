@@ -87,7 +87,7 @@
       const isGen = m === "POST" && API_RX.some(rx => rx.test(u));
       if (isGen) recordUsage(estimateCost(a1.body ? String(a1.body) : ""), 0, false);
       return origFetch.apply(this, arguments).then(function (resp) {
-        if (isGen && resp && resp.status === 429) { const s = Number(resp.headers.get("retry-after") || "0"); recordUsage(0, s > 0 ? Date.now() + s * 1000 : 0, true); }
+        if (isGen && resp && resp.ok && st.blockedUntilTs) { st.blockedUntilTs = 0; st.usedUnits = Math.min(st.usedUnits, effectiveCap() - 1); saveState(); render(); } if (isGen && resp && resp.status === 429) { const s = Number(resp.headers.get("retry-after") || "0"); recordUsage(0, s > 0 ? Date.now() + s * 1000 : 0, true); }
         return resp;
       });
     };
@@ -154,5 +154,5 @@
     chrome.runtime.sendMessage({ type: "GET_SPECS" }, r => { if (r && r.specs && r.specs.providers && r.specs.providers[host]) cfg = r.specs.providers[host]; render(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountUI); else mountUI();
-  setInterval(() => { mountUI(); scanDomForQuotaBanner(); render(); }, 15000);
+  setInterval(() => { mountUI(); render(); }, 15000);
 })();
