@@ -37,3 +37,6 @@ ps_bridge/audit.log
 
 stalzone_rust/
 EasyAntiCheat/
+
+# Machine-local node role (primary_pc / laptop_client) - never commit or sync
+node_role.json
