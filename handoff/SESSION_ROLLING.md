@@ -10,6 +10,41 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2027-01-01 01:47 | core
+- Время: 2027-01-01 01:47
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
+- Файлы: -
+- Статус: pushed
+### 2027-01-01 01:47 | core
+- Время: 2027-01-01 01:47
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-) — core/push.py
+- Файлы: -
+- Статус: pushed
+### 2027-01-01 01:47 | core
+- Время: 2027-01-01 01:47
+- Проект: core
+- Запрос: push: msg
+- Итог: msg (-)
+- Файлы: -
+- Статус: pushed (no new commit)
+### 2026-12-31 18:46 | core+monster_lab
+- Время: 2026-12-31 18:46
+- Проект: core+monster_lab
+- Запрос: push: chore(eoy-2026): finalize host networking for cloud backups and sync root backlog
+- Итог: chore(eoy-2026): finalize host networking for cloud backups and sync root backlog (9df7ca0) — 2 files changed, 14 insertions(+), 14 deletions(-)
+- Файлы: 02_MONSTER_LAB/ai_router_stats.db, handoff/SESSION_ROLLING.md
+- Статус: pushed
+### 2026-12-31 18:46 | core+monster_lab
+- Время: 2026-12-31 18:46
+- Проект: core+monster_lab
+- Запрос: push: chore(eoy-2026): finalize host networking for cloud backups and sync root backlog
+- Итог: chore(eoy-2026): finalize host networking for cloud backups and sync root backlog (9df7ca0) — 2 files changed, 14 insertions(+), 14 deletions(-)
+- Файлы: 02_MONSTER_LAB/ai_router_stats.db, handoff/SESSION_ROLLING.md
+- Статус: committed
 ### 2026-12-31 18:07 | core+inquisitor+monster_lab+orbita_br...
 - Время: 2026-12-31 18:07
 - Проект: core+inquisitor+monster_lab+orbita_br...
@@ -40,41 +75,6 @@
 - Статус: pushed
 ### 2026-12-31 18:06 | core
 - Время: 2026-12-31 18:06
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
-### 2026-12-31 03:30 | KOSMODROM
-- Время: 2026-12-31 03:30
-- Проект: KOSMODROM
-- Запрос: Ревизия идеи «Неубиваемый ЦУП (ps_bridge v2)» и фиксация 2026 года
-- Итог: Проведена ревизия скелета ps_bridge/, добавлен Этап 18 в BACKLOG.md, обновлен SESSION_ROLLING.md и выполнен push через core/push.py.
-- Файлы: BACKLOG.md, handoff/SESSION_ROLLING.md
-- Статус: pushed
-### 2026-12-31 03:00 | core
-- Время: 2026-12-31 03:00
-- Проект: core
-- Запрос: nightly_sweeper
-- Итог: Nightly Sweeper: tests=FAIL, backup=nightly_20261231_030001
-- Файлы: handoff/SYMBOLS.md, handoff/REPO_MAP.md
-- Статус: warn
-### 2026-12-31 03:00 | core
-- Время: 2026-12-31 03:00
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
-- Файлы: -
-- Статус: pushed
-### 2026-12-31 03:00 | core
-- Время: 2026-12-31 03:00
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py
-- Файлы: -
-- Статус: pushed
-### 2026-12-31 03:00 | core
-- Время: 2026-12-31 03:00
 - Проект: core
 - Запрос: push: msg
 - Итог: msg (-)
