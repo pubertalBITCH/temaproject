@@ -10,6 +10,20 @@
 > Перед копированием в внешний чат прогоняй через санитайзер (`python core/session_log.py sanitize --in handoff/SESSION_ROLLING.md --out <tmp>`), хоткей `Ctrl+Alt+J` делает это сам.
 
 <!-- session-log:start -->
+### 2027-01-01 01:48 | core+monster_lab
+- Время: 2027-01-01 01:48
+- Проект: core+monster_lab
+- Запрос: push: Quick update
+- Итог: core+monster_lab: 02_MONSTER_LAB/ai_router_stats.db (0e666ec) — 4 files changed, 103 insertions(+), 411 deletions(-)
+- Файлы: 02_MONSTER_LAB/ai_router_stats.db, handoff/PROJECT_CONTEXT.md, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md
+- Статус: pushed
+### 2027-01-01 01:48 | core+monster_lab
+- Время: 2027-01-01 01:48
+- Проект: core+monster_lab
+- Запрос: push: Quick update
+- Итог: core+monster_lab: 02_MONSTER_LAB/ai_router_stats.db (0e666ec) — 4 files changed, 103 insertions(+), 411 deletions(-)
+- Файлы: 02_MONSTER_LAB/ai_router_stats.db, handoff/PROJECT_CONTEXT.md, handoff/SESSION_ROLLING.md, handoff/SYMBOLS.md
+- Статус: committed
 ### 2027-01-01 01:47 | core
 - Время: 2027-01-01 01:47
 - Проект: core
@@ -66,18 +80,4 @@
 - Итог: msg (-) — core/push.py handoff/PROJECT_CONTEXT.md
 - Файлы: -
 - Статус: pushed
-### 2026-12-31 18:06 | core
-- Время: 2026-12-31 18:06
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-) — core/push.py
-- Файлы: -
-- Статус: pushed
-### 2026-12-31 18:06 | core
-- Время: 2026-12-31 18:06
-- Проект: core
-- Запрос: push: msg
-- Итог: msg (-)
-- Файлы: -
-- Статус: pushed (no new commit)
 <!-- session-log:end -->
