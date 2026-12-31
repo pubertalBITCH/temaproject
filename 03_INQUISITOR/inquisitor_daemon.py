@@ -354,7 +354,7 @@ class OrdoRemoteBot(BaseOrdo):
             return SentinelVerdict('SentinelVpsGuard', purified=True, meta={'vps': host, 'container': container, 'state': 'running', 'disk': disk, 'ram_mb': ram})
         if limiter.authorize_purge('private-bot_VPS'):
             _srun(ssh_base + [target, f'docker restart {container}'], capture_output=True, text=True, timeout=15)
-            msg = f'[LORD INQUISITOR] VPS {host}: контейнер {container} перезапущен (бястояние: {{state or proc.stderr[:40]}})'
+            msg = f'[LORD INQUISITOR] VPS {host}: РєРѕРЅС‚РµР№РЅРµСЂ {container} РїРµСЂРµР·Р°РїСѓС‰РµРЅ (СЃРѕСЃС‚РѕСЏРЅРёРµ: {state or proc.stderr[:40]})'
             self._notify_owner(msg)
             return SentinelVerdict('SentinelVpsGuard', purified=True, heresy=f'VPS {host} {container} state={state}', sanctified=f'Restarted {container} on {host}', meta={'vps': host, 'container': container, 'state': 'restarted'})
         return SentinelVerdict('SentinelVpsGuard', purified=False, heresy=f'VPS {host} {container} down')
@@ -425,15 +425,114 @@ class LordInquisitor:
             else:
                 with backlog.open('a', encoding='utf-8') as bf:
                     bf.write(''.join(new_cards))
+    def get_battery_info(self) -> dict[str, Any]:
+        info = {"percent": 100, "power_plugged": True, "status": "От сети", "time_on_battery": None, "last_unplugged": None}
+        try:
+            import psutil
+            bat = psutil.sensors_battery()
+            if bat:
+                info["percent"] = int(bat.percent)
+                info["power_plugged"] = bool(bat.power_plugged)
+                info["status"] = "От сети" if bat.power_plugged else "От батарея" if False else "От батареи"
+        except Exception:
+            pass
+
+        # Also check WMI if needed or fallback
+        try:
+            cmd = "Get-CimInstance Win32_Battery | Select-Object EstimatedChargeRemaining, BatteryStatus | ConvertTo-Json -Compress"
+            res = _srun(["powershell", "-NoProfile", "-Command", cmd], capture_output=True, text=True, timeout=3)
+            if res.returncode == 0 and res.stdout.strip():
+                data = json.loads(res.stdout.strip())
+                if isinstance(data, list) and data:
+                    data = data[0]
+                if isinstance(data, dict):
+                    if "EstimatedChargeRemaining" in data and data["EstimatedChargeRemaining"] is not None:
+                        info["percent"] = int(data["EstimatedChargeRemaining"])
+        except Exception:
+            pass
+
+        try:
+            cmd_pow = "Get-CimInstance -Namespace root\\WMI -ClassName BatteryStatus | Select-Object PowerOnline, Charging, Discharging | ConvertTo-Json -Compress"
+            res_pow = _srun(["powershell", "-NoProfile", "-Command", cmd_pow], capture_output=True, text=True, timeout=3)
+            if res_pow.returncode == 0 and res_pow.stdout.strip():
+                pdata = json.loads(res_pow.stdout.strip())
+                if isinstance(pdata, list) and pdata:
+                    pdata = pdata[0]
+                if isinstance(pdata, dict):
+                    if "PowerOnline" in pdata:
+                        online = bool(pdata["PowerOnline"])
+                        info["power_plugged"] = online
+                        info["status"] = "От сети" if online else "От батареи"
+        except Exception:
+            pass
+
+        # Check Kernel-Power Event ID 105 or state tracking
+        state_path = STATE_JSON
+        st_data = {}
+        if state_path.exists():
+            try:
+                st_data = json.loads(state_path.read_text("utf-8"))
+            except Exception:
+                pass
+
+        last_unplugged = st_data.get("last_unplugged")
+        current_plugged = info["power_plugged"]
+
+        # Track state transition
+        if not hasattr(self, "_last_power_plugged"):
+            self._last_power_plugged = current_plugged
+
+        now_ts = time.time()
+        if self._last_power_plugged and not current_plugged:
+            # Switched to battery!
+            last_unplugged = now_ts
+        elif not self._last_power_plugged and current_plugged:
+            # Switched to AC
+            last_unplugged = None
+
+        self._last_power_plugged = current_plugged
+
+        # If last_unplugged is None and we are on battery, try to query Windows Event Log ID 105 or fallback to now
+        if not current_plugged and not last_unplugged:
+            try:
+                # Query Event ID 105 where AcOnline = false
+                cmd_ev = "(Get-WinEvent -ProviderName 'Microsoft-Windows-Kernel-Power' -MaxEvents 30 -ErrorAction SilentlyContinue | Where-Object { $_.Id -eq 105 }) | Select-Object TimeCreated, Message | ConvertTo-Json -Compress"
+                res_ev = _srun(["powershell", "-NoProfile", "-Command", cmd_ev], capture_output=True, text=True, timeout=4)
+                if res_ev.returncode == 0 and res_ev.stdout.strip():
+                    evs = json.loads(res_ev.stdout.strip())
+                    if isinstance(evs, dict):
+                        evs = [evs]
+                    for ev in evs:
+                        msg = (ev.get("Message") or "").lower()
+                        if "aconline" in msg and ("false" in msg or "нет" in msg or "0" in msg):
+                            tc = ev.get("TimeCreated")
+                            # parse timecreated or use now if parsing fails
+                            # e.g. /Date(1700000000000)/ or string
+                            break
+            except Exception:
+                pass
+            if not last_unplugged:
+                last_unplugged = now_ts
+
+        info["last_unplugged"] = last_unplugged
+        if last_unplugged and not current_plugged:
+            info["seconds_on_battery"] = int(now_ts - last_unplugged)
+        else:
+            info["seconds_on_battery"] = 0
+
+        return info
+
     def convene_conclave(self) -> dict[str, Any]:
         reports = [ordo.crusade(self.limiter) for ordo in self.ordos]
         self._inscribe_chronicle(reports)
         all_ok = all(r.sanctified_ok for r in reports)
+        battery_info = self.get_battery_info()
         summary = {
             'ts': datetime.now().isoformat(timespec='seconds'),
             'imperial_verdict': 'ALL_GREEN' if all_ok else 'DEGRADED',
             'overall_healthy': all_ok,
             'e2e_trials': self.e2e_summary,
+            'battery': battery_info,
             'ordos': {
                 r.ordo: {
                     'domain': r.domain,
@@ -444,6 +543,8 @@ class LordInquisitor:
         }
         self.last_cycle = summary
         INQ_DIR.mkdir(parents=True, exist_ok=True)
+        if battery_info.get("last_unplugged"):
+            summary["last_unplugged"] = battery_info["last_unplugged"]
         STATE_JSON.write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding='utf-8')
         return summary
     def run_e2e_trials(self) -> dict[str, Any]:
@@ -481,7 +582,9 @@ class _InqHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         p = self.path.split("?", 1)[0]
         if p == "/health":
-            self._send_json({"status": "ok", "port": INQUISITOR_PORT, "conclave": LORD_INQUISITOR.last_cycle})
+            self._send_json({"status": "ok", "port": INQUISITOR_PORT, "conclave": LORD_INQUISITOR.last_cycle, "battery": LORD_INQUISITOR.get_battery_info()})
+        elif p == "/battery":
+            self._send_json(LORD_INQUISITOR.get_battery_info())
         elif p == "/audit":
             self._send_json(LORD_INQUISITOR.convene_conclave())
         elif p == "/e2e":
@@ -506,6 +609,18 @@ class _InqHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(b)))
             self.end_headers()
             self.wfile.write(b)
+        elif p == "/api/context":
+            ctx_p = ROOT / 'handoff' / 'PROJECT_CONTEXT.md'
+            sym_p = ROOT / 'handoff' / 'SYMBOLS.md'
+            rolling_p = ROOT / 'handoff' / 'SESSION_ROLLING.md'
+            project_context = ctx_p.read_text('utf-8', errors='ignore') if ctx_p.exists() else 'No PROJECT_CONTEXT.md'
+            symbols = sym_p.read_text('utf-8', errors='ignore') if sym_p.exists() else 'No SYMBOLS.md'
+            session_rolling = rolling_p.read_text('utf-8', errors='ignore') if rolling_p.exists() else 'No SESSION_ROLLING.md'
+            self._send_json({
+                "project_context": project_context,
+                "symbols": symbols,
+                "session_rolling": session_rolling
+            })
         else:
             dash = INQ_DIR / "dashboard.html"
             html = dash.read_text(encoding="utf-8") if dash.exists() else "<h1>LORD INQUISITOR</h1>"

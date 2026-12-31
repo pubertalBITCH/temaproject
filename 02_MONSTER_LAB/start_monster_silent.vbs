@@ -28,7 +28,7 @@ Function FindPython(exeName)
     Set fso = CreateObject("Scripting.FileSystemObject")
     Set shell = CreateObject("WScript.Shell")
     candidates = Array( _
-        "C:\Users\user\AppData\Local\Programs\Python\Python315\" & exeName, _
+        "C:\Users\Tema12\AppData\Local\Programs\Python\Python315\" & exeName, _
         shell.ExpandEnvironmentStrings("%LOCALAPPDATA%\Programs\Python\Python315\" & exeName), _
         shell.ExpandEnvironmentStrings("%LOCALAPPDATA%\Programs\Python\Python314\" & exeName), _
         shell.ExpandEnvironmentStrings("%LOCALAPPDATA%\Programs\Python\Python313\" & exeName), _

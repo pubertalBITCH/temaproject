@@ -5,8 +5,6 @@
 '   laptop client (allow_background_daemons = false):
 '       heavy background daemons are NOT started; only the local ORBITA browser bridge
 '       is kept alive via its guarded launcher (start_orbita_silent.vbs).
-Option Explicit
-
 Function AllowBackgroundDaemons()
     Dim fso, ts, txt, re
     AllowBackgroundDaemons = True
@@ -27,6 +25,7 @@ Function AllowBackgroundDaemons()
     If re.Test(txt) Then AllowBackgroundDaemons = False
 End Function
 
+Dim WshShell
 Set WshShell = CreateObject("WScript.Shell")
 Set objWMIService = GetObject("winmgmts:")
 Set fso = CreateObject("Scripting.FileSystemObject")

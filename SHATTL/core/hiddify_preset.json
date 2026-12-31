@@ -1,0 +1,214 @@
+{
+    "region":  "ru",
+    "balancer-strategy":  "sticky-sessions",
+    "default-proxy":  "balance",
+    "use-system-tls-engine":  true,
+    "execute-config-as-is":  false,
+    "log-level":  "warn",
+    "log-level-until":  null,
+    "log-level-after":  null,
+    "resolve-destination":  true,
+    "ipv6-mode":  "ipv4_only",
+    "remote-dns-address":  "tcp://8.8.8.8",
+    "remote-dns-domain-strategy":  "",
+    "direct-dns-address":  "1.1.1.1",
+    "direct-dns-domain-strategy":  "",
+    "mixed-port":  12334,
+    "tproxy-port":  12335,
+    "direct-port":  12337,
+    "redirect-port":  12336,
+    "enable-mixed-port":  true,
+    "enable-tproxy-port":  false,
+    "enable-direct-port":  false,
+    "enable-redirect-port":  false,
+    "tun-implementation":  "sing15",
+    "mtu":  9000,
+    "strict-route":  true,
+    "connection-test-url":  "http://captive.apple.com/hotspot-detect.html",
+    "ipinfo-url":  null,
+    "keep-top":  -1,
+    "keep-top-quick":  false,
+    "keep-top-countries":  [
+
+                           ],
+    "keep-top-pinned":  [
+
+                        ],
+    "keep-tags":  [
+
+                  ],
+    "url-test-interval":  600,
+    "enable-clash-api":  true,
+    "clash-api-port":  16756,
+    "enable-tun":  true,
+    "router-mode":  false,
+    "set-system-proxy":  false,
+    "allow-connection-from-lan":  false,
+    "lan-sharing-password":  "dL3a-MuW4",
+    "lan-sharing-port":  12338,
+    "local-proxy-auth":  false,
+    "local-proxy-in-vpn":  false,
+    "enable-fake-dns":  false,
+    "independent-dns-cache":  true,
+    "route-rule":  {
+                       "rules":  [
+                                     {
+                                         "list_order":  0,
+                                         "enabled":  true,
+                                         "name":  "Правило 3948",
+                                         "outbound":  "direct",
+                                         "process_name":  [
+                                                              "steam.exe",
+                                                              "steamwebhelper.exe",
+                                                              "GamingServices.exe",
+                                                              "GamingServicesNet.exe",
+                                                              "svchost.exe",
+                                                              "EpicGamesLauncher.exe",
+                                                              "EpicWebHelper.exe",
+                                                              "Battle.net.exe",
+                                                              "Agent.exe",
+                                                              "EADesktop.exe",
+                                                              "EABackgroundService.exe",
+                                                              "upc.exe",
+                                                              "UbisoftGameLauncher.exe",
+                                                              "Launcher.exe",
+                                                              "SocialClubHelper.exe",
+                                                              "GalaxyClient.exe",
+                                                              "GameCenter.exe",
+                                                              "lgc.exe",
+                                                              "wgc.exe",
+                                                              "qbittorrent.exe",
+                                                              "utorrent.exe",
+                                                              "Transmission-Qt.exe",
+                                                              "steamcontent.com",
+                                                              "https://windowsupdate.com",
+                                                              "https://microsoft.com",
+                                                              "https://xboxlive.com"
+                                                          ],
+                                         "network":  "all"
+                                     },
+                                     {
+                                         "list_order":  1,
+                                         "enabled":  true,
+                                         "name":  "builtin:bypassLan",
+                                         "outbound":  "direct",
+                                         "ip_cidr":  [
+                                                         "10.0.0.0/8",
+                                                         "172.16.0.0/12",
+                                                         "192.168.0.0/16",
+                                                         "127.0.0.0/8",
+                                                         "169.254.0.0/16",
+                                                         "224.0.0.0/4",
+                                                         "0.0.0.0/32",
+                                                         "fc00::/7",
+                                                         "fe80::/10",
+                                                         "::1/128",
+                                                         "ff00::/8",
+                                                         "::/128"
+                                                     ]
+                                     },
+                                     {
+                                         "list_order":  2,
+                                         "enabled":  true,
+                                         "name":  "builtin:bypassRegion",
+                                         "outbound":  "direct",
+                                         "rule_set":  [
+                                                          "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/country/geosite-{region}.srs",
+                                                          "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/country/geoip-{region}.srs"
+                                                      ]
+                                     },
+                                     {
+                                         "list_order":  3,
+                                         "enabled":  true,
+                                         "name":  "builtin:systemDirect",
+                                         "outbound":  "direct",
+                                         "rule_set":  [
+                                                          "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-microsoft.srs"
+                                                      ],
+                                         "domain_suffix":  [
+                                                               "microsoft.com",
+                                                               "windows.com",
+                                                               "windows.net",
+                                                               "windowsupdate.com",
+                                                               "msftconnecttest.com",
+                                                               "msftncsi.com",
+                                                               "live.com",
+                                                               "office.com",
+                                                               "office.net",
+                                                               "microsoftonline.com",
+                                                               "onedrive.com",
+                                                               "msedge.net"
+                                                           ]
+                                     },
+                                     {
+                                         "list_order":  4,
+                                         "enabled":  true,
+                                         "name":  "builtin:blockAds",
+                                         "outbound":  "block",
+                                         "rule_set":  [
+                                                          "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geosite-category-ads-all.srs",
+                                                          "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geosite-malware.srs",
+                                                          "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geosite-phishing.srs",
+                                                          "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geosite-cryptominers.srs",
+                                                          "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geoip-malware.srs",
+                                                          "https://raw.githubusercontent.com/hiddify/hiddify-geo/rule-set/block/geoip-phishing.srs"
+                                                      ]
+                                     }
+                                 ]
+                   },
+    "tls-tricks":  {
+                       "enable-fragment":  false,
+                       "fragment-size":  "10-30",
+                       "fragment-sleep":  "2-8",
+                       "mixed-sni-case":  false,
+                       "enable-padding":  false,
+                       "padding-size":  "1-1500"
+                   },
+    "chain-status":  "off",
+    "extra-security":  {
+                           "mode":  "warp_auto",
+                           "warp":  {
+                                        "license-key":  "",
+                                        "endpoint":  "profile",
+                                        "clean-ip":  "",
+                                        "clean-port":  0,
+                                        "mtu":  0,
+                                        "masque":  null,
+                                        "awg":  null
+                                    },
+                           "psiphon":  {
+                                           "region":  "AUTO",
+                                           "conduit-pairing-id":  ""
+                                       },
+                           "profile":  {
+                                           "id":  "7a6c69c6-8715-4f99-9570-416802bcac2a"
+                                       }
+                       },
+    "unblocker":  {
+                      "mode":  "psiphon",
+                      "warp":  {
+                                   "license-key":  "",
+                                   "endpoint":  "scan",
+                                   "clean-ip":  "",
+                                   "clean-port":  0,
+                                   "mtu":  0,
+                                   "scanner":  null,
+                                   "masque":  null,
+                                   "awg":  null,
+                                   "noise":  "",
+                                   "noise-size":  "",
+                                   "noise-delay":  "",
+                                   "noise-mode":  ""
+                               },
+                      "psiphon":  {
+                                      "region":  "AUTO",
+                                      "conduit-pairing-id":  ""
+                                  },
+                      "profile":  {
+                                      "id":  "7a6c69c6-8715-4f99-9570-416802bcac2a"
+                                  }
+                  },
+    "balancer":  {
+                     "strategy":  "sticky-sessions"
+                 }
+}

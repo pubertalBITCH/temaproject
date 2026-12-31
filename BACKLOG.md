@@ -106,14 +106,14 @@
   - [ ] Сводный реестр всех фич → мультфильм в закреп + финальная «внешка» (`#onboarding` `#video` `#features` `#branding` `#pinned`)
   - [ ] Побочный продукт А: Chrome Extension «Датчик топлива / индикатор лимитов ИИ» для ChatGPT, Claude, Gemini, DeepSeek (`#extension` `#chrome` `#limits` `#saas` `#sideproject`)
 
-### Этап 17 [КРИТИЧЕСКИЙ]: Защита от атак на VPS, контейнер и бота — в работу перед открытием широкого доступа
-- **Теги:** `#security` `#hardening` `#antiflood` `#limits` `#abuse`
-- **Скелет в коде:** `projects/private_project/deploy/`, `docker-compose.yml`, `src/bot.py`, `src/media_dl.py`, `src/services/media_tools.py`, `src/services/billing.py`, `src/services/gemini_ai.py`, `src/config.py`
-- **Суть:** До открытия широкого доступа закрыть внешний периметр, ограничить ресурсы контейнера и тяжёлых медиа-операций, ввести антифлуд, дневные квоты Free, обрезку промптов и авто-mute спамеров.
+### Этап 18 [КРИТИЧЕСКИЙ]: Неубиваемый ЦУП (ps_bridge v2)
+- **Теги:** `#ps_bridge` `#цуп` `#orbita` `#watchdog` `#мост_8765`
+- **Скелет в коде:** `ps_bridge/ps_agent_bridge.py`, `ps_bridge/kosmodrom_start.vbs`, `ps_bridge/start_orbita_silent.vbs`
+- **Суть и архитектура:** Развитие неубиваемого моста ЦУП на порту 8765. Внедрение цикла автоперезапуска `while ($true)` с записью `crash.log`, асинхронного таймаута 60с на `#PS_EXEC`, а также автоматической регистрации задачи в Windows Task Scheduler.
 - **Очередь:**
-  - [ ] Шаг 1/3 🔴 Периметр VPS — UFW (закрытие портов кроме SSH), Fail2Ban, sysctl SYN-cookies (`#security` `#vps` `#ufw` `#fail2ban` `#hardening`)
-  - [ ] Шаг 2/3 🔴 Лимиты Docker (RAM/CPU/PIDs) + лимиты размера/длительности для `yt-dlp` и `ffmpeg` (`#docker` `#limits` `#ytdlp` `#ffmpeg` `#dos`)
-  - [ ] Шаг 3/3 🔴 Middleware антифлуда, жёсткие дневные квоты Free, обрезка длины промпта и авто-mute спамеров (`#antiflood` `#ratelimit` `#abuse` `#tokens` `#protection`)
+  - [x] Шаг 1/3 🟢 Ревизия скелета и добавление инфраструктурного контроля в `ps_bridge/` (`#ps_bridge` `#watchdog` `#ts`)
+  - [ ] Шаг 2/3 🟢 Асинхронный таймаут 60с на команды `#PS_EXEC` в `ps_agent_bridge.py` (`#ps_bridge` `#async` `#timeout`)
+  - [ ] Шаг 3/3 🔴 Регистрация задачи в Windows Task Scheduler через `register_service.py` и полная проверка (`#ps_bridge` `#цуп` `#scheduler`)
 
 
 ### Этапы 9–11: Визионерские концепции (R&D)
@@ -132,3 +132,13 @@
   - **Теги:** `#bodyguard` `#anti-scam` `#contract-audit` `#phishing` `#safety-shield`
   - **Скелет в коде:** `services/security_scanner.py`, `handlers/security_handler.py`, `pipeline.py`, `services/gemini_ai.py`
   - **Суть:** Комплексная система верификации любого входящего контента в один клик с защитой от мошенников и дипфейков.
+
+### [AUTO-INCIDENT :: <lambda>] (2026-12-29 19:07)
+- **Узел:** OrdoRemoteBot
+- **Сбой:** Sentinel error: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=no', '-o', 'ConnectTimeout=5', '-p', '22', 'root@194.53.53.98', 'docker restart tg-control-bot']' timed out after 15 seconds
+- **Теги:** #auto-incident #inquisitor #health #recovery #ordoremotebot
+
+### [AUTO-INCIDENT :: SentinelVpsGuard] (2026-12-31 02:08)
+- **Узел:** OrdoRemoteBot
+- **Сбой:** VPS 194.53.53.98 tg-control-bot down
+- **Теги:** #auto-incident #inquisitor #health #recovery #ordoremotebot

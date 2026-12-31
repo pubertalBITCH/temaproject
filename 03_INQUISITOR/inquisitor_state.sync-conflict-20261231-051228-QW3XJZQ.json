@@ -1,0 +1,118 @@
+{
+  "ts": "2026-12-31T05:12:26",
+  "imperial_verdict": "ALL_GREEN",
+  "overall_healthy": true,
+  "e2e_trials": {
+    "status": "pending"
+  },
+  "ordos": {
+    "OrdoOrbita": {
+      "domain": "ORBITA_4_5",
+      "sanctified_ok": true,
+      "service_sentinels": [
+        {
+          "name": "SentinelOrbitaScript",
+          "purified": true,
+          "heresy": "",
+          "sanctified": "",
+          "meta": {}
+        },
+        {
+          "name": "SentinelOrbitaPort8765",
+          "purified": true,
+          "heresy": "",
+          "sanctified": "",
+          "meta": {
+            "port": 8765
+          }
+        }
+      ]
+    },
+    "OrdoMonstrum": {
+      "domain": "MONSTER_BRIDGE",
+      "sanctified_ok": true,
+      "service_sentinels": [
+        {
+          "name": "SentinelMonsterMirrors",
+          "purified": true,
+          "heresy": "",
+          "sanctified": "",
+          "meta": {}
+        },
+        {
+          "name": "SentinelMonsterPort8045",
+          "purified": true,
+          "heresy": "",
+          "sanctified": "",
+          "meta": {
+            "port": 8045
+          }
+        }
+      ]
+    },
+    "OrdoMechanicus": {
+      "domain": "KOSMODROM_CORE",
+      "sanctified_ok": true,
+      "service_sentinels": [
+        {
+          "name": "SentinelOpencodeScrolls",
+          "purified": true,
+          "heresy": "",
+          "sanctified": "",
+          "meta": {}
+        },
+        {
+          "name": "SentinelCupRegistry",
+          "purified": true,
+          "heresy": "",
+          "sanctified": "",
+          "meta": {}
+        },
+        {
+          "name": "SentinelMemoryWatchdog",
+          "purified": true,
+          "heresy": "",
+          "sanctified": "",
+          "meta": {
+            "watched_python_processes": 3
+          }
+        }
+      ]
+    },
+    "OrdoRemoteBot": {
+      "domain": "private-bot_private_project",
+      "sanctified_ok": true,
+      "service_sentinels": [
+        {
+          "name": "SentinelLatin1Headers",
+          "purified": true,
+          "heresy": "",
+          "sanctified": "",
+          "meta": {}
+        },
+        {
+          "name": "SentinelRemoteBeacon",
+          "purified": true,
+          "heresy": "",
+          "sanctified": "",
+          "meta": {
+            "beacon": "dim:<urlopen error _ssl.c:1129: The handshak"
+          }
+        },
+        {
+          "name": "SentinelVpsGuard",
+          "purified": true,
+          "heresy": "",
+          "sanctified": "",
+          "meta": {
+            "vps": "194.53.53.98",
+            "container": "tg-control-bot",
+            "state": "running",
+            "disk": "/dev/vda1        67G   18G   46G  28% /",
+            "ram_mb": "Mem:            2972         803         126           1        2240        2168"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
 rem Короткая Windows-обёртка над кроссплатформенным core/push.py.
 setlocal
 cd /d "%~dp0.."
-set "PY=C:\Users\user\AppData\Local\Programs\Python\Python315\python.exe"
+set "PY=C:\Users\Tema12\AppData\Local\Programs\Python\Python315\python.exe"
 if exist "%PY%" (
     "%PY%" core\push.py %*
 ) else (

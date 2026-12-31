@@ -1,5 +1,5 @@
 # SYMBOLS.md — Авто-карта символов и диапазонов строк (AST)
-> Обновлено: 2026-12-28 15:54:17 | Генератор: `core/sync_symbols.py`
+> Обновлено: 2026-12-31 18:07:45 | Генератор: `core/sync_symbols.py`
 
 ### `core/auto_backup.py`
   - `def get_project_hash(root_dir, exclude_dirs)` [L55-L66]
@@ -321,17 +321,18 @@
     - `def _read_deploy_cfg()` [L308-L319]
     - `def _notify_owner(text)` [L321-L332]
     - `def _sentinel_vps_guard(limiter)` [L334-L360]
-  - `class LordInquisitor` [L362-L454]
+  - `class LordInquisitor` [L362-L555]
     - `def __init__()` [L363-L367]
     - `def register_ordo(ordo)` [L368-L370]
     - `def should_emit_alert(key, cooldown_sec)` [L371-L379]
     - `def _inscribe_chronicle(reports)` [L381-L402]
     - `def _dispatch_auto_incidents(events)` [L404-L427]
-    - `def convene_conclave()` [L428-L448]
-    - `def run_e2e_trials()` [L449-L454]
-  - `def _bg_loop()` [L461-L467]
-  - `class _InqHandler` [L469-L517]
-    - `def log_message()` [L470-L471]
-    - `def _send_json(data, code)` [L473-L479]
-    - `def do_GET()` [L481-L517]
-  - `def is_port_in_use(port)` [L519-L522]
+    - `def get_battery_info()` [L428-L523]
+    - `def convene_conclave()` [L525-L549]
+    - `def run_e2e_trials()` [L550-L555]
+  - `def _bg_loop()` [L562-L568]
+  - `class _InqHandler` [L570-L632]
+    - `def log_message()` [L571-L572]
+    - `def _send_json(data, code)` [L574-L580]
+    - `def do_GET()` [L582-L632]
+  - `def is_port_in_use(port)` [L634-L637]

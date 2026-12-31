@@ -62,7 +62,7 @@ Function FindBridgePython()
     End If
     ' Primary PC system interpreters (existing behavior first)
     candidates = Array( _
-        "C:\Users\user\AppData\Local\Programs\Python\Python315\pythonw.exe", _
+        "C:\Users\Tema12\AppData\Local\Programs\Python\Python315\pythonw.exe", _
         shell.ExpandEnvironmentStrings("%LOCALAPPDATA%\Programs\Python\Python315\pythonw.exe"), _
         shell.ExpandEnvironmentStrings("%LOCALAPPDATA%\Programs\Python\Python314\pythonw.exe"), _
         shell.ExpandEnvironmentStrings("%LOCALAPPDATA%\Programs\Python\Python313\pythonw.exe"), _
